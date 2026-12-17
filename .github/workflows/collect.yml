@@ -1,0 +1,55 @@
+name: Collect AI news
+on:
+  schedule:
+    # 01:00 Asia/Seoul = 16:00 UTC on the previous calendar day.
+    - cron: '0 16 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'KST publication date to collect (YYYY-MM-DD); blank = previous KST day'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-collection
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm test
+      - name: Collect previous KST day
+        id: collection
+        continue-on-error: true
+        env:
+          TARGET_DATE: ${{ inputs.date }}
+        run: |
+          if [ -n "$TARGET_DATE" ]; then
+            node src/cli.mjs collect --date "$TARGET_DATE"
+          else
+            node src/cli.mjs collect
+          fi
+      - name: Commit collection and retention changes
+        if: always()
+        run: |
+          git config user.name 'AX AI News Collector'
+          git config user.email 'ax-news-collector@users.noreply.github.com'
+          git add -- data/
+          if ! git diff --cached --quiet; then
+            git commit -m "Collect AI news for $(date -u +%Y-%m-%d)"
+            git push
+          fi
+      - name: Report collection failure
+        if: steps.collection.outcome == 'failure'
+        run: exit 1

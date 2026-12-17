@@ -1,0 +1,8 @@
+.gittoken.txt
+AX혁신처_AI_데일리_브리핑_Agent_구축명세서(261216).md
+.env
+node_modules/
+.DS_Store
+*.log
+tmp/
+

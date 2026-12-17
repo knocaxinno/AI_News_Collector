@@ -1,0 +1,40 @@
+const lastRequest = new Map();
+
+export async function fetchText(url, source, settings, fetchImpl = fetch) {
+  const origin = new URL(source.url);
+  const permitted = new Set(source.allowed_hosts || [origin.hostname]);
+  let target = url;
+  for (let redirects = 0; redirects < 4; redirects++) {
+    const parsed = new URL(target);
+    if (parsed.protocol !== 'https:' || !permitted.has(parsed.hostname)) throw new Error(`Blocked host or scheme: ${parsed.hostname}`);
+    const previous = lastRequest.get(parsed.hostname) || 0;
+    const gap = (settings.min_request_gap_ms || 0) - (Date.now() - previous);
+    if (gap > 0) await new Promise(resolve => setTimeout(resolve,gap));
+    lastRequest.set(parsed.hostname,Date.now());
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), settings.request_timeout_ms);
+    let response;
+    try {
+      response = await fetchImpl(target,{redirect:'manual',signal:controller.signal,headers:{'user-agent':settings.user_agent,accept:'application/json, application/rss+xml, application/atom+xml, application/xml, text/xml, text/html;q=0.9, */*;q=0.5'}});
+    } finally { clearTimeout(timer); }
+    if (response.status >= 300 && response.status < 400) {
+      target = new URL(response.headers.get('location'),target).toString();
+      continue;
+    }
+    if (!response.ok) throw new Error(`HTTP ${response.status} at ${parsed.hostname}`);
+    const length = Number(response.headers.get('content-length') || 0);
+    if (length > settings.max_response_bytes) throw new Error('Response too large');
+    const reader = response.body.getReader();
+    const chunks = []; let size = 0;
+    while (true) {
+      const {done,value} = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > settings.max_response_bytes) { await reader.cancel(); throw new Error('Response too large'); }
+      chunks.push(value);
+    }
+    const bytes = Buffer.concat(chunks.map(x => Buffer.from(x)));
+    return {text:new TextDecoder('utf-8').decode(bytes),url:target,contentType:response.headers.get('content-type') || ''};
+  }
+  throw new Error('Too many redirects');
+}

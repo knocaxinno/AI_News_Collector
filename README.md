@@ -1,0 +1,25 @@
+# AI News Collector
+
+- **수집 시각:** 매일 01:00 KST (`.github/workflows/collect.yml`의 UTC cron에서 변경)
+- **수집 기간:** 전날 00:00 이상 ~ 당일 00:00 미만 KST에 **게시된** 자료 (`config/settings.json`의 `window_start`, `window_end`에서 변경). 게시일을 확인할 수 없는 자료는 저장하지 않는다.
+- **저장 위치:** `data/YYYY-MM-DD/`의 `items.json`, `source_health.json`, `manifest.json`. 현재 날짜별 데이터가 50 MiB의 90%를 넘으면 오래된 날짜 폴더부터 지워 80% 이하로 내린다. Git 기록은 별도이므로 저장소 전체 사용량까지 이 방식으로 줄어들지는 않는다.
+
+## 수집 경로
+
+`config/sources.json`에서 출처를 추가·수정한다. 활성 출처는 아래 방식으로 수집하며, 비활성 출처도 파일에 사유와 시작 URL을 등록해 두었다.
+
+| ID | 출처 | 방식·위치 |
+|---|---|---|
+| P01 | 국가인공지능전략위원회 | 보도자료 HTML 목록, 동적 상세 링크 확인 전 비활성 |
+| P02 | 정책브리핑 | 보도자료 HTML 목록 → 상세 페이지. RSS는 중단되어 사용하지 않음 |
+| P03a / P03b | 과기정통부 / 행안부 | 과기정통부 보도자료 HTML 목록 → 상세; 행안부 경로 미검증 |
+| P04a / P04b | 개인정보위 / 국가법령정보센터 | 개인정보위 보도자료 HTML 목록 → 상세; 법령센터 경로 미검증 |
+| P05a / P05b / P05c / P05d | 산업통상부 / NIA / NIPA / IRIS | 산업부 보도자료 HTML 목록 → 상세; NIA 보도자료 목록 스크립트 링크 → 상세; NIPA·IRIS 경로 미검증 |
+| M01a / M01b | OpenAI API / ChatGPT | 공식 변경 기록 HTML의 날짜별 항목 |
+| M02 / M03 | Claude Platform / Gemini API | 공식 변경 기록 HTML의 날짜별 항목 |
+| M04a / M04b / M04c | Microsoft 365 / AWS / Google Cloud | Microsoft 로드맵 미검증; AWS What's New RSS; Vertex AI 공식 RSS |
+| M05a / M05b / M05c | Hugging Face / NAVER Cloud / LG AI Research | 모델·공지 시작점 등록, 상세 경로 미검증 |
+| S01 / S02 / S03a / S03b | KISA / CISA KEV / GitHub Advisories / MSRC | KISA·MSRC 미검증; CISA 공식 JSON; GitHub 공개 Advisory API |
+| K01 / K02a / K02b / K02c | AI타임스 / 전자신문 / ZDNET Korea / 연합뉴스 | 각 공식 사이트 시작점 등록, 자동 수집·저장 허용 확인 전 비활성 |
+| G01a / G01b / G01c | Reuters / TechCrunch / The Verge | Reuters 미검증; TechCrunch AI RSS; The Verge AI RSS |
+| G02a / G02b / G02c | MIT Technology Review / IEA / OECD.AI | 공식 사이트 시작점 등록, 상세 경로 미검증 |

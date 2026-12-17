@@ -1,0 +1,62 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { windowFor, parsePublished, inWindow, previousKstDate } from '../src/dates.mjs';
+import { parseFeed, parseCisa } from '../src/parse.mjs';
+import { collectSource } from '../src/collector.mjs';
+import { saveCollection } from '../src/storage.mjs';
+
+test('KST day starts at previous UTC 15:00 and excludes next midnight', () => {
+  const window=windowFor('2026-12-16');
+  assert.equal(window.start.toISOString(),'2026-12-15T15:00:00.000Z');
+  assert.equal(window.end.toISOString(),'2026-12-16T15:00:00.000Z');
+  assert.equal(inWindow(parsePublished('2026-12-16T00:00:00+09:00'),window,'2026-12-16'),'in');
+  assert.equal(inWindow(parsePublished('2026-12-17T00:00:00+09:00'),window,'2026-12-16'),'out');
+  assert.equal(previousKstDate(new Date('2026-12-16T16:00:00Z')),'2026-12-16');
+});
+
+test('date-only is held when collection window is narrower than a day', () => {
+  assert.equal(inWindow(parsePublished('2026.12.16'),windowFor('2026-12-16','07:00','24:00'),'2026-12-16'),'ambiguous');
+  assert.equal(parsePublished('2026-02-30'),null);
+  assert.equal(parsePublished('16 Dec 2026'),null);
+  assert.throws(() => windowFor('2026-12-16','00:99','24:00'));
+});
+
+test('feed items use publication timestamps, not collection time or link date', () => {
+  const source={id:'T',name:'Test',group:'media_global',method:'rss',url:'https://example.org/feed',enabled:true,max_chars:200};
+  const feed=`<rss><channel><item><title>AI item</title><link>https://example.org/a</link><pubDate>Wed, 16 Dec 2026 14:59:59 GMT</pubDate><description>News</description></item><item><title>Later item</title><link>https://example.org/b</link><pubDate>Wed, 16 Dec 2026 15:00:00 GMT</pubDate></item></channel></rss>`;
+  const parsed=parseFeed(feed,source);
+  assert.equal(parsed.length,2);
+  assert.equal(inWindow(parsed[0].published,windowFor('2026-12-16'),'2026-12-16'),'in');
+  assert.equal(inWindow(parsed[1].published,windowFor('2026-12-16'),'2026-12-16'),'out');
+  assert.equal(parseFeed('<feed><entry><title>December 16, 2026</title><link rel="alternate" href="https://example.org/a"/><updated>2026-12-17T09:00:00Z</updated></entry></feed>',{...source,date_field:'title'})[0].published.day,'2026-12-16');
+  assert.equal(parseFeed('<feed><entry><title>AI news</title><link rel="alternate" href="https://example.org/a"/><updated>2026-12-17T09:00:00Z</updated></entry></feed>',source).length,0);
+});
+
+test('source collection reports explicit failure, and filters out-of-window records', async () => {
+  const source={id:'S02',name:'CISA',group:'security',method:'cisa_kev',url:'https://example.org/kev.json',enabled:true,max_chars:300};
+  const json={vulnerabilities:[{cveID:'CVE-2026-0001',vendorProject:'OpenAI',product:'Example',dateAdded:'2026-12-16',shortDescription:'AI issue'},{cveID:'CVE-2026-0002',vendorProject:'OpenAI',product:'Example',dateAdded:'2026-12-15',shortDescription:'AI issue'}]};
+  assert.equal(parseCisa(json,source).length,2);
+  const context={settings:{},window:windowFor('2026-12-16'),targetDate:'2026-12-16',now:new Date('2026-12-17T00:00:00Z')};
+  const result=await collectSource(source,context,async () => ({text:JSON.stringify(json)}));
+  assert.equal(result.items.length,1);
+  assert.equal(result.health.out_of_window,1);
+  const error=await collectSource(source,context,async () => {throw new Error('HTTP 403');});
+  assert.equal(error.health.status,'error');
+});
+
+test('retention removes oldest date folders and keeps current day', async () => {
+  const root=await fs.mkdtemp(path.join(os.tmpdir(),'ax-news-test-'));
+  try {
+    for (const date of ['2026-12-14','2026-12-15']) {
+      await fs.mkdir(path.join(root,date));
+      await fs.writeFile(path.join(root,date,'items.json'),'x'.repeat(900));
+    }
+    const context={window:windowFor('2026-12-16'),now:new Date(),settings:{max_data_bytes:2000,prune_at_ratio:0.9,prune_to_ratio:0.8}};
+    const saved=await saveCollection(root,'2026-12-16',{items:[],health:[]},context);
+    assert.ok(saved.pruned.includes('2026-12-14'));
+    assert.equal((await fs.stat(path.join(root,'2026-12-16'))).isDirectory(),true);
+  } finally {await fs.rm(root,{recursive:true,force:true});}
+});

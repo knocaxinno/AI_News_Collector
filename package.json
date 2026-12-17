@@ -1,0 +1,12 @@
+{
+  "name": "ai-news-collector",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "collect": "node src/cli.mjs collect",
+    "test": "node --test"
+  }
+}
+

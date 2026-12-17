@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-16",
+  "timezone": "Asia/Seoul",
+  "window_start": "2026-12-15T15:00:00.000Z",
+  "window_end_exclusive": "2026-12-16T15:00:00.000Z",
+  "collected_at": "2026-12-17T00:43:59.016Z",
+  "item_count": 29,
+  "source_counts": {
+    "ok": 15,
+    "partial": 0,
+    "error": 0,
+    "disabled": 19
+  },
+  "completeness": "partial"
+}

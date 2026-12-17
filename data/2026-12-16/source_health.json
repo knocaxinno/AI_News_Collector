@@ -1,0 +1,687 @@
+[
+  {
+    "source_id": "P01",
+    "status": "disabled",
+    "method": "html",
+    "url": "https://www.aikorea.go.kr/news/press.html",
+    "reason": "목록이 동적 게시판으로 제공되어 상세 링크 추출기 확인 필요",
+    "discovered": 0,
+    "saved": 0
+  },
+  {
+    "source_id": "P02",
+    "status": "ok",
+    "method": "html",
+    "url": "https://m.korea.kr/news/briefingHomeList.do?gubun=pressRelease",
+    "discovered": 20,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 1,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "68년 쌓아온 산림과학 데이터, '모두아이' 타고 국민 일상 속으로 - 국립산림과학원 개방 연구성과물 3만 1천여 건, AI 서비스와 만나 접근성 대폭 향상 20",
+        "published_at": "2026-12-17",
+        "evidence": "listing-row"
+      }
+    ]
+  },
+  {
+    "source_id": "P03a",
+    "status": "ok",
+    "method": "html",
+    "url": "https://www.msit.go.kr/bbs/list.do?bbsSeqNo=94&mId=307&mPid=208&sCode=user",
+    "discovered": 10,
+    "saved": 3,
+    "irrelevant": 0,
+    "out_of_window": 1,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "소아 건강상담부터 치료 후 회복까지, 의료 인공지능 활용 범위 넓어진다 부서 담당자 연락처",
+        "published_at": "2026-12-16",
+        "evidence": "jsonld:datePublished"
+      },
+      {
+        "title": "인공지능 시대 핵심 자산 ‘데이터’, 가치 입증과 품질 신뢰로 기업 성장 견인 부서 담당자 연락처",
+        "published_at": "2026-12-16",
+        "evidence": "jsonld:datePublished"
+      },
+      {
+        "title": "국내 연구진, 인공지능 기상예측 연산 효율을 획기적으로 개선 제한된 연산자원으로 고해상도 전 지구 기상예측 구현 부서 담당자 연락처",
+        "published_at": "2026-12-16",
+        "evidence": "jsonld:datePublished"
+      },
+      {
+        "title": "대한민국 첨단바이오 대도약, ‘바이오 데이터와 인공지능’으로 연다 부서 담당자 연락처",
+        "published_at": "2026-12-15",
+        "evidence": "jsonld:datePublished"
+      }
+    ]
+  },
+  {
+    "source_id": "P03b",
+    "status": "disabled",
+    "method": "html",
+    "url": "https://www.mois.go.kr/",
+    "reason": "보도자료 상세 링크와 게시일 추출 경로 미검증",
+    "discovered": 0,
+    "saved": 0
+  },
+  {
+    "source_id": "P04a",
+    "status": "ok",
+    "method": "html",
+    "url": "https://pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS074&mCode=D040010000",
+    "discovered": 10,
+    "saved": 1,
+    "irrelevant": 0,
+    "out_of_window": 1,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "인공지능 대전환의 시대, 데이터 가치가 국민에게 돌아간다. ‘데이터 주권‧활용 간담회’ 개최 N",
+        "published_at": "2026-12-16",
+        "evidence": "labeled-date"
+      },
+      {
+        "title": "개인정보보호위원회, 인공지능 시대 학생 맞춤형 개인정보 보호 교육 강화 N",
+        "published_at": "2026-12-11",
+        "evidence": "labeled-date"
+      }
+    ]
+  },
+  {
+    "source_id": "P04b",
+    "status": "disabled",
+    "method": "html",
+    "url": "https://www.law.go.kr/",
+    "reason": "공포일 기준 목록/API와 이용조건 미검증",
+    "discovered": 0,
+    "saved": 0
+  },
+  {
+    "source_id": "P05a",
+    "status": "ok",
+    "method": "html",
+    "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/",
+    "discovered": 10,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 0,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": []
+  },
+  {
+    "source_id": "P05b",
+    "status": "ok",
+    "method": "nia_board",
+    "url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/List.do?cbIdx=90549",
+    "discovered": 10,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 6,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "AI 데이터 제공·개방부터 활용까지… NIA, 우수 기여자·성과 시상 첨부파일 있음",
+        "published_at": "2026-12-14",
+        "evidence": "NIA detail write_area"
+      },
+      {
+        "title": "NIA, 이지영 특임교수 초청 「인류는 AI 시대를 맞이할 준비가 되었는가?」 특강 개최 첨부파일 있음",
+        "published_at": "2026-12-02",
+        "evidence": "NIA detail write_area"
+      },
+      {
+        "title": "NIA,「AI 시대에 꼭 알아야 할 핵심용어 2026」 발간 첨부파일 있음",
+        "published_at": "2026-12-01",
+        "evidence": "NIA detail write_area"
+      },
+      {
+        "title": "NIA, 실전 데이터 분석으로 미래 AI 인재 키운다 첨부파일 있음",
+        "published_at": "2026-12-01",
+        "evidence": "NIA detail write_area"
+      },
+      {
+        "title": "NIA, ‘AI·보안’ 두 날개 단 표준프레임워크 신규 버전 공개 첨부파일 있음",
+        "published_at": "2026-11-30",
+        "evidence": "NIA detail write_area"
+      }
+    ]
+  },
+  {
+    "source_id": "P05c",
+    "status": "disabled",
+    "method": "html",
+    "url": "https://www.nipa.kr/",
+    "reason": "보도자료·공고 목록 경로 미검증",
+    "discovered": 0,
+    "saved": 0
+  },
+  {
+    "source_id": "P05d",
+    "status": "disabled",
+    "method": "html",
+    "url": "https://www.iris.go.kr/",
+    "reason": "공고 목록 경로와 이용조건 미검증",
+    "discovered": 0,
+    "saved": 0
+  },
+  {
+    "source_id": "M01a",
+    "status": "ok",
+    "method": "changelog",
+    "url": "https://developers.openai.com/api/docs/changelog",
+    "discovered": 216,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 216,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "OpenAI API 변경 기록 · Dec 15: Feature v1/organization/webhook_endpoints v1/organization/webho",
+        "published_at": "2026-12-15",
+        "evidence": "changelog-date-badge"
+      },
+      {
+        "title": "OpenAI API 변경 기록 · Dec 15: Update v1/fine_tuning The self-serve fine-tuning API shut down.",
+        "published_at": "2026-12-15",
+        "evidence": "changelog-date-badge"
+      },
+      {
+        "title": "OpenAI API 변경 기록 · Dec 14: Feature v1/agents/sessions/{session_id}/events In the Agents AP",
+        "published_at": "2026-12-14",
+        "evidence": "changelog-date-badge"
+      },
+      {
+        "title": "OpenAI API 변경 기록 · Dec 11: Feature gpt-6.3-astra v1/responses v1/chat/completions GPT-6.3 ",
+        "published_at": "2026-12-11",
+        "evidence": "changelog-date-badge"
+      },
+      {
+        "title": "OpenAI API 변경 기록 · Dec 11: Feature gpt-6.3-astra v1/responses Use the video understanding ",
+        "published_at": "2026-12-11",
+        "evidence": "changelog-date-badge"
+      }
+    ]
+  },
+  {
+    "source_id": "M01b",
+    "status": "ok",
+    "method": "changelog",
+    "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+    "discovered": 1,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 1,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "ChatGPT 릴리스 노트: Voice on macOS desktop app is retiring (effective January 15, 2026)",
+        "published_at": "2026-01-15",
+        "evidence": "changelog-heading"
+      }
+    ]
+  },
+  {
+    "source_id": "M02",
+    "status": "ok",
+    "method": "changelog",
+    "url": "https://platform.claude.com/docs/en/release-notes/overview",
+    "discovered": 183,
+    "saved": 1,
+    "irrelevant": 0,
+    "out_of_window": 182,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "Claude Platform 릴리스 노트: December 16, 2026",
+        "published_at": "2026-12-16",
+        "evidence": "changelog-heading"
+      },
+      {
+        "title": "Claude Platform 릴리스 노트: December 15, 2026",
+        "published_at": "2026-12-15",
+        "evidence": "changelog-heading"
+      },
+      {
+        "title": "Claude Platform 릴리스 노트: December 14, 2026",
+        "published_at": "2026-12-14",
+        "evidence": "changelog-heading"
+      },
+      {
+        "title": "Claude Platform 릴리스 노트: December 11, 2026",
+        "published_at": "2026-12-11",
+        "evidence": "changelog-heading"
+      },
+      {
+        "title": "Claude Platform 릴리스 노트: December 10, 2026",
+        "published_at": "2026-12-10",
+        "evidence": "changelog-heading"
+      }
+    ]
+  },
+  {
+    "source_id": "M03",
+    "status": "ok",
+    "method": "changelog",
+    "url": "https://ai.google.dev/gemini-api/docs/changelog",
+    "discovered": 163,
+    "saved": 1,
+    "irrelevant": 0,
+    "out_of_window": 162,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "Gemini API 변경 기록 · December 16, 2026",
+        "published_at": "2026-12-16",
+        "evidence": "markdown-heading"
+      },
+      {
+        "title": "Gemini API 변경 기록 · December 15, 2026",
+        "published_at": "2026-12-15",
+        "evidence": "markdown-heading"
+      },
+      {
+        "title": "Gemini API 변경 기록 · December 11, 2026",
+        "published_at": "2026-12-11",
+        "evidence": "markdown-heading"
+      },
+      {
+        "title": "Gemini API 변경 기록 · December 10, 2026",
+        "published_at": "2026-12-10",
+        "evidence": "markdown-heading"
+      },
+      {
+        "title": "Gemini API 변경 기록 · December 8, 2026",
+        "published_at": "2026-12-08",
+        "evidence": "markdown-heading"
+      }
+    ]
+  },
+  {
+    "source_id": "M04a",
+    "status": "disabled",
+    "method": "html",
+    "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap",
+    "reason": "동적 필터·게시일 추출 방식 미검증",
+    "discovered": 0,
+    "saved": 0
+  },
+  {
+    "source_id": "M04b",
+    "status": "ok",
+    "method": "rss",
+    "url": "https://aws.amazon.com/new/feed/",
+    "discovered": 100,
+    "saved": 3,
+    "irrelevant": 79,
+    "out_of_window": 18,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "AWS Identity and Access Management launches Cross Organization Delegation and Access",
+        "published_at": "2026-12-16T23:00:00.000Z",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "Amazon Aurora DSQL now supports savepoints",
+        "published_at": "2026-12-16T21:55:00.000Z",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "Amazon FSx for OpenZFS now supports up to 16x more volumes per file system and up to 20x m",
+        "published_at": "2026-12-16T19:58:00.000Z",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "Amazon EC2 M8a instances now available in the Europe (Stockholm) Region",
+        "published_at": "2026-12-16T17:58:00.000Z",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "Amazon Connect Customer makes it easier to authenticate data requests in agentic CX design",
+        "published_at": "2026-12-16T17:13:00.000Z",
+        "evidence": "feed:published"
+      }
+    ]
+  },
+  {
+    "source_id": "M04c",
+    "status": "ok",
+    "method": "rss",
+    "url": "https://cloud.google.com/feeds/vertex-ai-product-group-release-notes.xml",
+    "discovered": 30,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 30,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "December 14, 2026",
+        "published_at": "2026-12-14",
+        "evidence": "feed:title-date"
+      },
+      {
+        "title": "December 13, 2026",
+        "published_at": "2026-12-13",
+        "evidence": "feed:title-date"
+      },
+      {
+        "title": "December 07, 2026",
+        "published_at": "2026-12-07",
+        "evidence": "feed:title-date"
+      },
+      {
+        "title": "December 03, 2026",
+        "published_at": "2026-12-03",
+        "evidence": "feed:title-date"
+      },
+      {
+        "title": "December 02, 2026",
+        "published_at": "2026-12-02",
+        "evidence": "feed:title-date"
+      }
+    ]
+  },
+  {
+    "source_id": "M05a",
+    "status": "disabled",
+    "method": "html",
+    "url": "https://huggingface.co/models",
+    "reason": "개발사 계정·라이선스 검증 대상 미선정",
+    "discovered": 0,
+    "saved": 0
+  },
+  {
+    "source_id": "M05b",
+    "status": "disabled",
+    "method": "html",
+    "url": "https://www.ncloud.com/",
+    "reason": "공식 공지 목록 경로 미검증",
+    "discovered": 0,
+    "saved": 0
+  },
+  {
+    "source_id": "M05c",
+    "status": "disabled",
+    "method": "html",
+    "url": "https://www.lgresearch.ai/",
+    "reason": "공식 뉴스 목록 경로 미검증",
+    "discovered": 0,
+    "saved": 0
+  },
+  {
+    "source_id": "S01",
+    "status": "disabled",
+    "method": "html",
+    "url": "https://boho.or.kr/kr/bbs/list.do?bbsId=B0000133&menuNo=205020",
+    "reason": "상세 링크·게시일 파서 미검증",
+    "discovered": 0,
+    "saved": 0
+  },
+  {
+    "source_id": "S02",
+    "status": "ok",
+    "method": "cisa_kev",
+    "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+    "discovered": 1850,
+    "saved": 0,
+    "irrelevant": 1803,
+    "out_of_window": 47,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "CVE-2022-32793 · Apple Multiple Products",
+        "published_at": "2026-12-16",
+        "evidence": "dateAdded"
+      },
+      {
+        "title": "CVE-2022-26771 · Apple Multiple Products",
+        "published_at": "2026-12-16",
+        "evidence": "dateAdded"
+      },
+      {
+        "title": "CVE-2024-3157 · Google Chromium",
+        "published_at": "2026-12-16",
+        "evidence": "dateAdded"
+      },
+      {
+        "title": "CVE-2026-120017 · SAP NetWeaver AS ABAP and ABAP Platform",
+        "published_at": "2026-12-16",
+        "evidence": "dateAdded"
+      },
+      {
+        "title": "CVE-2025-29927 · Vercel Next.js",
+        "published_at": "2026-12-16",
+        "evidence": "dateAdded"
+      }
+    ]
+  },
+  {
+    "source_id": "S03a",
+    "status": "ok",
+    "method": "github_advisories",
+    "url": "https://api.github.com/advisories?per_page=100",
+    "discovered": 100,
+    "saved": 5,
+    "irrelevant": 74,
+    "out_of_window": 21,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write",
+        "published_at": "2026-12-16T21:47:55.000Z",
+        "evidence": "published_at"
+      },
+      {
+        "title": "vllm: Oversized images can exhaust server memory and disrupt service",
+        "published_at": "2026-12-16T18:30:48.000Z",
+        "evidence": "published_at"
+      },
+      {
+        "title": "vllm explicit truncation-side handling can cause excessive tokenizer resource consumption",
+        "published_at": "2026-12-16T18:29:17.000Z",
+        "evidence": "published_at"
+      },
+      {
+        "title": "http4s: Unbounded WebSocket message buffering enables denial of service",
+        "published_at": "2026-12-16T18:24:14.000Z",
+        "evidence": "published_at"
+      },
+      {
+        "title": "Vite: Network-exposed development server permits remote code execution",
+        "published_at": "2026-12-16T17:26:37.000Z",
+        "evidence": "published_at"
+      }
+    ]
+  },
+  {
+    "source_id": "S03b",
+    "status": "disabled",
+    "method": "html",
+    "url": "https://msrc.microsoft.com/update-guide",
+    "reason": "공개 API·게시일 경로 미검증",
+    "discovered": 0,
+    "saved": 0
+  },
+  {
+    "source_id": "K01",
+    "status": "disabled",
+    "method": "html",
+    "url": "https://www.aitimes.com/",
+    "reason": "자동 수집·저장 허용 범위 미확인",
+    "discovered": 0,
+    "saved": 0
+  },
+  {
+    "source_id": "K02a",
+    "status": "disabled",
+    "method": "html",
+    "url": "https://www.etnews.com/",
+    "reason": "자동 수집·저장 허용 범위 미확인",
+    "discovered": 0,
+    "saved": 0
+  },
+  {
+    "source_id": "K02b",
+    "status": "disabled",
+    "method": "html",
+    "url": "https://zdnet.co.kr/",
+    "reason": "자동 수집·저장 허용 범위 미확인",
+    "discovered": 0,
+    "saved": 0
+  },
+  {
+    "source_id": "K02c",
+    "status": "disabled",
+    "method": "html",
+    "url": "https://www.yna.co.kr/",
+    "reason": "자동 수집·저장 허용 범위 미확인",
+    "discovered": 0,
+    "saved": 0
+  },
+  {
+    "source_id": "G01a",
+    "status": "disabled",
+    "method": "html",
+    "url": "https://www.reuters.com/technology/",
+    "reason": "자동 수집·저장 허용 범위 미확인",
+    "discovered": 0,
+    "saved": 0
+  },
+  {
+    "source_id": "G01b",
+    "status": "ok",
+    "method": "rss",
+    "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+    "discovered": 20,
+    "saved": 9,
+    "irrelevant": 0,
+    "out_of_window": 11,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitiv",
+        "published_at": "2026-12-17T00:21:58.000Z",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "Google launches Titanium, its first dedicated frontier cyber model",
+        "published_at": "2026-12-16T22:01:11.000Z",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "State AGs say they don’t need new laws to rein in frontier AI",
+        "published_at": "2026-12-16T20:48:54.000Z",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "The unfolding Jensen Huang scandal: a timeline",
+        "published_at": "2026-12-16T20:40:00.000Z",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "Muse arrives on Meta AI glasses in the US",
+        "published_at": "2026-12-16T20:38:07.000Z",
+        "evidence": "feed:published"
+      }
+    ]
+  },
+  {
+    "source_id": "G01c",
+    "status": "ok",
+    "method": "rss",
+    "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+    "discovered": 10,
+    "saved": 6,
+    "irrelevant": 0,
+    "out_of_window": 4,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "You can talk to Muse on Meta’s AI smart glasses now",
+        "published_at": "2026-12-16T18:30:00.000Z",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "Google scraps plan to force schools to allow AI summaries to use search",
+        "published_at": "2026-12-16T18:20:59.000Z",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "OpenAI thinks AI agents need to get simpler",
+        "published_at": "2026-12-16T16:33:19.000Z",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "Photoshop and Lightroom will let you disable generative AI",
+        "published_at": "2026-12-16T15:45:27.000Z",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "States sue AI giants to halt ‘ultrahazardous’ AI development",
+        "published_at": "2026-12-16T13:13:06.000Z",
+        "evidence": "feed:published"
+      }
+    ]
+  },
+  {
+    "source_id": "G02a",
+    "status": "disabled",
+    "method": "html",
+    "url": "https://www.technologyreview.com/",
+    "reason": "AI 분야 피드·자동 저장 허용 범위 미확인",
+    "discovered": 0,
+    "saved": 0
+  },
+  {
+    "source_id": "G02b",
+    "status": "disabled",
+    "method": "html",
+    "url": "https://www.iea.org/",
+    "reason": "보고서 목록·발행일 경로 미검증",
+    "discovered": 0,
+    "saved": 0
+  },
+  {
+    "source_id": "G02c",
+    "status": "disabled",
+    "method": "html",
+    "url": "https://oecd.ai/",
+    "reason": "정책 자료 목록·발행일 경로 미검증",
+    "discovered": 0,
+    "saved": 0
+  }
+]
