@@ -394,45 +394,41 @@
   },
   {
     "source_id": "M04b",
-    "status": "partial",
-    "method": "rss",
-    "url": "https://aws.amazon.com/new/feed/",
-    "discovered": 100,
-    "saved": 0,
-    "irrelevant": 81,
-    "out_of_window": 19,
+    "status": "ok",
+    "method": "aws_whats_new",
+    "url": "https://aws.amazon.com/api/dirs/items/search",
+    "discovered": 200,
+    "saved": 17,
+    "irrelevant": 127,
+    "out_of_window": 56,
     "ambiguous": 0,
     "undated": 0,
-    "errors": [
-      {
-        "reason": "Feed does not reach the start of the target KST day; earlier publications may be missing"
-      }
-    ],
+    "errors": [],
     "date_sample": [
       {
         "title": "AWS Identity and Access Management launches Cross Organization Delegation and Access",
         "published_at": "2026-12-16T23:00:00.000Z",
-        "evidence": "feed:published"
+        "evidence": "AWS What's New postDateTime"
       },
       {
         "title": "Amazon Aurora DSQL now supports savepoints",
         "published_at": "2026-12-16T21:55:00.000Z",
-        "evidence": "feed:published"
+        "evidence": "AWS What's New postDateTime"
       },
       {
         "title": "Amazon FSx for OpenZFS now supports up to 16x more volumes per file system and up to 20x m",
         "published_at": "2026-12-16T19:58:00.000Z",
-        "evidence": "feed:published"
+        "evidence": "AWS What's New postDateTime"
       },
       {
         "title": "Amazon WorkSpaces Applications introduces WorkSpaces network optimization",
         "published_at": "2026-12-16T19:00:00.000Z",
-        "evidence": "feed:published"
+        "evidence": "AWS What's New postDateTime"
       },
       {
         "title": "Amazon EC2 M8a instances now available in the Europe (Stockholm) Region",
         "published_at": "2026-12-16T17:58:00.000Z",
-        "evidence": "feed:published"
+        "evidence": "AWS What's New postDateTime"
       }
     ]
   },
@@ -598,47 +594,17 @@
   },
   {
     "source_id": "S01",
-    "status": "partial",
-    "method": "rss",
-    "url": "https://www.boho.or.kr/kr/rss.do?bbsId=B0000133",
-    "discovered": 10,
+    "status": "ok",
+    "method": "html",
+    "url": "https://www.boho.or.kr/kr/bbs/list.do?bbsId=B0000133&menuNo=205020",
+    "discovered": 40,
     "saved": 0,
-    "irrelevant": 10,
+    "irrelevant": 0,
     "out_of_window": 0,
     "ambiguous": 0,
     "undated": 0,
-    "errors": [
-      {
-        "reason": "Feed does not reach the start of the target KST day; earlier publications may be missing"
-      }
-    ],
-    "date_sample": [
-      {
-        "title": "Apache 제품 보안 업데이트 권고",
-        "published_at": "2026-12-17",
-        "evidence": "feed:published"
-      },
-      {
-        "title": "Oracle 제품 보안 업데이트 권고",
-        "published_at": "2026-12-16",
-        "evidence": "feed:published"
-      },
-      {
-        "title": "IIS NET 취약점 보안점검 권고",
-        "published_at": "2026-12-16",
-        "evidence": "feed:published"
-      },
-      {
-        "title": "SolarWinds 제품 보안 업데이트 권고",
-        "published_at": "2026-12-14",
-        "evidence": "feed:published"
-      },
-      {
-        "title": "Apache 제품 보안 업데이트 권고",
-        "published_at": "2026-12-14",
-        "evidence": "feed:published"
-      }
-    ]
+    "errors": [],
+    "date_sample": []
   },
   {
     "source_id": "S01b",
