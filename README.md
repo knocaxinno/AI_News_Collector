@@ -19,9 +19,9 @@
 | E01 | 한국석유공사 | 공식 보도자료 HTML 목록 → 상세의 등록일 확인 |
 | M01a / M01b | OpenAI API / ChatGPT | 공식 변경 기록 HTML의 날짜별 항목 |
 | M02 / M03 | Claude Platform / Gemini API | 공식 변경 기록 HTML의 날짜별 항목 |
-| M04a / M04b / M04c | Microsoft 365 / AWS / Google Cloud | Microsoft 로드맵 미검증; AWS What's New RSS; Vertex AI 공식 RSS |
+| M04a / M04b / M04c | Microsoft 365 / AWS / Google Cloud | Microsoft 로드맵 미검증; AWS What's New 공식 사이트의 공개 JSON 목록을 게시일 기준으로 페이지 조회; Vertex AI 공식 RSS |
 | M05a / M05b / M05c | Hugging Face / NAVER Cloud / LG AI Research | 지정 개발사 모델 API의 생성일·라이선스; NAVER Cloud 공개 공지를 날짜별로 페이지 조회; LG AI Research 공식 뉴스 API |
-| S01 / S01b / S02 / S03a / S03b | KISA 보안공지·보고서 / CISA KEV / GitHub Advisories / MSRC | KISA 공식 RSS 2종; CISA 공식 JSON; GitHub 공개 Advisory API의 게시일 범위·커서 페이지 조회; MSRC 공식 RSS의 최초 공개 버전·게시시각 |
+| S01 / S01b / S02 / S03a / S03b | KISA 보안공지·보고서 / CISA KEV / GitHub Advisories / MSRC | KISA 보안공지 HTML 목록의 게시일별 페이지 조회·보고서 RSS; CISA 공식 JSON; GitHub 공개 Advisory API의 게시일 범위·커서 페이지 조회; MSRC 공식 RSS의 최초 공개 버전·게시시각 |
 | K01 / K02a / K02b / K02c | AI타임스 / 전자신문 / ZDNET Korea / 연합뉴스 | 공식 사이트 시작점 등록. 회사용 뉴스 DB 이용허락 미확보 또는 이용 제한으로 비활성 |
 | G01a / G01b / G01c | Reuters / TechCrunch / The Verge | Reuters 미검증; TechCrunch AI RSS를 이전 날짜까지 페이지 조회; The Verge AI 월별 보관 목록을 대상 날짜까지 페이지 조회 |
 | G02a / G02b / G02c | MIT Technology Review / IEA / OECD.AI | MIT 이용조건·IEA 자동 접속 제한 확인 중; OECD.AI 공식 간행물 HTML 목록 |

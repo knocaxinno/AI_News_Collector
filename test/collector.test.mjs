@@ -77,6 +77,23 @@ test('paged RSS reads an older page before marking the target day covered', asyn
   assert.equal(result.health.status,'ok');
 });
 
+test('AWS announcement pages cover the entire KST date and deduplicate links', async () => {
+  const source={id:'M04b',name:'AWS What\'s New',group:'model',method:'aws_whats_new',url:'https://aws.amazon.com/api/dirs/items/search',max_pages:3,enabled:true};
+  const context={settings:{},window:windowFor('2026-12-01'),targetDate:'2026-12-01',now:new Date('2026-12-02T00:00:00Z')};
+  const row=(slug,date)=>({item:{additionalFields:{headline:'Amazon Bedrock AI '+slug,headlineUrl:'/about-aws/whats-new/'+slug,postDateTime:date,postBody:'<p>Announcement detail</p>'}}});
+  const visited=[];
+  const result=await collectSource(source,context,async url=>{
+    visited.push(new URL(url).searchParams.get('page'));
+    return {text:JSON.stringify({items:url.includes('page=1')
+      ? [row('b','2026-11-30T14:59:59Z')]
+      : [row('a','2026-11-30T15:00:00Z'),row('a','2026-11-30T15:00:00Z')]})};
+  });
+  assert.deepEqual(visited,['0','1']);
+  assert.equal(result.health.status,'ok');
+  assert.equal(result.items.length,1);
+  assert.equal(result.items[0].published_at,'2026-11-30T15:00:00.000Z');
+});
+
 test('paged government HTML reaches the target day before accepting zero matches', async () => {
   const source={id:'P05a',name:'Ministry',group:'energy',method:'html',url:'https://example.org/list',item_pattern:'/view/[0-9]+',page_param:'pageIndex',max_pages:3,enabled:true};
   const context={settings:{max_detail_pages_per_source:12},window:windowFor('2026-12-16'),targetDate:'2026-12-16',now:new Date('2026-12-17T00:00:00Z')};

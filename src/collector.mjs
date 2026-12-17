@@ -49,6 +49,11 @@ async function htmlItems(source, settings, fetcher, window, targetDate) {
     if (!/html/i.test(listing.contentType) && !/<html/i.test(listing.text.slice(0,500))) throw new Error('Expected HTML listing');
     let links=extractLinks(listing.text,source.url,source.item_pattern,host);
     if (source.id === 'P03b') links=links.map(link => ({...link,url:link.url.replace(/;jsessionid=[^?]+/i,'')}));
+    if (source.id === 'S01') links=links.map(link => {
+      const raw=new URL(link.url);
+      const id=raw.searchParams.get('nttId');
+      return id ? {...link,url:`https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=${encodeURIComponent(id)}`} : link;
+    });
     if (source.id === 'P03a') {
       const dateMap=new Map([...listing.text.matchAll(/\$\('#td_'\+'REG_DT'\+'_([0-9]+)'\)\.html\('([^']+)'\)/g)].map(x => [Number(x[1]),x[2]]));
       links=links.map((link,index) => ({...link,listingDate:dateMap.get(index) || link.listingDate}));
@@ -334,6 +339,35 @@ async function pagedNcloudNotices(source, settings, fetcher, window, targetDate)
   return {items,errors};
 }
 
+async function pagedAwsAnnouncements(source, settings, fetcher, window, targetDate) {
+  const items=[],errors=[],seen=new Set();
+  let covered=false;
+  for (let page=0;page<source.max_pages;page++) {
+    const url=new URL(source.url);
+    url.search=new URLSearchParams({'item.directoryId':'whats-new-v2','item.locale':'en_US',sort_by:'item.additionalFields.postDateTime',sort_order:'desc',size:'100',page:String(page)}).toString();
+    const response=await fetcher(url.toString(),source,settings);
+    const data=JSON.parse(response.text);
+    if (!Array.isArray(data.items)) throw new Error('AWS What\'s New listing changed');
+    if (!data.items.length) {covered=true;break;}
+    const pageItems=[];
+    for (const entry of data.items) {
+      const fields=entry.item?.additionalFields;
+      const title=cleanHtml(fields?.headline || '');
+      const itemUrl=canonicalUrl(fields?.headlineUrl || '', 'https://aws.amazon.com');
+      const published=parsePublished(fields?.postDateTime);
+      if (!title || !itemUrl || !published) {errors.push({reason:`AWS page ${page}: undated or unlinked announcement`});continue;}
+      const item={title,url:itemUrl,published,date_evidence:'AWS What\'s New postDateTime',text:cleanHtml(fields.postBody || '')};
+      pageItems.push(item);
+      if (seen.has(itemUrl)) continue;
+      seen.add(itemUrl);items.push(item);
+    }
+    if (!pageItems.length) {errors.push({reason:`AWS page ${page}: no usable announcements`});break;}
+    if (pageItems.some(item=>beforeWindow(item,window,targetDate))) {covered=true;break;}
+  }
+  if (!covered) errors.push({reason:`AWS What's New does not reach ${targetDate} within ${source.max_pages} pages`});
+  return {items,errors};
+}
+
 async function datedGithubAdvisories(source, settings, fetcher, window) {
   const items=[],errors=[],seen=new Set();
   let covered=false;
@@ -414,13 +448,14 @@ export async function collectSource(source, context, fetcher = fetchText) {
       if (source.method === 'lg_news_api') {
         requestUrl.search=new URLSearchParams({pg:'1',pgSz:'30',schExpsYn:'Y',schLangTp:'KR',schExpsYmd:kstDate(now).replaceAll('-',''),schNotCatgCd:'BAAACC',sordFld:'sort',sordMetd:'ASC'}).toString();
       }
-      const response = (source.method === 'rss' && source.rss_page_param) || ['ncloud_notices','github_advisories'].includes(source.method) ? null : await fetcher(requestUrl.toString(),source,settings);
+      const response = (source.method === 'rss' && source.rss_page_param) || ['ncloud_notices','github_advisories','aws_whats_new'].includes(source.method) ? null : await fetcher(requestUrl.toString(),source,settings);
       if (source.method === 'rss') parsed=source.rss_page_param ? await pagedFeedItems(source,settings,fetcher,window,targetDate) : {items:parseFeed(response.text,source),errors:[]};
       else if (source.method === 'msrc_rss') parsed={items:parseMsrcInitialFeed(response.text,source),errors:[]};
       else if (source.method === 'changelog') parsed={items:parseChangelog(response.text,source),errors:[]};
       else if (source.method === 'cisa_kev') parsed={items:parseCisa(JSON.parse(response.text),source),errors:[]};
       else if (source.method === 'github_advisories') parsed=await datedGithubAdvisories(source,settings,fetcher,window);
       else if (source.method === 'ncloud_notices') parsed=await pagedNcloudNotices(source,settings,fetcher,window,targetDate);
+      else if (source.method === 'aws_whats_new') parsed=await pagedAwsAnnouncements(source,settings,fetcher,window,targetDate);
       else if (source.method === 'lg_news_api') parsed={items:parseLgNews(JSON.parse(response.text),source),errors:[]};
       else if (source.method === 'oecd_publications') parsed={items:parseOecdPublications(response.text,source),errors:[]};
       else throw new Error(`Unknown method: ${source.method}`);
@@ -430,7 +465,7 @@ export async function collectSource(source, context, fetcher = fetchText) {
       if (source.method === 'rss' && parsed.items.length && !source.rss_page_param && !parsed.items.some(item => beforeWindow(item,window,targetDate))) {
         health.errors.push({reason:'Feed does not reach the start of the target KST day; earlier publications may be missing'});
       }
-      if (source.method !== 'rss' && !['aikorea_board','iris_board','verge_archive','github_advisories','ncloud_notices'].includes(source.method) && parsed.items.length && parsed.items.every(item => item.published.precision === 'day' ? item.published.day > targetDate : item.published.instant >= window.end)) {
+      if (source.method !== 'rss' && !['aikorea_board','iris_board','verge_archive','github_advisories','ncloud_notices','aws_whats_new'].includes(source.method) && parsed.items.length && parsed.items.every(item => item.published.precision === 'day' ? item.published.day > targetDate : item.published.instant >= window.end)) {
         health.errors.push({reason:'Source listing does not reach the target KST day; zero matches cannot be confirmed'});
       }
     }
