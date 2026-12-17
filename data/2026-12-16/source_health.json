@@ -769,37 +769,37 @@
     "status": "ok",
     "method": "github_advisories",
     "url": "https://api.github.com/advisories?per_page=100",
-    "discovered": 100,
-    "saved": 2,
-    "irrelevant": 83,
-    "out_of_window": 15,
+    "discovered": 1001,
+    "saved": 44,
+    "irrelevant": 957,
+    "out_of_window": 0,
     "ambiguous": 0,
     "undated": 0,
     "errors": [],
     "date_sample": [
       {
-        "title": "MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write",
-        "published_at": "2026-12-16T21:47:55.000Z",
+        "title": "The UserPro - Community and User Profile WordPress Plugin plugin for WordPress is vulnerab",
+        "published_at": "2026-12-16T12:32:13.000Z",
         "evidence": "published_at"
       },
       {
-        "title": "vllm: Oversized images can exhaust server memory and disrupt service",
-        "published_at": "2026-12-16T18:30:48.000Z",
+        "title": "A flaw has been found in TOTOLINK EX200 5.2.3c.7200_B20190524. The impacted element is the",
+        "published_at": "2026-12-16T12:32:12.000Z",
         "evidence": "published_at"
       },
       {
-        "title": "vllm explicit truncation-side handling can cause excessive tokenizer resource consumption",
-        "published_at": "2026-12-16T18:29:17.000Z",
+        "title": "A vulnerability was detected in oritera Cairn 0.1.0/0.2.0/0.2.1. The affected element is a",
+        "published_at": "2026-12-16T12:32:12.000Z",
         "evidence": "published_at"
       },
       {
-        "title": "http4s: Unbounded WebSocket message buffering enables denial of service",
-        "published_at": "2026-12-16T18:24:14.000Z",
+        "title": "Origin validation error in Apache Wicket.\n\norg.apache.wicket.protocol.http...",
+        "published_at": "2026-12-16T12:32:11.000Z",
         "evidence": "published_at"
       },
       {
-        "title": "Vite: Network-exposed development server permits remote code execution",
-        "published_at": "2026-12-16T17:26:37.000Z",
+        "title": "An Improper Certificate Validation vulnerability in the ECS communication client (epagngd)",
+        "published_at": "2026-12-16T12:32:11.000Z",
         "evidence": "published_at"
       }
     ]
