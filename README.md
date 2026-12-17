@@ -10,16 +10,17 @@
 
 | ID | 출처 | 방식·위치 |
 |---|---|---|
-| P01 | 국가인공지능전략위원회 | 보도자료 HTML 목록, 동적 상세 링크 확인 전 비활성 |
+| P01 | 국가인공지능전략위원회 | 공식 보도자료 목록 API 페이지 조회 → 상세 HTML, 양쪽 게시일 대조 |
 | P02 | 정책브리핑 | 보도자료 HTML 목록 → 상세 페이지. RSS는 중단되어 사용하지 않음 |
 | P03a / P03b | 과기정통부 / 행안부 | 과기정통부 보도자료 HTML 목록 → 상세; 행안부 공식 보도자료 RSS |
 | P04a / P04b | 개인정보위 / 국가법령정보센터 | 개인정보위 보도자료 HTML 목록 → 상세; 법령센터 경로 미검증 |
-| P05a / P05b / P05c / P05d | 산업통상부 / NIA / NIPA / IRIS | 산업부 보도자료 HTML 목록 → 상세; NIA 보도자료 목록 스크립트 링크 → 상세; NIPA 공지 HTML 목록 → 상세; IRIS 경로 미검증 |
+| P05a / P05b / P05c / P05d | 산업통상부 / NIA / NIPA / IRIS | 산업부·NIA·NIPA 공식 목록 → 상세; IRIS 사업공고 목록 10쪽 → 상세의 공고일자 확인 |
+| E01 | 한국석유공사 | 공식 보도자료 HTML 목록 → 상세의 등록일 확인 |
 | M01a / M01b | OpenAI API / ChatGPT | 공식 변경 기록 HTML의 날짜별 항목 |
 | M02 / M03 | Claude Platform / Gemini API | 공식 변경 기록 HTML의 날짜별 항목 |
 | M04a / M04b / M04c | Microsoft 365 / AWS / Google Cloud | Microsoft 로드맵 미검증; AWS What's New RSS; Vertex AI 공식 RSS |
-| M05a / M05b / M05c | Hugging Face / NAVER Cloud / LG AI Research | 모델·공지 시작점 등록, 상세 경로 미검증 |
+| M05a / M05b / M05c | Hugging Face / NAVER Cloud / LG AI Research | 지정 개발사 모델 API의 생성일·라이선스; NAVER Cloud 공개 공지 데이터; LG AI Research 공식 뉴스 API |
 | S01 / S01b / S02 / S03a / S03b | KISA 보안공지·보고서 / CISA KEV / GitHub Advisories / MSRC | KISA 공식 RSS 2종; CISA 공식 JSON; GitHub 공개 Advisory API; MSRC 미검증 |
-| K01 / K02a / K02b / K02c | AI타임스 / 전자신문 / ZDNET Korea / 연합뉴스 | 각 공식 사이트 시작점 등록, 자동 수집·저장 허용 확인 전 비활성 |
+| K01 / K02a / K02b / K02c | AI타임스 / 전자신문 / ZDNET Korea / 연합뉴스 | 공식 사이트 시작점 등록. 회사용 뉴스 DB 이용허락 미확보 또는 이용 제한으로 비활성 |
 | G01a / G01b / G01c | Reuters / TechCrunch / The Verge | Reuters 미검증; TechCrunch AI RSS; The Verge AI RSS |
-| G02a / G02b / G02c | MIT Technology Review / IEA / OECD.AI | 공식 사이트 시작점 등록, 상세 경로 미검증 |
+| G02a / G02b / G02c | MIT Technology Review / IEA / OECD.AI | MIT 이용조건·IEA 자동 접속 제한 확인 중; OECD.AI 공식 간행물 HTML 목록 |

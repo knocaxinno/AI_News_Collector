@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { windowFor, parsePublished, inWindow, previousKstDate } from '../src/dates.mjs';
-import { parseFeed, parseCisa } from '../src/parse.mjs';
+import { parseFeed, parseCisa, parseHfModels, parseLgNews, parseOecdPublications, parseChangelog } from '../src/parse.mjs';
 import { collectSource } from '../src/collector.mjs';
 import { saveCollection } from '../src/storage.mjs';
 
@@ -22,6 +22,7 @@ test('date-only is held when collection window is narrower than a day', () => {
   assert.equal(parsePublished('2026-02-30'),null);
   assert.equal(parsePublished('16 Dec 2026'),null);
   assert.equal(parsePublished('WED, 16 DEC 2026 16:00:00 KST').instant.toISOString(),'2026-12-16T07:00:00.000Z');
+  assert.equal(parsePublished('2026-12-16T23:59:59.123+09:00').instant.toISOString(),'2026-12-16T14:59:59.123Z');
   assert.throws(() => windowFor('2026-12-16','00:99','24:00'));
 });
 
@@ -46,6 +47,29 @@ test('source collection reports explicit failure, and filters out-of-window reco
   assert.equal(result.health.out_of_window,1);
   const error=await collectSource(source,context,async () => {throw new Error('HTTP 403');});
   assert.equal(error.health.status,'error');
+});
+
+test('official model and publication adapters use original publication dates', () => {
+  const hfSource={url:'https://huggingface.co/api/models'};
+  const models=parseHfModels([{id:'LGAI-EXAONE/Test',createdAt:'2026-12-15T15:00:00.123Z',private:false,gated:false,cardData:{license:'apache-2.0'}}],hfSource,'LGAI-EXAONE');
+  assert.equal(models.length,1);
+  assert.equal(inWindow(models[0].published,windowFor('2026-12-16'),'2026-12-16'),'in');
+  assert.match(models[0].text,/apache-2.0/);
+  const lg=parseLgNews({data:{list:[{seq:12,ttl:'AI 모델 공개',expsYmd:'20261216',cont:'<p>공식 발표</p>'}]}},{url:'https://www.lgresearch.ai/api/board/blog/list'});
+  assert.equal(lg[0].published.day,'2026-12-16');
+  assert.equal(lg[0].url,'https://www.lgresearch.ai/news/view?seq=12');
+  const html='<app-ai-publication-card><a href="/en/ai-publications/test"><h3>AI policy</h3><div class="ghost excerpt-wrapper"><p>Brief</p></div><span class="mr-3">December 16, 2026</span></a></app-ai-publication-card>';
+  const oecd=parseOecdPublications(html,{url:'https://oecd.ai/en/ai-publications'});
+  assert.equal(oecd[0].published.day,'2026-12-16');
+});
+
+test('OpenAI API and ChatGPT release notes use their distinct date layouts', () => {
+  const api='<article><h3>December, 2026</h3><div data-color="secondary" data-size="md" data-variant="outline">Dec 16</div><p>New API feature published today.</p></article>';
+  const chat='<article><h1>ChatGPT release notes</h1><div class="article-content"><h1>December 16, 2026</h1><h2>New feature</h2><p>Available in ChatGPT today.</p><h1>December 15, 2026</h1><p>Earlier feature released yesterday.</p></div></article>';
+  assert.equal(parseChangelog(api,{id:'M01a',name:'API',url:'https://example.org',max_chars:1200})[0].published.day,'2026-12-16');
+  const notes=parseChangelog(chat,{id:'M01b',name:'ChatGPT',url:'https://example.org',max_chars:1200});
+  assert.equal(notes.length,2);
+  assert.equal(notes[0].published.day,'2026-12-16');
 });
 
 test('retention removes oldest date folders and keeps current day', async () => {

@@ -15,7 +15,7 @@ export async function fetchText(url, source, settings, fetchImpl = fetch) {
     const timer = setTimeout(() => controller.abort(), settings.request_timeout_ms);
     let response;
     try {
-      response = await fetchImpl(target,{redirect:'manual',signal:controller.signal,headers:{'user-agent':settings.user_agent,accept:'application/json, application/rss+xml, application/atom+xml, application/xml, text/xml, text/html;q=0.9, */*;q=0.5'}});
+      response = await fetchImpl(target,{redirect:'manual',signal:controller.signal,headers:{'user-agent':settings.user_agent,accept:source.accept || 'application/json, application/rss+xml, application/atom+xml, application/xml, text/xml, text/html;q=0.9, */*;q=0.5'}});
     } finally { clearTimeout(timer); }
     if (response.status >= 300 && response.status < 400) {
       target = new URL(response.headers.get('location'),target).toString();
@@ -34,7 +34,10 @@ export async function fetchText(url, source, settings, fetchImpl = fetch) {
       chunks.push(value);
     }
     const bytes = Buffer.concat(chunks.map(x => Buffer.from(x)));
-    return {text:new TextDecoder('utf-8').decode(bytes),url:target,contentType:response.headers.get('content-type') || ''};
+    const contentType=response.headers.get('content-type') || '';
+    const charset=/charset\s*=\s*([\w-]+)/i.exec(contentType)?.[1]?.toLowerCase();
+    const encoding=charset === 'euc-kr' || charset === 'ks_c_5601-1987' ? 'euc-kr' : 'utf-8';
+    return {text:new TextDecoder(encoding).decode(bytes),url:target,contentType};
   }
   throw new Error('Too many redirects');
 }

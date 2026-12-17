@@ -1,12 +1,23 @@
 [
   {
     "source_id": "P01",
-    "status": "disabled",
-    "method": "html",
+    "status": "ok",
+    "method": "aikorea_board",
     "url": "https://www.aikorea.go.kr/news/press.html",
-    "reason": "목록이 동적 게시판으로 제공되어 상세 링크 추출기 확인 필요",
-    "discovered": 0,
-    "saved": 0
+    "discovered": 10,
+    "saved": 1,
+    "irrelevant": 0,
+    "out_of_window": 0,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "('26. 12. 16.) 국가AI전략위, 부산·거제서 ‘중소기업·항만·조선 AX’ 정책현장 방문",
+        "published_at": "2026-12-16",
+        "evidence": "AI Korea list/detail publication date"
+      }
+    ]
   },
   {
     "source_id": "P02",
@@ -16,17 +27,11 @@
     "discovered": 20,
     "saved": 0,
     "irrelevant": 0,
-    "out_of_window": 1,
+    "out_of_window": 0,
     "ambiguous": 0,
     "undated": 0,
     "errors": [],
-    "date_sample": [
-      {
-        "title": "68년 쌓아온 산림과학 데이터, '모두아이' 타고 국민 일상 속으로 - 국립산림과학원 개방 연구성과물 3만 1천여 건, AI 서비스와 만나 접근성 대폭 향상 20",
-        "published_at": "2026-12-17",
-        "evidence": "listing-row"
-      }
-    ]
+    "date_sample": []
   },
   {
     "source_id": "P03a",
@@ -133,7 +138,7 @@
     "status": "disabled",
     "method": "html",
     "url": "https://www.law.go.kr/",
-    "reason": "공포일 기준 목록/API와 이용조건 미검증",
+    "reason": "공포일 기준 공식 Open API는 신청한 OC 인증값 필수; 공개 웹 목록은 시행일·공포일 구분과 페이지 조회 미검증",
     "discovered": 0,
     "saved": 0
   },
@@ -233,12 +238,41 @@
   },
   {
     "source_id": "P05d",
-    "status": "disabled",
+    "status": "partial",
+    "method": "iris_board",
+    "url": "https://www.iris.go.kr/contents/retrieveBsnsAncmListView.do",
+    "discovered": 4,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 0,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [
+      {
+        "reason": "IRIS page 2 contains only repeated announcement IDs; later pages not verified"
+      }
+    ],
+    "date_sample": []
+  },
+  {
+    "source_id": "E01",
+    "status": "ok",
     "method": "html",
-    "url": "https://www.iris.go.kr/",
-    "reason": "공고 목록 경로와 이용조건 미검증",
-    "discovered": 0,
-    "saved": 0
+    "url": "https://www.knoc.co.kr/sub11/sub11_1.jsp?bid=NEWS&mode=list&page=1&psize=12",
+    "discovered": 12,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 1,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "[보도자료] 한국석유공사, ´2026 공공기관 인공지능(AI) 혁신 챌린지´ 인공지능(AI) 혁신상 수상 (2026.10.29.)",
+        "published_at": "2026-10-29",
+        "evidence": "labeled-date"
+      }
+    ]
   },
   {
     "source_id": "M01a",
@@ -285,18 +319,38 @@
     "status": "ok",
     "method": "changelog",
     "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
-    "discovered": 1,
+    "discovered": 175,
     "saved": 0,
     "irrelevant": 0,
-    "out_of_window": 1,
+    "out_of_window": 175,
     "ambiguous": 0,
     "undated": 0,
     "errors": [],
     "date_sample": [
       {
-        "title": "ChatGPT 릴리스 노트: Voice on macOS desktop app is retiring (effective January 15, 2026)",
-        "published_at": "2026-01-15",
-        "evidence": "changelog-heading"
+        "title": "ChatGPT 릴리스 노트 · December 15, 2026: Email your dot on ChatGPT Plus We’re rolling out email",
+        "published_at": "2026-12-15",
+        "evidence": "changelog-date-heading"
+      },
+      {
+        "title": "ChatGPT 릴리스 노트 · December 14, 2026: Chat and Work are now in one place We're simplifying t",
+        "published_at": "2026-12-14",
+        "evidence": "changelog-date-heading"
+      },
+      {
+        "title": "ChatGPT 릴리스 노트 · December 11, 2026: GPT-6.3 Astra in ChatGPT We’re rolling out GPT-6.3 Ast",
+        "published_at": "2026-12-11",
+        "evidence": "changelog-date-heading"
+      },
+      {
+        "title": "ChatGPT 릴리스 노트 · December 10, 2026: Shop your ChatGPT Images Designs and Merchandise Now y",
+        "published_at": "2026-12-10",
+        "evidence": "changelog-date-heading"
+      },
+      {
+        "title": "ChatGPT 릴리스 노트 · December 9, 2026: Connect your lab results and find healthcare appointmen",
+        "published_at": "2026-12-09",
+        "evidence": "changelog-date-heading"
       }
     ]
   },
@@ -385,7 +439,7 @@
     "status": "disabled",
     "method": "html",
     "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap",
-    "reason": "동적 필터·게시일 추출 방식 미검증",
+    "reason": "공개 releasecommunications API 확인; created 시각의 시간대 표기 없어 KST 게시일 확정 불가",
     "discovered": 0,
     "saved": 0
   },
@@ -396,8 +450,8 @@
     "url": "https://aws.amazon.com/new/feed/",
     "discovered": 100,
     "saved": 3,
-    "irrelevant": 79,
-    "out_of_window": 18,
+    "irrelevant": 80,
+    "out_of_window": 17,
     "ambiguous": 0,
     "undated": 0,
     "errors": [],
@@ -418,13 +472,13 @@
         "evidence": "feed:published"
       },
       {
-        "title": "Amazon EC2 M8a instances now available in the Europe (Stockholm) Region",
-        "published_at": "2026-12-16T17:58:00.000Z",
+        "title": "Amazon WorkSpaces Applications introduces WorkSpaces network optimization",
+        "published_at": "2026-12-16T19:00:00.000Z",
         "evidence": "feed:published"
       },
       {
-        "title": "Amazon Connect Customer makes it easier to authenticate data requests in agentic CX design",
-        "published_at": "2026-12-16T17:13:00.000Z",
+        "title": "Amazon EC2 M8a instances now available in the Europe (Stockholm) Region",
+        "published_at": "2026-12-16T17:58:00.000Z",
         "evidence": "feed:published"
       }
     ]
@@ -471,30 +525,123 @@
   },
   {
     "source_id": "M05a",
-    "status": "disabled",
-    "method": "html",
-    "url": "https://huggingface.co/models",
-    "reason": "개발사 계정·라이선스 검증 대상 미선정",
-    "discovered": 0,
-    "saved": 0
+    "status": "ok",
+    "method": "hf_models",
+    "url": "https://huggingface.co/api/models",
+    "discovered": 150,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 150,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "LGAI-EXAONE/K-EXAONE-2.0-750B-A37B-DSpark 모델 공개",
+        "published_at": "2026-07-30T08:48:54.000Z",
+        "evidence": "Hugging Face createdAt"
+      },
+      {
+        "title": "LGAI-EXAONE/K-EXAONE-2.0-750B-A37B-NVFP4 모델 공개",
+        "published_at": "2026-07-30T08:48:26.000Z",
+        "evidence": "Hugging Face createdAt"
+      },
+      {
+        "title": "LGAI-EXAONE/K-EXAONE-2.0-750B-A37B-FP8 모델 공개",
+        "published_at": "2026-07-30T08:47:52.000Z",
+        "evidence": "Hugging Face createdAt"
+      },
+      {
+        "title": "LGAI-EXAONE/K-EXAONE-2.0-750B-A37B 모델 공개",
+        "published_at": "2026-07-29T02:52:49.000Z",
+        "evidence": "Hugging Face createdAt"
+      },
+      {
+        "title": "LGAI-EXAONE/EXAONE-4.5-33B-AWQ 모델 공개",
+        "published_at": "2026-04-22T15:17:43.000Z",
+        "evidence": "Hugging Face createdAt"
+      }
+    ]
   },
   {
     "source_id": "M05b",
-    "status": "disabled",
-    "method": "html",
-    "url": "https://www.ncloud.com/",
-    "reason": "공식 공지 목록 경로 미검증",
-    "discovered": 0,
-    "saved": 0
+    "status": "ok",
+    "method": "ncloud_notices",
+    "url": "https://www.ncloud.com/support/notice/all",
+    "discovered": 10,
+    "saved": 0,
+    "irrelevant": 10,
+    "out_of_window": 0,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "Security Monitoring 서비스 WAF 기존 상품 종료 및 신규 상품 재출시 및 가입 전환 안내 (2027.03.25, Classic 환경)",
+        "published_at": "2026-12-15T02:03:58.000Z",
+        "evidence": "NAVER Cloud regYmdt"
+      },
+      {
+        "title": "GPU 서버 이미지 NVIDIA GPU 드라이버 보안 업데이트 적용 안내",
+        "published_at": "2026-12-11T01:24:19.000Z",
+        "evidence": "NAVER Cloud regYmdt"
+      },
+      {
+        "title": "[수정 공지] Ncloud Storage 인프라 개선 작업 안내 (2026.12.18)",
+        "published_at": "2026-12-09T09:04:45.000Z",
+        "evidence": "NAVER Cloud regYmdt"
+      },
+      {
+        "title": "Video Player Enhancement 상품 내 Media Analytics 기능 제공 종료 안내 (2027.02.04)",
+        "published_at": "2026-12-09T08:33:15.000Z",
+        "evidence": "NAVER Cloud regYmdt"
+      },
+      {
+        "title": "NIMORO 서비스 종료 안내 (2027.01.21)",
+        "published_at": "2026-12-07T04:44:53.000Z",
+        "evidence": "NAVER Cloud regYmdt"
+      }
+    ]
   },
   {
     "source_id": "M05c",
-    "status": "disabled",
-    "method": "html",
-    "url": "https://www.lgresearch.ai/",
-    "reason": "공식 뉴스 목록 경로 미검증",
-    "discovered": 0,
-    "saved": 0
+    "status": "ok",
+    "method": "lg_news_api",
+    "url": "https://www.lgresearch.ai/api/board/blog/list",
+    "discovered": 30,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 30,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "Agentic AI 연구의 중심, LG AI연구원 앤아버 센터",
+        "published_at": "2026-11-19",
+        "evidence": "LG AI Research expsYmd"
+      },
+      {
+        "title": "배움을 넘어 하나의 커뮤니티로 연결된 ‘LG Aimers Connect Day’",
+        "published_at": "2026-11-18",
+        "evidence": "LG AI Research expsYmd"
+      },
+      {
+        "title": "K-EXAONE 2.5 API 무료 공개",
+        "published_at": "2026-11-09",
+        "evidence": "LG AI Research expsYmd"
+      },
+      {
+        "title": "LG AI연구원, AI 컴플라이언스 및 지식재산권 보호 기술력 인정받아",
+        "published_at": "2026-11-04",
+        "evidence": "LG AI Research expsYmd"
+      },
+      {
+        "title": "기술과 현장을 잇는 실질적 변화: LG AI연구원 아카데미팀",
+        "published_at": "2026-10-20",
+        "evidence": "LG AI Research expsYmd"
+      }
+    ]
   },
   {
     "source_id": "S01",
@@ -661,7 +808,7 @@
     "status": "disabled",
     "method": "html",
     "url": "https://msrc.microsoft.com/update-guide",
-    "reason": "공개 API·게시일 경로 미검증",
+    "reason": "공개 CVRF 업데이트 API 확인; 월간 문서가 약 37 MB여서 AI 관련 취약점 단위 추출기 미구현",
     "discovered": 0,
     "saved": 0
   },
@@ -697,7 +844,7 @@
     "status": "disabled",
     "method": "html",
     "url": "https://www.yna.co.kr/",
-    "reason": "자동 수집·저장 허용 범위 미확인",
+    "reason": "공식 RSS는 개인·비상업적 이용만 허용; 회사용 수집에는 별도 서면 허가 필요",
     "discovered": 0,
     "saved": 0
   },
@@ -795,7 +942,7 @@
     "status": "disabled",
     "method": "html",
     "url": "https://www.technologyreview.com/",
-    "reason": "AI 분야 피드·자동 저장 허용 범위 미확인",
+    "reason": "공식 이용약관이 AI 시스템에 콘텐츠 사용을 사전 서면 동의 없이 금지",
     "discovered": 0,
     "saved": 0
   },
@@ -804,17 +951,48 @@
     "status": "disabled",
     "method": "html",
     "url": "https://www.iea.org/",
-    "reason": "보고서 목록·발행일 경로 미검증",
+    "reason": "공식 뉴스·보고서 목록 확인; 자동 HTTP 접속은 Cloudflare 확인 화면으로 차단",
     "discovered": 0,
     "saved": 0
   },
   {
     "source_id": "G02c",
-    "status": "disabled",
-    "method": "html",
-    "url": "https://oecd.ai/",
-    "reason": "정책 자료 목록·발행일 경로 미검증",
-    "discovered": 0,
-    "saved": 0
+    "status": "ok",
+    "method": "oecd_publications",
+    "url": "https://oecd.ai/en/ai-publications",
+    "discovered": 10,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 10,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "AI incidents and hazards in the media: Evidence from German-language coverage",
+        "published_at": "2026-11-17",
+        "evidence": "OECD.AI card date"
+      },
+      {
+        "title": "OECD Digital Economy and Society Outlook 2026 | Spotlight on powering AI progress: The fut",
+        "published_at": "2026-11-06",
+        "evidence": "OECD.AI card date"
+      },
+      {
+        "title": "Securing AI compute",
+        "published_at": "2026-10-16",
+        "evidence": "OECD.AI card date"
+      },
+      {
+        "title": "Agentic AI in organisations",
+        "published_at": "2026-09-24",
+        "evidence": "OECD.AI card date"
+      },
+      {
+        "title": "Competition in the age of AI",
+        "published_at": "2026-07-30",
+        "evidence": "OECD.AI card date"
+      }
+    ]
   }
 ]

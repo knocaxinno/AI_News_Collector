@@ -1,13 +1,14 @@
 import crypto from 'node:crypto';
 import { attribute, canonicalUrl, cleanHtml, extractLinks, htmlDocument } from './text.mjs';
-import { parsePublished, inWindow, formatPublished } from './dates.mjs';
-import { parseFeed, parseChangelog, parseCisa, parseGithubAdvisories } from './parse.mjs';
+import { parsePublished, inWindow, formatPublished, kstDate } from './dates.mjs';
+import { parseFeed, parseChangelog, parseCisa, parseGithubAdvisories, parseNcloudNotices, parseLgNews, parseOecdPublications, parseHfModels } from './parse.mjs';
 import { fetchText } from './http.mjs';
 
 const AI_TERMS = /(?:\bAI\b|\bAX\b|인공지능|생성형|머신러닝|기계학습|딥러닝|거대언어|대형언어|LLM|ChatGPT|Claude|Gemini|Copilot|디지털 트윈|digital twin|agentic|artificial intelligence)/i;
 const SECURITY_TERMS = /(?:\bAI\b|LLM|MCP|RAG|Copilot|OpenAI|Anthropic|Gemini|LangChain|LlamaIndex|transformers|Hugging Face|Ollama|vLLM|ChromaDB|TensorFlow|PyTorch|Jupyter|prompt injection|생성형|인공지능)/i;
 
 function relevant(item, source) {
+  if (source.ai_filter) return AI_TERMS.test(`${item.title} ${item.text}`);
   if (source.group === 'government' || source.group === 'energy') return AI_TERMS.test(item.title);
   if (source.group === 'security') return SECURITY_TERMS.test(`${item.title} ${item.text}`);
   if (source.id === 'M04b') return AI_TERMS.test(`${item.title} ${item.text}`);
@@ -63,7 +64,8 @@ async function htmlItems(source, settings, fetcher, window, targetDate) {
           catch(error) { errors.push({url:attachmentUrl,reason:`MD attachment: ${String(error.message).slice(0,120)}`}); }
         } else errors.push({url:link.url,reason:'MD attachment not found; HTML has title only'});
       }
-      items.push({title:link.title,url:link.url,published,date_evidence:evidence,text,attachment_url:attachmentUrl});
+      const fullTitle=source.id === 'E01' ? cleanHtml(/<th\b[^>]*>\s*제&nbsp;&nbsp;목\s*<\/th>\s*<td\b[^>]*>([\s\S]*?)<\/td>/i.exec(result.text)?.[1] || link.title) : link.title;
+      items.push({title:fullTitle,url:link.url,published,date_evidence:evidence,text,attachment_url:attachmentUrl});
     } catch (error) { errors.push({url:link.url,reason:String(error.message).slice(0,180)}); }
   }
   return {items,discovered:links.length,errors};
@@ -95,24 +97,124 @@ async function niaItems(source, settings, fetcher) {
   return {items,discovered:links.length,errors};
 }
 
+async function irisItems(source, settings, fetcher) {
+  const links=[],seen=new Set(),errors=[];
+  let reachedLimit=false;
+  for (let page=1;page<=source.max_pages;page++) {
+    const pageUrl=new URL(source.url);
+    pageUrl.searchParams.set('pageIndex',String(page));
+    const listing=await fetcher(pageUrl.toString(),source,settings);
+    let found=0, rawCount=0;
+    for (const match of listing.text.matchAll(/<a\b[^>]*onclick="f_bsnsAncmListForm_view\('(\d+)'[^"<>]*"[^>]*>([\s\S]*?)<\/a>/gi)) {
+      rawCount++;
+      const url=canonicalUrl(`/contents/retrieveBsnsAncmView.do?ancmId=${match[1]}`,source.url);
+      const title=cleanHtml(match[2]);
+      if (!url || !title || seen.has(url)) continue;
+      links.push({url,title});seen.add(url);found++;
+    }
+    if (!found) {
+      if (rawCount) errors.push({reason:`IRIS page ${page} contains only repeated announcement IDs; later pages not verified`});
+      break;
+    }
+    if (page === source.max_pages) reachedLimit=true;
+  }
+  if (!links.length) throw new Error('IRIS announcement links missing');
+  if (reachedLimit) errors.push({reason:`IRIS page limit ${source.max_pages} reached; remaining announcements not checked`});
+  const items=[];
+  for (const link of links.filter(x=>relevant({title:x.title,text:''},source)).slice(0,settings.max_detail_pages_per_source)) {
+    try {
+      const detail=await fetcher(link.url,source,settings);
+      const date=/<strong>\s*공고일자\s*<\/strong>\s*<span>\s*(20\d{2}-\d{1,2}-\d{1,2})\s*<\/span>/i.exec(detail.text)?.[1];
+      const published=parsePublished(date,'KST');
+      if (!published) {errors.push({url:link.url,reason:'IRIS announcement date missing'});continue;}
+      const agency=/<strong>\s*소관부처\s*<\/strong>\s*<span>([^<]+)<\/span>/i.exec(detail.text)?.[1];
+      const number=/<strong>\s*공고번호\s*<\/strong>\s*<span>([^<]+)<\/span>/i.exec(detail.text)?.[1];
+      const period=/<strong>\s*접수기간\s*<\/strong>\s*<span>([^<]+)<\/span>/i.exec(detail.text)?.[1];
+      const bodyStart=detail.text.indexOf('<div class="tb_contents">');
+      const text=[agency&&`소관부처 ${agency}`,number&&`공고번호 ${number}`,period&&`접수기간 ${cleanHtml(period)}`,bodyStart>=0&&cleanHtml(detail.text.slice(bodyStart,bodyStart+4000))].filter(Boolean).join(' · ');
+      items.push({title:link.title,url:link.url,published,date_evidence:'IRIS detail 공고일자',text});
+    } catch(error) {errors.push({url:link.url,reason:String(error.message).slice(0,180)});}
+  }
+  return {items,discovered:links.length,errors};
+}
+
+async function aiKoreaItems(source, settings, fetcher, targetDate) {
+  const items=[],errors=[],seen=new Set();
+  let exhausted=false;
+  for (let page=1;page<=source.max_pages;page++) {
+    const apiUrl=new URL('/web/renew/ajax/list.do',source.url);
+    apiUrl.search=new URLSearchParams({menu_cd:'000012',currentPage:String(page),searchData:'data',searchText:''}).toString();
+    const response=await fetcher(apiUrl.toString(),source,settings);
+    const data=JSON.parse(response.text);
+    if (!Array.isArray(data.brdList) || !data.pagingInfoVO) throw new Error('AI Korea board list changed');
+    if (!data.brdList.length) {exhausted=true;break;}
+    let oldest=null;
+    for (const row of data.brdList) {
+      const title=cleanHtml(row.title || '');
+      const published=parsePublished(row.disp_write_dt,'KST');
+      if (!row.num || !title || !published) {errors.push({reason:`AI Korea page ${page}: invalid row`});continue;}
+      if (published.precision !== 'day') {errors.push({reason:`AI Korea page ${page}: date precision changed`});continue;}
+      oldest=oldest && oldest < published.day ? oldest : published.day;
+      if (seen.has(row.num)) continue;
+      seen.add(row.num);
+      if (published.day !== targetDate) continue;
+      const url=canonicalUrl(`/news/press_view.html?num=${encodeURIComponent(row.num)}`,source.url);
+      try {
+        const detail=await fetcher(url,{...source,accept:'text/html'},settings);
+        const detailDate=/<div\b[^>]*class="write-info"[^>]*>\s*<span>\s*(20\d{2}[.\/-]\d{1,2}[.\/-]\d{1,2})\s*<\/span>/i.exec(detail.text)?.[1];
+        const checked=parsePublished(detailDate,'KST');
+        if (!checked || checked.day !== published.day) {errors.push({url,reason:'AI Korea detail date differs from listing'});continue;}
+        const body=/<div\b[^>]*class="sub-write-cont board_read"[^>]*>([\s\S]*?)<\/article>/i.exec(detail.text)?.[1];
+        if (!body) {errors.push({url,reason:'AI Korea detail body missing'});continue;}
+        items.push({title,url,published,date_evidence:'AI Korea list/detail publication date',text:cleanHtml(body)});
+      } catch(error) {errors.push({url,reason:String(error.message).slice(0,180)});}
+    }
+    if (oldest && oldest < targetDate) {exhausted=true;break;}
+    if (page >= Number(data.pagingInfoVO.totalPageCount || 0)) {exhausted=true;break;}
+  }
+  if (!exhausted) errors.push({reason:`AI Korea page limit ${source.max_pages} reached; later pages not checked`});
+  return {items,discovered:seen.size,errors};
+}
+
+async function hfItems(source, settings, fetcher) {
+  const items=[],errors=[];
+  for (const author of source.authors) {
+    try {
+      const url=new URL(source.url);
+      url.search=new URLSearchParams({author,sort:'createdAt',direction:'-1',limit:'30',full:'true',cardData:'true'}).toString();
+      const response=await fetcher(url.toString(),source,settings);
+      items.push(...parseHfModels(JSON.parse(response.text),source,author));
+    } catch(error) {errors.push({author,reason:String(error.message).slice(0,180)});}
+  }
+  if (errors.length === source.authors.length) throw new Error('All Hugging Face authors failed');
+  return {items,errors};
+}
+
 export async function collectSource(source, context, fetcher = fetchText) {
   const {settings,window,targetDate,now} = context;
   if (!source.enabled) return {items:[],health:{source_id:source.id,status:'disabled',method:source.method,url:source.url,reason:source.reason || 'disabled',discovered:0,saved:0}};
   const health = {source_id:source.id,status:'ok',method:source.method,url:source.url,discovered:0,saved:0,irrelevant:0,out_of_window:0,ambiguous:0,undated:0,errors:[]};
   try {
     let parsed;
-    if (source.method === 'html' || source.method === 'nia_board') {
-      parsed = source.method === 'nia_board' ? await niaItems(source,settings,fetcher) : await htmlItems(source,settings,fetcher,window,targetDate);
-      health.discovered=parsed.discovered;
+    if (['html','nia_board','iris_board','aikorea_board','hf_models'].includes(source.method)) {
+      parsed = source.method === 'nia_board' ? await niaItems(source,settings,fetcher) : source.method === 'iris_board' ? await irisItems(source,settings,fetcher) : source.method === 'aikorea_board' ? await aiKoreaItems(source,settings,fetcher,targetDate) : source.method === 'hf_models' ? await hfItems(source,settings,fetcher) : await htmlItems(source,settings,fetcher,window,targetDate);
+      health.discovered=parsed.discovered ?? parsed.items.length;
       health.errors=parsed.errors;
     } else {
-      const response = await fetcher(source.url,source,settings);
+      const requestUrl=new URL(source.url);
+      if (source.method === 'lg_news_api') {
+        requestUrl.search=new URLSearchParams({pg:'1',pgSz:'30',schExpsYn:'Y',schLangTp:'KR',schExpsYmd:kstDate(now).replaceAll('-',''),schNotCatgCd:'BAAACC',sordFld:'sort',sordMetd:'ASC'}).toString();
+      }
+      const response = await fetcher(requestUrl.toString(),source,settings);
       if (source.method === 'rss') parsed={items:parseFeed(response.text,source),errors:[]};
       else if (source.method === 'changelog') parsed={items:parseChangelog(response.text,source),errors:[]};
       else if (source.method === 'cisa_kev') parsed={items:parseCisa(JSON.parse(response.text),source),errors:[]};
       else if (source.method === 'github_advisories') parsed={items:parseGithubAdvisories(JSON.parse(response.text)),errors:[]};
+      else if (source.method === 'ncloud_notices') parsed={items:parseNcloudNotices(response.text,source),errors:[]};
+      else if (source.method === 'lg_news_api') parsed={items:parseLgNews(JSON.parse(response.text),source),errors:[]};
+      else if (source.method === 'oecd_publications') parsed={items:parseOecdPublications(response.text,source),errors:[]};
       else throw new Error(`Unknown method: ${source.method}`);
-      if ((source.method === 'changelog' || source.method === 'rss') && parsed.items.length === 0) throw new Error('No dated entries found; parser or feed may have changed');
+      if (['changelog','rss','ncloud_notices','lg_news_api','oecd_publications'].includes(source.method) && parsed.items.length === 0) throw new Error('No dated entries found; parser or feed may have changed');
       health.discovered=parsed.items.length;
     }
     health.date_sample=parsed.items.slice(0,5).map(x => ({title:x.title.slice(0,90),published_at:formatPublished(x.published),evidence:x.date_evidence}));

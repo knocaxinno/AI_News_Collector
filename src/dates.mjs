@@ -33,6 +33,10 @@ export function parsePublished(raw, zone = 'unknown') {
   if (typeof raw !== 'string') return null;
   const s = raw.trim().replace(/\s+/g, ' ');
   if (!s) return null;
+  if (/^20\d{2}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})$/i.test(s)) {
+    const instant=new Date(s);
+    return Number.isNaN(instant.getTime()) ? null : {precision:'instant',instant,raw:s};
+  }
   let korean = /(?:^|\s)(\d{1,2})\s*(\d{1,2})월\s*(20\d{2})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*KST)?/i.exec(s);
   if (korean) {
     const d=Number(korean[1]), mo=Number(korean[2]), y=Number(korean[3]);

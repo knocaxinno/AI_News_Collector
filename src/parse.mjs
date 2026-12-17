@@ -37,7 +37,8 @@ function dateFromHeading(text, currentYear) {
 }
 
 export function parseChangelog(html, source) {
-  if (source.id === 'M01a') return parseOpenAiChangelog(html,source);
+  if (source.id === 'M01a') return parseOpenAiApiChangelog(html,source);
+  if (source.id === 'M01b') return parseOpenAiChangelog(html,source);
   if (source.id === 'M03') return parseGeminiChangelog(html,source);
   const body = pageBody(html);
   const headings = [...body.matchAll(/<h([2-4])\b[^>]*>([\s\S]*?)<\/h\1>/gi)].map(m => ({start:m.index,end:m.index+m[0].length,level:Number(m[1]),text:cleanHtml(m[2])}));
@@ -76,7 +77,7 @@ function parseGeminiChangelog(html,source) {
   return result;
 }
 
-function parseOpenAiChangelog(html,source) {
+function parseOpenAiApiChangelog(html,source) {
   const body=pageBody(html);
   const months=[...body.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>/gi)]
     .map(m => ({index:m.index,text:cleanHtml(m[1])}))
@@ -96,6 +97,22 @@ function parseOpenAiChangelog(html,source) {
     const text=cleanHtml(raw).slice(0,source.max_chars || 1200);
     if (text.length < 15) continue;
     items.push({title:`${source.name} · ${badge[1]}: ${text.slice(0,100)}`,url:source.url,published,date_evidence:'changelog-date-badge',text});
+  }
+  return items;
+}
+
+function parseOpenAiChangelog(html,source) {
+  const body=pageBody(html);
+  const headings=[...body.matchAll(/<h1\b[^>]*>\s*((?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+20\d{2})\s*<\/h1>/gi)];
+  const items=[];
+  for (let i=0;i<headings.length;i++) {
+    const heading=headings[i];
+    const published=parsePublished(heading[1]);
+    if (!published) continue;
+    const raw=body.slice(heading.index+heading[0].length,Math.min(headings[i+1]?.index ?? body.length,heading.index+heading[0].length+5000));
+    const text=cleanHtml(raw).slice(0,source.max_chars || 1200);
+    if (text.length < 15) continue;
+    items.push({title:`${source.name} · ${heading[1]}: ${text.slice(0,100)}`,url:source.url,published,date_evidence:'changelog-date-heading',text});
   }
   return items;
 }
@@ -120,4 +137,63 @@ export function parseGithubAdvisories(json) {
     text:[v.description,...(v.vulnerabilities || []).map(x => x.package?.name)].filter(Boolean).join(' '),
     external_id:v.ghsa_id
   })).filter(v => v.url && v.published);
+}
+
+export function parseNcloudNotices(html, source) {
+  const marker=String(html).indexOf('id="__NUXT_DATA__"');
+  if (marker < 0) throw new Error('NAVER Cloud Nuxt data missing');
+  const start=html.indexOf('>',marker)+1, end=html.indexOf('</script>',start);
+  if (start < 1 || end < start) throw new Error('NAVER Cloud Nuxt data malformed');
+  const values=JSON.parse(html.slice(start,end));
+  if (!Array.isArray(values)) throw new Error('NAVER Cloud Nuxt data invalid');
+  const rows=values.filter(x => x && typeof x === 'object' && !Array.isArray(x) && 'noticeId' in x && 'title' in x && 'regYmdt' in x);
+  if (!rows.length) throw new Error('NAVER Cloud notices missing');
+  return rows.map(row => {
+    const id=values[row.noticeId], title=String(values[row.title] || '').trim();
+    const published=parsePublished(values[row.regYmdt],'KST');
+    const url=canonicalUrl(`/support/notice/all/${id}`,source.url);
+    return {title,url,published,date_evidence:'NAVER Cloud regYmdt',text:'',external_id:String(id)};
+  }).filter(x => x.title && x.url && x.published);
+}
+
+export function parseLgNews(json, source) {
+  const rows=json?.data?.list;
+  if (!Array.isArray(rows)) throw new Error('LG AI Research news list missing');
+  return rows.map(row => {
+    const date=/^(20\d{2})(\d{2})(\d{2})$/.exec(String(row.expsYmd || ''));
+    const published=date ? parsePublished(`${date[1]}-${date[2]}-${date[3]}`) : null;
+    return {
+      title:cleanHtml(row.ttl || ''),
+      url:canonicalUrl(`/news/view?seq=${row.seq}`,source.url),
+      published,date_evidence:'LG AI Research expsYmd',
+      text:cleanHtml(row.cont || ''),external_id:String(row.seq)
+    };
+  }).filter(x => x.title && x.url && x.published);
+}
+
+export function parseOecdPublications(html, source) {
+  const blocks=[...String(html).matchAll(/<app-ai-publication-card\b[^>]*>([\s\S]*?)<\/app-ai-publication-card>/gi)];
+  if (!blocks.length) throw new Error('OECD.AI publication cards missing');
+  return blocks.map(([,block]) => {
+    const href=/<a\b[^>]*href="([^"]*\/ai-publications\/[^\"]+)"/i.exec(block)?.[1];
+    const title=cleanHtml(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i.exec(block)?.[1] || '');
+    const date=/<span\b[^>]*class="mr-3"[^>]*>([^<]+)<\/span>/i.exec(block)?.[1];
+    const excerpt=cleanHtml(/<div\b[^>]*class="ghost excerpt-wrapper"[^>]*>([\s\S]*?)<\/div>/i.exec(block)?.[1] || '');
+    return {title,url:canonicalUrl(href,source.url),published:parsePublished(date),date_evidence:'OECD.AI card date',text:excerpt};
+  }).filter(x => x.title && x.url && x.published);
+}
+
+export function parseHfModels(json, source, author) {
+  if (!Array.isArray(json)) throw new Error('Hugging Face model list missing');
+  return json.map(model => {
+    const id=String(model.id || '');
+    if (!id.startsWith(`${author}/`) || model.private) return null;
+    const published=parsePublished(model.createdAt);
+    const license=model.cardData?.license || '미표시';
+    return {
+      title:`${id} 모델 공개`,url:canonicalUrl(`https://huggingface.co/${id}`,source.url),
+      published,date_evidence:'Hugging Face createdAt',external_id:id,
+      text:`개발사 계정: ${author}. 라이선스: ${license}. 공개 범위: ${model.gated ? '접근 승인 필요' : '공개'}. 모델 카드에서 용도와 제한을 확인할 것.`
+    };
+  }).filter(x => x?.url && x.published);
 }
