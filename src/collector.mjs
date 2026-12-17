@@ -190,6 +190,31 @@ async function hfItems(source, settings, fetcher) {
   return {items,errors};
 }
 
+function beforeWindow(item, window, targetDate) {
+  return item.published.precision === 'day' ? item.published.day < targetDate : item.published.instant < window.start;
+}
+
+async function pagedFeedItems(source, settings, fetcher, window, targetDate) {
+  const items=[],errors=[],seen=new Set();
+  let reachedEarlierDate=false;
+  for (let page=1;page<=source.max_pages;page++) {
+    const url=new URL(source.url);
+    if (page > 1) url.searchParams.set(source.rss_page_param,String(page));
+    const response=await fetcher(url.toString(),source,settings);
+    const pageItems=parseFeed(response.text,source);
+    let added=0;
+    for (const item of pageItems) {
+      const key=`${item.url}|${formatPublished(item.published)}`;
+      if (seen.has(key)) continue;
+      seen.add(key);items.push(item);added++;
+    }
+    if (!added) {errors.push({reason:`RSS page ${page} repeated prior items`});break;}
+    if (pageItems.some(item => beforeWindow(item,window,targetDate))) {reachedEarlierDate=true;break;}
+  }
+  if (!reachedEarlierDate) errors.push({reason:`RSS pages do not reach the start of the target KST day (limit ${source.max_pages})`});
+  return {items,errors};
+}
+
 export async function collectSource(source, context, fetcher = fetchText) {
   const {settings,window,targetDate,now} = context;
   if (!source.enabled) return {items:[],health:{source_id:source.id,status:'disabled',method:source.method,url:source.url,reason:source.reason || 'disabled',discovered:0,saved:0}};
@@ -205,8 +230,8 @@ export async function collectSource(source, context, fetcher = fetchText) {
       if (source.method === 'lg_news_api') {
         requestUrl.search=new URLSearchParams({pg:'1',pgSz:'30',schExpsYn:'Y',schLangTp:'KR',schExpsYmd:kstDate(now).replaceAll('-',''),schNotCatgCd:'BAAACC',sordFld:'sort',sordMetd:'ASC'}).toString();
       }
-      const response = await fetcher(requestUrl.toString(),source,settings);
-      if (source.method === 'rss') parsed={items:parseFeed(response.text,source),errors:[]};
+      const response = source.method === 'rss' && source.rss_page_param ? null : await fetcher(requestUrl.toString(),source,settings);
+      if (source.method === 'rss') parsed=source.rss_page_param ? await pagedFeedItems(source,settings,fetcher,window,targetDate) : {items:parseFeed(response.text,source),errors:[]};
       else if (source.method === 'changelog') parsed={items:parseChangelog(response.text,source),errors:[]};
       else if (source.method === 'cisa_kev') parsed={items:parseCisa(JSON.parse(response.text),source),errors:[]};
       else if (source.method === 'github_advisories') parsed={items:parseGithubAdvisories(JSON.parse(response.text)),errors:[]};
@@ -216,7 +241,8 @@ export async function collectSource(source, context, fetcher = fetchText) {
       else throw new Error(`Unknown method: ${source.method}`);
       if (['changelog','rss','ncloud_notices','lg_news_api','oecd_publications'].includes(source.method) && parsed.items.length === 0) throw new Error('No dated entries found; parser or feed may have changed');
       health.discovered=parsed.items.length;
-      if (source.method === 'rss' && !parsed.items.some(item => item.published.precision === 'day' ? item.published.day < targetDate : item.published.instant < window.start)) {
+      health.errors.push(...(parsed.errors || []));
+      if (source.method === 'rss' && !source.rss_page_param && !parsed.items.some(item => beforeWindow(item,window,targetDate))) {
         health.errors.push({reason:'Feed does not reach the start of the target KST day; earlier publications may be missing'});
       }
     }

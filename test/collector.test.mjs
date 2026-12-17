@@ -47,6 +47,18 @@ test('short feed signals possible missing items earlier in the target day', asyn
   assert.match(result.health.errors[0].reason,/may be missing/);
 });
 
+test('paged RSS reads an older page before marking the target day covered', async () => {
+  const source={id:'T',name:'Paged feed',group:'media_global',method:'rss',url:'https://example.org/feed',rss_page_param:'paged',max_pages:3,enabled:true};
+  const context={settings:{},window:windowFor('2026-12-16'),targetDate:'2026-12-16',now:new Date('2026-12-17T00:00:00Z')};
+  const first='<rss><channel><item><title>Today AI</title><link>https://example.org/a</link><pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate></item></channel></rss>';
+  const second='<rss><channel><item><title>Yesterday AI</title><link>https://example.org/b</link><pubDate>Tue, 15 Dec 2026 14:00:00 GMT</pubDate></item></channel></rss>';
+  const visited=[];
+  const result=await collectSource(source,context,async url => {visited.push(url);return {text:url.includes('paged=2') ? second : first};});
+  assert.equal(visited.length,2);
+  assert.equal(result.items.length,1);
+  assert.equal(result.health.status,'ok');
+});
+
 test('source collection reports explicit failure, and filters out-of-window records', async () => {
   const source={id:'S02',name:'CISA',group:'security',method:'cisa_kev',url:'https://example.org/kev.json',enabled:true,max_chars:300};
   const json={vulnerabilities:[{cveID:'CVE-2026-0001',vendorProject:'OpenAI',product:'Example',dateAdded:'2026-12-16',shortDescription:'AI issue'},{cveID:'CVE-2026-0002',vendorProject:'OpenAI',product:'Example',dateAdded:'2026-12-15',shortDescription:'AI issue'}]};

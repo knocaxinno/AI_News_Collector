@@ -30,7 +30,7 @@
   {"id":"K02b","name":"ZDNET Korea","group":"media_ko","method":"html","url":"https://zdnet.co.kr/","enabled":false,"reason":"자동 수집·저장 허용 범위 미확인"},
   {"id":"K02c","name":"연합뉴스","group":"media_ko","method":"html","url":"https://www.yna.co.kr/","enabled":false,"reason":"공식 RSS는 개인·비상업적 이용만 허용; 회사용 수집에는 별도 서면 허가 필요"},
   {"id":"G01a","name":"Reuters Technology","group":"media_global","method":"html","url":"https://www.reuters.com/technology/","enabled":false,"reason":"자동 수집·저장 허용 범위 미확인"},
-  {"id":"G01b","name":"TechCrunch AI","group":"media_global","method":"rss","url":"https://techcrunch.com/category/artificial-intelligence/feed/","enabled":true,"max_chars":450},
+  {"id":"G01b","name":"TechCrunch AI","group":"media_global","method":"rss","url":"https://techcrunch.com/category/artificial-intelligence/feed/","rss_page_param":"paged","max_pages":5,"enabled":true,"max_chars":450},
   {"id":"G01c","name":"The Verge AI","group":"media_global","method":"rss","url":"https://www.theverge.com/rss/ai-artificial-intelligence/index.xml","enabled":true,"max_chars":450},
   {"id":"G02a","name":"MIT Technology Review","group":"media_global","method":"html","url":"https://www.technologyreview.com/","enabled":false,"reason":"공식 이용약관이 AI 시스템에 콘텐츠 사용을 사전 서면 동의 없이 금지"},
   {"id":"G02b","name":"International Energy Agency","group":"energy","method":"html","url":"https://www.iea.org/","enabled":false,"reason":"공식 뉴스·보고서 목록 확인; 자동 HTTP 접속은 Cloudflare 확인 화면으로 차단"},

@@ -22,5 +22,5 @@
 | M05a / M05b / M05c | Hugging Face / NAVER Cloud / LG AI Research | 지정 개발사 모델 API의 생성일·라이선스; NAVER Cloud 공개 공지 데이터; LG AI Research 공식 뉴스 API |
 | S01 / S01b / S02 / S03a / S03b | KISA 보안공지·보고서 / CISA KEV / GitHub Advisories / MSRC | KISA 공식 RSS 2종; CISA 공식 JSON; GitHub 공개 Advisory API; MSRC 미검증 |
 | K01 / K02a / K02b / K02c | AI타임스 / 전자신문 / ZDNET Korea / 연합뉴스 | 공식 사이트 시작점 등록. 회사용 뉴스 DB 이용허락 미확보 또는 이용 제한으로 비활성 |
-| G01a / G01b / G01c | Reuters / TechCrunch / The Verge | Reuters 미검증; TechCrunch AI RSS; The Verge AI RSS |
+| G01a / G01b / G01c | Reuters / TechCrunch / The Verge | Reuters 미검증; TechCrunch AI RSS를 이전 날짜까지 페이지 조회; The Verge AI RSS 최신 항목 |
 | G02a / G02b / G02c | MIT Technology Review / IEA / OECD.AI | MIT 이용조건·IEA 자동 접속 제한 확인 중; OECD.AI 공식 간행물 HTML 목록 |
