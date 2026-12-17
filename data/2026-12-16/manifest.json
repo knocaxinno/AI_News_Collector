@@ -3,7 +3,7 @@
   "timezone": "Asia/Seoul",
   "window_start": "2026-12-15T15:00:00.000Z",
   "window_end_exclusive": "2026-12-16T15:00:00.000Z",
-  "collected_at": "2026-12-17T02:02:30.521Z",
+  "collected_at": "2026-12-17T02:04:18.847Z",
   "item_count": 30,
   "retained_from_previous_run": 0,
   "source_counts": {
