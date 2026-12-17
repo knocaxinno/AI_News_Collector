@@ -47,7 +47,7 @@ export async function fetchText(url, source, settings, fetchImpl = fetch) {
     const contentType=response.headers.get('content-type') || '';
     const charset=/charset\s*=\s*([\w-]+)/i.exec(contentType)?.[1]?.toLowerCase();
     const encoding=charset === 'euc-kr' || charset === 'ks_c_5601-1987' ? 'euc-kr' : 'utf-8';
-    return {text:new TextDecoder(encoding).decode(bytes),url:target,contentType};
+    return {text:new TextDecoder(encoding).decode(bytes),url:target,contentType,linkHeader:response.headers.get('link') || ''};
   }
   throw new Error('Too many redirects');
 }

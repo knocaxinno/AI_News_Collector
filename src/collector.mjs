@@ -10,6 +10,7 @@ const SECURITY_TERMS = /(?:\b(?:AI|LLM|MCP|RAG)\b|WebMCP|Copilot|OpenAI|Anthropi
 function relevant(item, source) {
   if (source.ai_filter) return AI_TERMS.test(`${item.title} ${item.text}`);
   if (source.group === 'government' || source.group === 'energy') return AI_TERMS.test(item.title);
+  if (source.id === 'S03a') return SECURITY_TERMS.test(`${item.title} ${(item.package_names || []).join(' ')}`);
   if (source.group === 'security') return SECURITY_TERMS.test(`${item.title} ${item.text}`);
   if (source.id === 'M04b') return AI_TERMS.test(`${item.title} ${item.text}`);
   return true;
@@ -34,8 +35,9 @@ async function htmlItems(source, settings, fetcher, window, targetDate) {
   const host = new URL(source.url).hostname;
   const items = [], errors = [], candidates = [], seen = new Set();
   const maxPages=source.max_pages || 1;
-  let covered=false;
-  for (let page=1;page<=maxPages;page++) {
+  const pageCache=new Map();
+  async function readPage(page) {
+    if (pageCache.has(page)) return pageCache.get(page);
     let listingUrl=source.url, requestSource=source;
     if (source.page_post_url) {
       listingUrl=new URL(source.page_post_url,source.url).toString();
@@ -46,10 +48,38 @@ async function htmlItems(source, settings, fetcher, window, targetDate) {
     const listing=await fetcher(listingUrl,requestSource,settings);
     if (!/html/i.test(listing.contentType) && !/<html/i.test(listing.text.slice(0,500))) throw new Error('Expected HTML listing');
     let links=extractLinks(listing.text,source.url,source.item_pattern,host);
+    if (source.id === 'P03b') links=links.map(link => ({...link,url:link.url.replace(/;jsessionid=[^?]+/i,'')}));
     if (source.id === 'P03a') {
       const dateMap=new Map([...listing.text.matchAll(/\$\('#td_'\+'REG_DT'\+'_([0-9]+)'\)\.html\('([^']+)'\)/g)].map(x => [Number(x[1]),x[2]]));
       links=links.map((link,index) => ({...link,listingDate:dateMap.get(index) || link.listingDate}));
     }
+    pageCache.set(page,links);
+    return links;
+  }
+  let firstPage=1;
+  if (source.page_post_url && maxPages > 1) {
+    let lower=0, upper=1;
+    while (true) {
+      const links=await readPage(upper);
+      const last=links.length ? parsePublished(links.at(-1).listingDate,'KST')?.day : null;
+      if (links.length && !last) throw new Error(`HTML listing page ${upper}: last publication date missing`);
+      if (!links.length || last <= targetDate || upper === maxPages) break;
+      lower=upper;
+      upper=Math.min(maxPages,upper*2);
+    }
+    while (upper-lower>1) {
+      const middle=Math.floor((upper+lower)/2);
+      const links=await readPage(middle);
+      const last=links.length ? parsePublished(links.at(-1).listingDate,'KST')?.day : null;
+      if (links.length && !last) throw new Error(`HTML listing page ${middle}: last publication date missing`);
+      if (!links.length || last <= targetDate) upper=middle;
+      else lower=middle;
+    }
+    firstPage=upper;
+  }
+  let covered=false;
+  for (let page=firstPage;page<=maxPages;page++) {
+    let links=await readPage(page);
     if (!links.length) {if(page===1) throw new Error('No detail links matched; listing parser may have changed');covered=true;break;}
     links=links.filter(link => {if(seen.has(link.url)) return false;seen.add(link.url);return true;});
     if (!links.length) {errors.push({reason:`HTML listing page ${page} repeated prior links`});break;}
@@ -284,6 +314,50 @@ async function pagedFeedItems(source, settings, fetcher, window, targetDate) {
   return {items,errors};
 }
 
+async function pagedNcloudNotices(source, settings, fetcher, window, targetDate) {
+  const items=[],errors=[],seen=new Set();
+  let covered=false;
+  for (let page=1;page<=source.max_pages;page++) {
+    const url=new URL(source.url);
+    url.searchParams.set('page',String(page));
+    const response=await fetcher(url.toString(),source,settings);
+    const pageItems=parseNcloudNotices(response.text,source);
+    let added=0;
+    for (const item of pageItems) {
+      if (seen.has(item.url)) continue;
+      seen.add(item.url);items.push(item);added++;
+    }
+    if (!added) {errors.push({reason:`NAVER Cloud page ${page} repeated prior notices`});break;}
+    if (pageItems.some(item=>beforeWindow(item,window,targetDate))) {covered=true;break;}
+  }
+  if (!covered) errors.push({reason:`NAVER Cloud notices do not reach the target KST day (limit ${source.max_pages})`});
+  return {items,errors};
+}
+
+async function datedGithubAdvisories(source, settings, fetcher, window) {
+  const items=[],errors=[],seen=new Set();
+  let covered=false;
+  const initialUrl=new URL(source.url);
+  initialUrl.searchParams.set('published',`${window.start.toISOString().replace('.000Z','Z')}..${window.end.toISOString().replace('.000Z','Z')}`);
+  let nextUrl=initialUrl.toString();
+  for (let page=1;page<=source.max_pages;page++) {
+    const response=await fetcher(nextUrl,source,settings);
+    const raw=JSON.parse(response.text);
+    if (!Array.isArray(raw)) throw new Error('GitHub advisory response changed');
+    for (const item of parseGithubAdvisories(raw)) {
+      if (seen.has(item.external_id)) continue;
+      seen.add(item.external_id);items.push(item);
+    }
+    const link=response.linkHeader?.split(',').find(x=>/rel="next"/.test(x));
+    const next=/<([^>]+)>/.exec(link || '')?.[1];
+    if (!next) {covered=true;break;}
+    if (next === nextUrl) {errors.push({reason:'GitHub advisory cursor repeated'});break;}
+    nextUrl=next;
+  }
+  if (!covered) errors.push({reason:`GitHub advisory page limit ${source.max_pages} reached`});
+  return {items,errors};
+}
+
 async function vergeArchiveItems(source, settings, fetcher, window, targetDate) {
   const months=[...new Set([targetDate.slice(0,7),window.start.toISOString().slice(0,7)])];
   const items=[],errors=[],seen=new Set();
@@ -294,7 +368,11 @@ async function vergeArchiveItems(source, settings, fetcher, window, targetDate) 
       const url=`${source.url}/${year}/${Number(number)}/${page}`;
       const response=await fetcher(url,source,settings);
       const markers=[...response.text.matchAll(/<div class="duet--content-cards--content-card\b/gi)];
-      if (!markers.length) throw new Error('The Verge archive cards missing');
+      if (!markers.length) {
+        if (page === 1) throw new Error('The Verge archive cards missing');
+        covered=true;
+        break;
+      }
       let oldest=null, found=0;
       for (let i=0;i<markers.length;i++) {
         const block=response.text.slice(markers[i].index,markers[i+1]?.index ?? response.text.length);
@@ -336,13 +414,13 @@ export async function collectSource(source, context, fetcher = fetchText) {
       if (source.method === 'lg_news_api') {
         requestUrl.search=new URLSearchParams({pg:'1',pgSz:'30',schExpsYn:'Y',schLangTp:'KR',schExpsYmd:kstDate(now).replaceAll('-',''),schNotCatgCd:'BAAACC',sordFld:'sort',sordMetd:'ASC'}).toString();
       }
-      const response = source.method === 'rss' && source.rss_page_param ? null : await fetcher(requestUrl.toString(),source,settings);
+      const response = (source.method === 'rss' && source.rss_page_param) || ['ncloud_notices','github_advisories'].includes(source.method) ? null : await fetcher(requestUrl.toString(),source,settings);
       if (source.method === 'rss') parsed=source.rss_page_param ? await pagedFeedItems(source,settings,fetcher,window,targetDate) : {items:parseFeed(response.text,source),errors:[]};
       else if (source.method === 'msrc_rss') parsed={items:parseMsrcInitialFeed(response.text,source),errors:[]};
       else if (source.method === 'changelog') parsed={items:parseChangelog(response.text,source),errors:[]};
       else if (source.method === 'cisa_kev') parsed={items:parseCisa(JSON.parse(response.text),source),errors:[]};
-      else if (source.method === 'github_advisories') parsed={items:parseGithubAdvisories(JSON.parse(response.text)),errors:[]};
-      else if (source.method === 'ncloud_notices') parsed={items:parseNcloudNotices(response.text,source),errors:[]};
+      else if (source.method === 'github_advisories') parsed=await datedGithubAdvisories(source,settings,fetcher,window);
+      else if (source.method === 'ncloud_notices') parsed=await pagedNcloudNotices(source,settings,fetcher,window,targetDate);
       else if (source.method === 'lg_news_api') parsed={items:parseLgNews(JSON.parse(response.text),source),errors:[]};
       else if (source.method === 'oecd_publications') parsed={items:parseOecdPublications(response.text,source),errors:[]};
       else throw new Error(`Unknown method: ${source.method}`);
@@ -352,7 +430,7 @@ export async function collectSource(source, context, fetcher = fetchText) {
       if (source.method === 'rss' && parsed.items.length && !source.rss_page_param && !parsed.items.some(item => beforeWindow(item,window,targetDate))) {
         health.errors.push({reason:'Feed does not reach the start of the target KST day; earlier publications may be missing'});
       }
-      if (source.method !== 'rss' && !['aikorea_board','iris_board','verge_archive'].includes(source.method) && parsed.items.length && parsed.items.every(item => item.published.precision === 'day' ? item.published.day > targetDate : item.published.instant >= window.end)) {
+      if (source.method !== 'rss' && !['aikorea_board','iris_board','verge_archive','github_advisories','ncloud_notices'].includes(source.method) && parsed.items.length && parsed.items.every(item => item.published.precision === 'day' ? item.published.day > targetDate : item.published.instant >= window.end)) {
         health.errors.push({reason:'Source listing does not reach the target KST day; zero matches cannot be confirmed'});
       }
     }

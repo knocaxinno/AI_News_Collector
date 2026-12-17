@@ -148,6 +148,7 @@ export function parseGithubAdvisories(json) {
     url:canonicalUrl(v.html_url,'https://github.com/'),
     published:parsePublished(v.published_at), date_evidence:'published_at',
     text:[v.description,...(v.vulnerabilities || []).map(x => x.package?.name)].filter(Boolean).join(' '),
+    package_names:(v.vulnerabilities || []).map(x=>x.package?.name).filter(Boolean),
     external_id:v.ghsa_id
   })).filter(v => v.url && v.published);
 }

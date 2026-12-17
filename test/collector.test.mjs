@@ -92,6 +92,23 @@ test('paged government HTML reaches the target day before accepting zero matches
   assert.equal(visited.filter(url=>url.includes('pageIndex=2')).length,1);
 });
 
+test('policy briefing locates an older date without reading every newer page', async () => {
+  const source={id:'P02',name:'Policy Briefing',group:'government',method:'html',url:'https://example.org/list',page_post_url:'/listing',item_pattern:'/briefing/pressReleaseView\\.do',max_pages:32,enabled:true};
+  const context={settings:{max_detail_pages_per_source:12},window:windowFor('2026-12-01'),targetDate:'2026-12-01',now:new Date('2026-12-02T00:00:00Z')};
+  const visited=[];
+  const result=await collectSource(source,context,async (url,requestSource)=>{
+    if(url.includes('pressReleaseView')) return {text:'<html><head><title>AI policy</title></head><body>Policy details</body></html>',contentType:'text/html'};
+    const page=Number(new URLSearchParams(requestSource.request_body).get('pageIndex'));
+    visited.push(page);
+    const date=page<16?'2026.12.02':page===16?'2026.12.01':'2026.11.30';
+    return {text:`<html><table><tr><td><a href="/briefing/pressReleaseView.do?newsId=${page}">AI policy ${page}</a></td><td>${date}</td></tr></table></html>`,contentType:'text/html'};
+  });
+  assert.equal(result.health.status,'ok');
+  assert.equal(result.items.length,1);
+  assert.ok(visited.length<12);
+  assert.ok(visited.includes(16));
+});
+
 test('law listing uses promulgation date instead of enforcement date', async () => {
   const source={id:'P04b',name:'Law Center',group:'government',method:'law_promulgations',url:'https://www.law.go.kr/LSW/lsSc.do?menuId=1&subMenuId=23',max_pages:2,enabled:true};
   const context={settings:{},window:windowFor('2026-12-16'),targetDate:'2026-12-16',now:new Date('2026-12-17T00:00:00Z')};
