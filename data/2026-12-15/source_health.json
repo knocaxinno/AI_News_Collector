@@ -742,37 +742,37 @@
     "status": "ok",
     "method": "github_advisories",
     "url": "https://api.github.com/advisories?per_page=100",
-    "discovered": 100,
-    "saved": 1,
-    "irrelevant": 83,
-    "out_of_window": 16,
+    "discovered": 1056,
+    "saved": 21,
+    "irrelevant": 1035,
+    "out_of_window": 0,
     "ambiguous": 0,
     "undated": 0,
     "errors": [],
     "date_sample": [
       {
-        "title": "MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write",
-        "published_at": "2026-12-16T21:47:55.000Z",
+        "title": "Improper Neutralization of Special Elements in Data Query Logic (NoSQL operator injection)",
+        "published_at": "2026-12-15T12:32:12.000Z",
         "evidence": "published_at"
       },
       {
-        "title": "vllm: Oversized images can exhaust server memory and disrupt service",
-        "published_at": "2026-12-16T18:30:48.000Z",
+        "title": "A flaw was found in Samba Active Directory Domain Controller (AD DC). Improper authorizati",
+        "published_at": "2026-12-15T12:32:11.000Z",
         "evidence": "published_at"
       },
       {
-        "title": "vllm explicit truncation-side handling can cause excessive tokenizer resource consumption",
-        "published_at": "2026-12-16T18:29:17.000Z",
+        "title": "Source review identified potential custom-host authorization bypass in RHDH Operator. A te",
+        "published_at": "2026-12-15T12:32:11.000Z",
         "evidence": "published_at"
       },
       {
-        "title": "http4s: Unbounded WebSocket message buffering enables denial of service",
-        "published_at": "2026-12-16T18:24:14.000Z",
+        "title": "GLPI 10.0.0 before 11.0.15, and 12.0.x, lets users who may only read a rule collection res",
+        "published_at": "2026-12-15T12:32:11.000Z",
         "evidence": "published_at"
       },
       {
-        "title": "Vite: Network-exposed development server permits remote code execution",
-        "published_at": "2026-12-16T17:26:37.000Z",
+        "title": "A vulnerability has been found in KnowageLabs Knowage-Server up to 9.0.12/9.1.0. The affec",
+        "published_at": "2026-12-15T12:32:11.000Z",
         "evidence": "published_at"
       }
     ]
