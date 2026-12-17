@@ -8,18 +8,22 @@ import { planCollection } from './plan.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const args=process.argv.slice(2);
-if (args[0] !== 'collect') { console.error('Usage: node src/cli.mjs collect [--date YYYY-MM-DD] [--start HH:mm] [--end HH:mm] [--force-all] [--source ID --dry-run]');process.exit(2); }
+if (args[0] !== 'collect') { console.error('Usage: node src/cli.mjs collect [--date YYYY-MM-DD] [--start HH:mm] [--end HH:mm] [--force-all] [--source ID (--dry-run|--force-all)]');process.exit(2); }
 function option(name) {const i=args.indexOf(name);return i < 0 ? null : args[i+1];}
 const settings=JSON.parse(await fs.readFile(path.join(root,'config/settings.json'),'utf8'));
 const allSources=JSON.parse(await fs.readFile(path.join(root,'config/sources.json'),'utf8'));
 const targetDate=option('--date') || previousKstDate();
 const selected=option('--source');
 const dryRun=args.includes('--dry-run');
-if (selected && !dryRun) {console.error('--source requires --dry-run to avoid replacing a complete daily collection');process.exit(2);}
+if (selected && !dryRun && !args.includes('--force-all')) {console.error('--source requires --force-all to replace that source, or --dry-run to preview');process.exit(2);}
 const requested=selected ? allSources.filter(x => x.id === selected) : allSources;
 if (!requested.length) {console.error(`Unknown source: ${selected}`);process.exit(2);}
 const now=new Date();
 const window=windowFor(targetDate,option('--start') || settings.window_start,option('--end') || settings.window_end);
+if (!dryRun && window.end > now) {
+  console.error(`Collection window is still open; choose a completed KST publication period (ends ${window.end.toISOString()})`);
+  process.exit(2);
+}
 const context={settings,targetDate,now,window};
 const plan=dryRun ? {sources:requested,skipped:[]} : await planCollection(path.join(root,'data'),targetDate,window,requested,args.includes('--force-all'));
 const sources=plan.sources;

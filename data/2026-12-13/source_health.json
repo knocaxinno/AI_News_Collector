@@ -18,7 +18,7 @@
     "status": "ok",
     "method": "html",
     "url": "https://m.korea.kr/news/briefingHomeList.do?gubun=pressRelease",
-    "discovered": 20,
+    "discovered": 540,
     "saved": 0,
     "irrelevant": 0,
     "out_of_window": 0,
@@ -32,35 +32,14 @@
     "status": "ok",
     "method": "html",
     "url": "https://www.msit.go.kr/bbs/list.do?bbsSeqNo=94&mId=307&mPid=208&sCode=user",
-    "discovered": 10,
+    "discovered": 30,
     "saved": 0,
     "irrelevant": 0,
-    "out_of_window": 4,
+    "out_of_window": 0,
     "ambiguous": 0,
     "undated": 0,
     "errors": [],
-    "date_sample": [
-      {
-        "title": "소아 건강상담부터 치료 후 회복까지, 의료 인공지능 활용 범위 넓어진다 부서 담당자 연락처",
-        "published_at": "2026-12-16",
-        "evidence": "jsonld:datePublished"
-      },
-      {
-        "title": "인공지능 시대 핵심 자산 ‘데이터’, 가치 입증과 품질 신뢰로 기업 성장 견인 부서 담당자 연락처",
-        "published_at": "2026-12-16",
-        "evidence": "jsonld:datePublished"
-      },
-      {
-        "title": "국내 연구진, 인공지능 기상예측 연산 효율을 획기적으로 개선 제한된 연산자원으로 고해상도 전 지구 기상예측 구현 부서 담당자 연락처",
-        "published_at": "2026-12-16",
-        "evidence": "jsonld:datePublished"
-      },
-      {
-        "title": "대한민국 첨단바이오 대도약, ‘바이오 데이터와 인공지능’으로 연다 부서 담당자 연락처",
-        "published_at": "2026-12-15",
-        "evidence": "jsonld:datePublished"
-      }
-    ]
+    "date_sample": []
   },
   {
     "source_id": "P03b",

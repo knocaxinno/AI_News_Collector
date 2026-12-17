@@ -31,14 +31,41 @@ function normalize(item, source, now) {
 }
 
 async function htmlItems(source, settings, fetcher, window, targetDate) {
-  const listing = await fetcher(source.url,source,settings);
-  if (!/html/i.test(listing.contentType) && !/<html/i.test(listing.text.slice(0,500))) throw new Error('Expected HTML listing');
   const host = new URL(source.url).hostname;
-  const links = extractLinks(listing.text,source.url,source.item_pattern,host);
-  if (!links.length) throw new Error('No detail links matched; listing parser may have changed');
-  const candidates = links.filter(x => relevant({title:x.title,text:''},source)).slice(0,settings.max_detail_pages_per_source);
-  const items = [], errors = [];
-  for (const link of candidates) {
+  const items = [], errors = [], candidates = [], seen = new Set();
+  const maxPages=source.max_pages || 1;
+  let covered=false;
+  for (let page=1;page<=maxPages;page++) {
+    let listingUrl=source.url, requestSource=source;
+    if (source.page_post_url) {
+      listingUrl=new URL(source.page_post_url,source.url).toString();
+      requestSource={...source,request_method:'POST',request_body:new URLSearchParams({pageIndex:String(page),gubun:'pressRelease'}).toString()};
+    } else if (page > 1) {
+      const url=new URL(source.url);url.searchParams.set(source.page_param,String(page));listingUrl=url.toString();
+    }
+    const listing=await fetcher(listingUrl,requestSource,settings);
+    if (!/html/i.test(listing.contentType) && !/<html/i.test(listing.text.slice(0,500))) throw new Error('Expected HTML listing');
+    let links=extractLinks(listing.text,source.url,source.item_pattern,host);
+    if (source.id === 'P03a') {
+      const dateMap=new Map([...listing.text.matchAll(/\$\('#td_'\+'REG_DT'\+'_([0-9]+)'\)\.html\('([^']+)'\)/g)].map(x => [Number(x[1]),x[2]]));
+      links=links.map((link,index) => ({...link,listingDate:dateMap.get(index) || link.listingDate}));
+    }
+    if (!links.length) {if(page===1) throw new Error('No detail links matched; listing parser may have changed');covered=true;break;}
+    links=links.filter(link => {if(seen.has(link.url)) return false;seen.add(link.url);return true;});
+    if (!links.length) {errors.push({reason:`HTML listing page ${page} repeated prior links`});break;}
+    const dated=links.map(link => parsePublished(link.listingDate,'KST')?.day).filter(Boolean);
+    if (source.max_pages && dated.length !== links.length) errors.push({reason:`HTML listing page ${page}: publication dates missing`});
+    candidates.push(...links.filter(link => (!link.listingDate || parsePublished(link.listingDate,'KST')?.day === targetDate) && relevant({title:link.title,text:''},source)));
+    if (dated.some(day => day < targetDate)) {covered=true;break;}
+    if (!source.max_pages) {
+      covered=!dated.length || dated.some(day => day <= targetDate);
+      break;
+    }
+  }
+  if (!covered) errors.push({reason:`HTML listing does not reach ${targetDate} within ${maxPages} page(s); results may be missing`});
+  const detailLimit=source.max_detail_pages || settings.max_detail_pages_per_source;
+  if (candidates.length > detailLimit) errors.push({reason:`Detail page limit ${detailLimit} reached`});
+  for (const link of candidates.slice(0,detailLimit)) {
     try {
       const result = await fetcher(link.url,source,settings);
       const doc = htmlDocument(result.text,link.title,source.content_class);
@@ -55,6 +82,12 @@ async function htmlItems(source, settings, fetcher, window, targetDate) {
       }
       if (!published && link.listingDate) { published=parsePublished(link.listingDate,'KST'); evidence='listing-row'; }
       if (!published) {errors.push({url:link.url,reason:'published date not found'});continue;}
+      if (link.listingDate && parsePublished(link.listingDate,'KST')?.day !== (published.precision === 'day' ? published.day : kstDate(published.instant))) {
+        if (source.id === 'P03a') {
+          published=parsePublished(link.listingDate,'KST');
+          evidence='MSIT list publish-start date (detail metadata differs)';
+        } else {errors.push({url:link.url,reason:'Detail publication date differs from listing'});continue;}
+      }
       let text=doc.text, attachmentUrl=null;
       if (source.attachment === 'msit_md' && inWindow(published,window,targetDate) === 'in') {
         const tag=[...result.text.matchAll(/<a\b[^>]*>/gi)].map(x=>x[0]).find(x=>attribute(x,'data-ext') === 'md');
@@ -64,11 +97,11 @@ async function htmlItems(source, settings, fetcher, window, targetDate) {
           catch(error) { errors.push({url:attachmentUrl,reason:`MD attachment: ${String(error.message).slice(0,120)}`}); }
         } else errors.push({url:link.url,reason:'MD attachment not found; HTML has title only'});
       }
-      const fullTitle=source.id === 'E01' ? cleanHtml(/<th\b[^>]*>\s*제&nbsp;&nbsp;목\s*<\/th>\s*<td\b[^>]*>([\s\S]*?)<\/td>/i.exec(result.text)?.[1] || link.title) : link.title;
+      const fullTitle=source.id === 'E01' ? cleanHtml(/<th\b[^>]*>\s*제&nbsp;&nbsp;목\s*<\/th>\s*<td\b[^>]*>([\s\S]*?)<\/td>/i.exec(result.text)?.[1] || link.title) : source.id === 'P02' ? doc.title : link.title;
       items.push({title:fullTitle,url:link.url,published,date_evidence:evidence,text,attachment_url:attachmentUrl});
     } catch (error) { errors.push({url:link.url,reason:String(error.message).slice(0,180)}); }
   }
-  return {items,discovered:links.length,errors};
+  return {items,discovered:seen.size,errors};
 }
 
 async function niaItems(source, settings, fetcher) {

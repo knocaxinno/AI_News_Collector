@@ -24,24 +24,50 @@
     "status": "ok",
     "method": "html",
     "url": "https://m.korea.kr/news/briefingHomeList.do?gubun=pressRelease",
-    "discovered": 20,
-    "saved": 0,
+    "discovered": 240,
+    "saved": 10,
     "irrelevant": 0,
     "out_of_window": 0,
     "ambiguous": 0,
     "undated": 0,
     "errors": [],
-    "date_sample": []
+    "date_sample": [
+      {
+        "title": "인공지능 대전환의 시대, 데이터 가치가 국민에게 돌아간다. '데이터 주권&middot;활용 간담회' 개최",
+        "published_at": "2026-12-16",
+        "evidence": "listing-row"
+      },
+      {
+        "title": "[보도자료] 국가교육위원회, AI 시대 교육&middot;평가 대전환을 위한 제1차 토론회 개최",
+        "published_at": "2026-12-16",
+        "evidence": "listing-row"
+      },
+      {
+        "title": "소아 건강상담부터 치료 후 회복까지, 의료 인공지능 활용 범위 넓어진다",
+        "published_at": "2026-12-16",
+        "evidence": "listing-row"
+      },
+      {
+        "title": "인공지능 시대 핵심 자산 '데이터',  가치 입증과 품질 신뢰로 기업 성장 견인",
+        "published_at": "2026-12-16",
+        "evidence": "listing-row"
+      },
+      {
+        "title": "경찰청, 「인공지능(AI) 윤리준칙」 제정 책임있는 인공지능 활용 문화 조성",
+        "published_at": "2026-12-16",
+        "evidence": "listing-row"
+      }
+    ]
   },
   {
     "source_id": "P03a",
     "status": "ok",
     "method": "html",
     "url": "https://www.msit.go.kr/bbs/list.do?bbsSeqNo=94&mId=307&mPid=208&sCode=user",
-    "discovered": 10,
-    "saved": 3,
+    "discovered": 20,
+    "saved": 4,
     "irrelevant": 0,
-    "out_of_window": 1,
+    "out_of_window": 0,
     "ambiguous": 0,
     "undated": 0,
     "errors": [],
@@ -63,8 +89,8 @@
       },
       {
         "title": "대한민국 첨단바이오 대도약, ‘바이오 데이터와 인공지능’으로 연다 부서 담당자 연락처",
-        "published_at": "2026-12-15",
-        "evidence": "jsonld:datePublished"
+        "published_at": "2026-12-16",
+        "evidence": "MSIT list publish-start date (detail metadata differs)"
       }
     ]
   },

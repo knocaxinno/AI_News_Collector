@@ -126,6 +126,8 @@ function shiftMonth(delta){
 }
 
 function bind(){
+  const lastComplete=new Date(Date.now()+9*3600000-86400000).toISOString().slice(0,10);
+  $('manualDate').max=lastComplete;
   $('calPrev').addEventListener('click',()=>shiftMonth(-1));
   $('calNext').addEventListener('click',()=>shiftMonth(1));
   $('calendar').addEventListener('click',event=>{const button=event.target.closest('button[data-date]');if(button&&!button.disabled)selectDate(button.dataset.date);});
@@ -134,7 +136,7 @@ function bind(){
   $('themeButton').addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('ax-news-theme',next)}catch{}});
   $('manualRun').addEventListener('click',async()=>{
     const date=$('manualDate').value;
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){$('manualDate').focus();return;}
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date>lastComplete){$('manualDate').focus();return;}
     window.open('https://github.com/knocaxinno/AI_News_Collector/actions/workflows/collect.yml','_blank','noopener');
     try{await navigator.clipboard.writeText(date);$('manualRun').textContent='날짜 복사됨 · Actions 열림';setTimeout(()=>$('manualRun').textContent='날짜 복사 · Actions 열기 ↗',3500)}catch{$('manualRun').textContent=`Actions의 date에 ${date} 입력`;setTimeout(()=>$('manualRun').textContent='날짜 복사 · Actions 열기 ↗',5000)}
   });

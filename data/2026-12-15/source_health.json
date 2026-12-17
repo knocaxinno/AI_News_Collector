@@ -18,6 +18,46 @@
     "status": "ok",
     "method": "html",
     "url": "https://m.korea.kr/news/briefingHomeList.do?gubun=pressRelease",
+    "discovered": 380,
+    "saved": 5,
+    "irrelevant": 0,
+    "out_of_window": 0,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "인공지능 기반 지역의료 대응 시스템 개발로 의료 수요 예측 및 재난 대비 강화",
+        "published_at": "2026-12-15",
+        "evidence": "listing-row"
+      },
+      {
+        "title": "인공지능이 훔쳐간 얼굴&middot;목소리, 신속차단&middot;처벌강화 추진",
+        "published_at": "2026-12-15",
+        "evidence": "listing-row"
+      },
+      {
+        "title": "정보원&middot;진흥원 통합 논의 본격화! 특허 인공지능&middot;자료 역량↑",
+        "published_at": "2026-12-15",
+        "evidence": "listing-row"
+      },
+      {
+        "title": "보건복지부, AI로 행정 혁신 이끈다, '2026 보건복지부 제1회 AI 해커톤 경진대회' 개최",
+        "published_at": "2026-12-15",
+        "evidence": "listing-row"
+      },
+      {
+        "title": "인공지능(AI) 기술로 세상을 이롭게, 디지털새싹 문제해결 경진대회 성황리에 마쳐",
+        "published_at": "2026-12-15",
+        "evidence": "listing-row"
+      }
+    ]
+  },
+  {
+    "source_id": "P03a",
+    "status": "ok",
+    "method": "html",
+    "url": "https://www.msit.go.kr/bbs/list.do?bbsSeqNo=94&mId=307&mPid=208&sCode=user",
     "discovered": 20,
     "saved": 0,
     "irrelevant": 0,
@@ -26,41 +66,6 @@
     "undated": 0,
     "errors": [],
     "date_sample": []
-  },
-  {
-    "source_id": "P03a",
-    "status": "ok",
-    "method": "html",
-    "url": "https://www.msit.go.kr/bbs/list.do?bbsSeqNo=94&mId=307&mPid=208&sCode=user",
-    "discovered": 10,
-    "saved": 1,
-    "irrelevant": 0,
-    "out_of_window": 3,
-    "ambiguous": 0,
-    "undated": 0,
-    "errors": [],
-    "date_sample": [
-      {
-        "title": "소아 건강상담부터 치료 후 회복까지, 의료 인공지능 활용 범위 넓어진다 부서 담당자 연락처",
-        "published_at": "2026-12-16",
-        "evidence": "jsonld:datePublished"
-      },
-      {
-        "title": "인공지능 시대 핵심 자산 ‘데이터’, 가치 입증과 품질 신뢰로 기업 성장 견인 부서 담당자 연락처",
-        "published_at": "2026-12-16",
-        "evidence": "jsonld:datePublished"
-      },
-      {
-        "title": "국내 연구진, 인공지능 기상예측 연산 효율을 획기적으로 개선 제한된 연산자원으로 고해상도 전 지구 기상예측 구현 부서 담당자 연락처",
-        "published_at": "2026-12-16",
-        "evidence": "jsonld:datePublished"
-      },
-      {
-        "title": "대한민국 첨단바이오 대도약, ‘바이오 데이터와 인공지능’으로 연다 부서 담당자 연락처",
-        "published_at": "2026-12-15",
-        "evidence": "jsonld:datePublished"
-      }
-    ]
   },
   {
     "source_id": "P03b",

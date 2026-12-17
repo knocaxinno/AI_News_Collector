@@ -69,6 +69,21 @@ test('paged RSS reads an older page before marking the target day covered', asyn
   assert.equal(result.health.status,'ok');
 });
 
+test('paged government HTML reaches the target day before accepting zero matches', async () => {
+  const source={id:'P05a',name:'Ministry',group:'energy',method:'html',url:'https://example.org/list',item_pattern:'/view/[0-9]+',page_param:'pageIndex',max_pages:3,enabled:true};
+  const context={settings:{max_detail_pages_per_source:12},window:windowFor('2026-12-16'),targetDate:'2026-12-16',now:new Date('2026-12-17T00:00:00Z')};
+  const row=(id,date)=>`<tr><td><a href="/view/${id}">AI policy ${id}</a></td><td>${date}</td></tr>`;
+  const visited=[];
+  const result=await collectSource(source,context,async url=>{
+    visited.push(url);
+    if(url.includes('/view/2'))return {text:'<html><script type="application/ld+json">{"datePublished":"2026-12-16"}</script><body>AI policy details</body></html>',contentType:'text/html'};
+    return {text:`<html>${url.includes('pageIndex=2')?row(2,'2026-12-16')+row(3,'2026-12-15'):row(1,'2026-12-17')}</html>`,contentType:'text/html'};
+  });
+  assert.equal(result.health.status,'ok');
+  assert.equal(result.items.length,1);
+  assert.equal(visited.filter(url=>url.includes('pageIndex=2')).length,1);
+});
+
 test('source collection reports explicit failure, and filters out-of-window records', async () => {
   const source={id:'S02',name:'CISA',group:'security',method:'cisa_kev',url:'https://example.org/kev.json',enabled:true,max_chars:300};
   const json={vulnerabilities:[{cveID:'CVE-2026-0001',vendorProject:'OpenAI',product:'Example',dateAdded:'2026-12-16',shortDescription:'AI issue'},{cveID:'CVE-2026-0002',vendorProject:'OpenAI',product:'Example',dateAdded:'2026-12-15',shortDescription:'AI issue'}]};

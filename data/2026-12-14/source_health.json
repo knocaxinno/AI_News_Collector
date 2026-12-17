@@ -24,47 +24,78 @@
     "status": "ok",
     "method": "html",
     "url": "https://m.korea.kr/news/briefingHomeList.do?gubun=pressRelease",
-    "discovered": 20,
-    "saved": 0,
+    "discovered": 520,
+    "saved": 19,
     "irrelevant": 0,
     "out_of_window": 0,
     "ambiguous": 0,
     "undated": 0,
     "errors": [],
-    "date_sample": []
+    "date_sample": [
+      {
+        "title": "데이터와 클라우드로 여는 인공지능 혁신의 미래「2026 클라우드&middot;데이터 진흥주간」 개막",
+        "published_at": "2026-12-14",
+        "evidence": "listing-row"
+      },
+      {
+        "title": "폴리텍대학, '피지컬 인공지능(AI) 센터가 여는 직업교육의 미래' 포럼 개최",
+        "published_at": "2026-12-14",
+        "evidence": "listing-row"
+      },
+      {
+        "title": "식약처장, 'AI 식육 이물검출기' 실증 현장 방문 및 간담회 개최",
+        "published_at": "2026-12-14",
+        "evidence": "listing-row"
+      },
+      {
+        "title": "국민과 함께 만들어 가는 '모두의 AI'(약칭 &quot;모두 아이&quot;)가 여러분의 일상에 찾아옵니다",
+        "published_at": "2026-12-14",
+        "evidence": "listing-row"
+      },
+      {
+        "title": "공장은 AI를, AI는 투자를 만나다… 판교서 기술&middot;제조&middot;VC 묶은 M.AX 컨퍼런스",
+        "published_at": "2026-12-14",
+        "evidence": "listing-row"
+      }
+    ]
   },
   {
     "source_id": "P03a",
     "status": "ok",
     "method": "html",
     "url": "https://www.msit.go.kr/bbs/list.do?bbsSeqNo=94&mId=307&mPid=208&sCode=user",
-    "discovered": 10,
-    "saved": 0,
+    "discovered": 30,
+    "saved": 5,
     "irrelevant": 0,
-    "out_of_window": 4,
+    "out_of_window": 0,
     "ambiguous": 0,
     "undated": 0,
     "errors": [],
     "date_sample": [
       {
-        "title": "소아 건강상담부터 치료 후 회복까지, 의료 인공지능 활용 범위 넓어진다 부서 담당자 연락처",
-        "published_at": "2026-12-16",
+        "title": "데이터와 클라우드로 여는 인공지능 혁신의 미래「2026 클라우드·데이터 진흥주간」 개막 부서 담당자 연락처",
+        "published_at": "2026-12-14",
         "evidence": "jsonld:datePublished"
       },
       {
-        "title": "인공지능 시대 핵심 자산 ‘데이터’, 가치 입증과 품질 신뢰로 기업 성장 견인 부서 담당자 연락처",
-        "published_at": "2026-12-16",
+        "title": "국민과 함께 만들어 가는 ‘모두의 AI’(약칭 “모두 아이”)가 여러분의 일상에 찾아옵니다 부서 담당자 연락처",
+        "published_at": "2026-12-14",
         "evidence": "jsonld:datePublished"
       },
       {
-        "title": "국내 연구진, 인공지능 기상예측 연산 효율을 획기적으로 개선 제한된 연산자원으로 고해상도 전 지구 기상예측 구현 부서 담당자 연락처",
-        "published_at": "2026-12-16",
+        "title": "국민 아이디어, 과학관 인공지능이 되다 부서 담당자 연락처",
+        "published_at": "2026-12-14",
         "evidence": "jsonld:datePublished"
       },
       {
-        "title": "대한민국 첨단바이오 대도약, ‘바이오 데이터와 인공지능’으로 연다 부서 담당자 연락처",
-        "published_at": "2026-12-15",
+        "title": "국민 아이디어, 과학관 인공지능이 되다 부서 담당자 연락처",
+        "published_at": "2026-12-14",
         "evidence": "jsonld:datePublished"
+      },
+      {
+        "title": "감염병 위험 관리, 인공지능으로 더 똑똑하게 가상 모형으로 더 안전하게! 부서 담당자 연락처",
+        "published_at": "2026-12-14",
+        "evidence": "MSIT list publish-start date (detail metadata differs)"
       }
     ]
   },
