@@ -47,7 +47,10 @@ async function htmlItems(source, settings, fetcher, window, targetDate) {
     }
     const listing=await fetcher(listingUrl,requestSource,settings);
     if (!/html/i.test(listing.contentType) && !/<html/i.test(listing.text.slice(0,500))) throw new Error('Expected HTML listing');
-    let links=extractLinks(listing.text,source.url,source.item_pattern,host);
+    const listingHtml=source.id === 'S01'
+      ? listing.text.replace(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi,row => /<td\b[^>]*class=["'][^"']*\bnum\b[^"']*["'][^>]*>\s*공지\s*<\/td>/i.test(row) ? '' : row)
+      : listing.text;
+    let links=extractLinks(listingHtml,source.url,source.item_pattern,host);
     if (source.id === 'P03b') links=links.map(link => ({...link,url:link.url.replace(/;jsessionid=[^?]+/i,'')}));
     if (source.id === 'S01') links=links.map(link => {
       const raw=new URL(link.url);

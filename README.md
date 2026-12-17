@@ -2,7 +2,7 @@
 
 - **수집 시각:** 매일 01:00 KST (`.github/workflows/collect.yml`의 UTC cron에서 변경)
 - **수집 기간:** 전날 00:00 이상 ~ 당일 00:00 미만 KST에 **게시된** 자료 (`config/settings.json`의 `window_start`, `window_end`에서 변경). 게시일을 확인할 수 없는 자료는 저장하지 않는다.
-- **수동 수집:** [사이트](https://knocaxinno.github.io/AI_News_Collector/)에서 날짜를 고른 뒤 [GitHub Actions](https://github.com/knocaxinno/AI_News_Collector/actions/workflows/collect.yml)의 `Run workflow`에 `date`를 입력한다. 또는 `node src/cli.mjs collect --date YYYY-MM-DD`. 같은 기간의 정상 완료 경로는 건너뛰고, 실패·부분 수집·신규 경로만 다시 수집한다. 정상 수집 결과가 0건일 수도 있다.
+- **수동 수집:** [사이트](https://knocaxinno.github.io/AI_News_Collector/)에서 날짜를 고른 뒤 [GitHub Actions](https://github.com/knocaxinno/AI_News_Collector/actions/workflows/collect.yml)의 `Run workflow`에 `date`를 입력한다. `source`를 함께 입력하면 해당 경로를 강제로 갱신한다. 또는 `node src/cli.mjs collect --date YYYY-MM-DD`. 같은 기간의 정상 완료 경로는 건너뛰고, 실패·부분 수집·신규 경로만 다시 수집한다. 정상 수집 결과가 0건일 수도 있다.
 - **저장 위치:** `data/YYYY-MM-DD/`의 `items.json`, `source_health.json`, `manifest.json`. 현재 날짜별 데이터가 50 MiB의 90%를 넘으면 오래된 날짜 폴더부터 지워 80% 이하로 내린다. Git 기록은 별도이므로 저장소 전체 사용량까지 이 방식으로 줄어들지는 않는다.
 
 ## 수집 경로

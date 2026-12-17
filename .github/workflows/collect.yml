@@ -9,6 +9,10 @@ on:
         description: 'KST publication date to collect (YYYY-MM-DD); blank = previous KST day'
         required: false
         type: string
+      source:
+        description: 'Optional source ID to refresh for that date, even if already complete'
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -29,18 +33,22 @@ jobs:
         with:
           node-version: '24'
       - run: npm test
-      - name: Collect previous KST day
+      - name: Collect KST publication date
         id: collection
         continue-on-error: true
         env:
           TARGET_DATE: ${{ inputs.date }}
+          SOURCE_ID: ${{ inputs.source }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          args=(collect)
           if [ -n "$TARGET_DATE" ]; then
-            node src/cli.mjs collect --date "$TARGET_DATE"
-          else
-            node src/cli.mjs collect
+            args+=(--date "$TARGET_DATE")
           fi
+          if [ -n "$SOURCE_ID" ]; then
+            args+=(--source "$SOURCE_ID" --force-all)
+          fi
+          node src/cli.mjs "${args[@]}"
       - name: Commit collection and retention changes
         if: always()
         run: |

@@ -109,6 +109,23 @@ test('paged government HTML reaches the target day before accepting zero matches
   assert.equal(visited.filter(url=>url.includes('pageIndex=2')).length,1);
 });
 
+test('KISA pinned notices do not end an older date search early', async () => {
+  const source={id:'S01',name:'KISA',group:'security',method:'html',url:'https://www.boho.or.kr/kr/bbs/list.do?bbsId=B0000133',item_pattern:'/kr/bbs/view\\.do\\?.*bbsId=B0000133',page_param:'pageIndex',max_pages:3,enabled:true};
+  const context={settings:{max_detail_pages_per_source:12},window:windowFor('2026-12-01'),targetDate:'2026-12-01',now:new Date('2026-12-02T00:00:00Z')};
+  const row=(id,date,number)=>`<tr><td class="num">${number}</td><td><a href="/kr/bbs/view.do?bbsId=B0000133&amp;nttId=${id}">AI notice ${id}</a></td><td class="date">${date}</td></tr>`;
+  const visited=[];
+  const result=await collectSource(source,context,async url=>{
+    visited.push(url);
+    if(url.includes('/view.do')) return {text:'<html><body>AI notice detail</body></html>',contentType:'text/html'};
+    return {text:`<html><table>${url.includes('pageIndex=2')
+      ? row(2,'2026-12-01','2')+row(3,'2026-11-30','3')
+      : row(1,'2025-12-01','공지')+row(4,'2026-12-02','4')}</table></html>`,contentType:'text/html'};
+  });
+  assert.equal(result.health.status,'ok');
+  assert.equal(result.items.length,1);
+  assert.ok(visited.some(url=>url.includes('pageIndex=2')));
+});
+
 test('policy briefing locates an older date without reading every newer page', async () => {
   const source={id:'P02',name:'Policy Briefing',group:'government',method:'html',url:'https://example.org/list',page_post_url:'/listing',item_pattern:'/briefing/pressReleaseView\\.do',max_pages:32,enabled:true};
   const context={settings:{max_detail_pages_per_source:12},window:windowFor('2026-12-01'),targetDate:'2026-12-01',now:new Date('2026-12-02T00:00:00Z')};
