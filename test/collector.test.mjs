@@ -21,6 +21,7 @@ test('date-only is held when collection window is narrower than a day', () => {
   assert.equal(inWindow(parsePublished('2026.12.16'),windowFor('2026-12-16','07:00','24:00'),'2026-12-16'),'ambiguous');
   assert.equal(parsePublished('2026-02-30'),null);
   assert.equal(parsePublished('16 Dec 2026'),null);
+  assert.equal(parsePublished('WED, 16 DEC 2026 16:00:00 KST').instant.toISOString(),'2026-12-16T07:00:00.000Z');
   assert.throws(() => windowFor('2026-12-16','00:99','24:00'));
 });
 

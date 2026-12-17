@@ -41,6 +41,12 @@ async function htmlItems(source, settings, fetcher, window, targetDate) {
     try {
       const result = await fetcher(link.url,source,settings);
       const doc = htmlDocument(result.text,link.title,source.content_class);
+      if (source.id === 'P05c') {
+        const date=/<span\b[^>]*class="infoDt"[^>]*>\s*(20\d{2}-\d{1,2}-\d{1,2})\s*<\/span>/i.exec(result.text)?.[1];
+        if (date) doc.dates.unshift({value:date,evidence:'NIPA detail infoDt'});
+        const body=/<td\b[^>]*>\s*내용\s*<\/td>\s*<td\b[^>]*>([\s\S]*?)<\/td>/i.exec(result.text)?.[1];
+        if (body) doc.text=cleanHtml(body);
+      }
       let published = null, evidence = null;
       for (const candidate of doc.dates) {
         published = parsePublished(candidate.value,source.date_format || 'unknown');
@@ -106,7 +112,7 @@ export async function collectSource(source, context, fetcher = fetchText) {
       else if (source.method === 'cisa_kev') parsed={items:parseCisa(JSON.parse(response.text),source),errors:[]};
       else if (source.method === 'github_advisories') parsed={items:parseGithubAdvisories(JSON.parse(response.text)),errors:[]};
       else throw new Error(`Unknown method: ${source.method}`);
-      if (source.method === 'changelog' && parsed.items.length === 0) throw new Error('No dated changelog entries found; parser may have changed');
+      if ((source.method === 'changelog' || source.method === 'rss') && parsed.items.length === 0) throw new Error('No dated entries found; parser or feed may have changed');
       health.discovered=parsed.items.length;
     }
     health.date_sample=parsed.items.slice(0,5).map(x => ({title:x.title.slice(0,90),published_at:formatPublished(x.published),evidence:x.date_evidence}));
@@ -115,6 +121,16 @@ export async function collectSource(source, context, fetcher = fetchText) {
       if (!relevant(item,source)) {health.irrelevant++;continue;}
       const state = inWindow(item.published,window,targetDate);
       if (state !== 'in') {health[state === 'out' ? 'out_of_window' : state]++;continue;}
+      if (source.detail_fetch === 'kisa_html') {
+        try {
+          const detail=await fetcher(item.url,source,settings);
+          const start=detail.text.indexOf('<div class="content_html">');
+          if (start < 0) throw new Error('KISA content_html missing');
+          const end=detail.text.indexOf('<div class="content">',start+1);
+          item.text=cleanHtml(detail.text.slice(start,end > start ? end : start+6000));
+          if (item.text.length < 30) throw new Error('KISA detail body too short');
+        } catch(error) {health.errors.push({url:item.url,reason:String(error.message).slice(0,180)});continue;}
+      }
       results.push(normalize(item,source,now));
     }
     health.saved=results.length;

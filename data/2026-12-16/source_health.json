@@ -65,12 +65,43 @@
   },
   {
     "source_id": "P03b",
-    "status": "disabled",
-    "method": "html",
-    "url": "https://www.mois.go.kr/",
-    "reason": "보도자료 상세 링크와 게시일 추출 경로 미검증",
-    "discovered": 0,
-    "saved": 0
+    "status": "ok",
+    "method": "rss",
+    "url": "https://www.mois.go.kr/gpms/view/jsp/rss/rss.jsp?ctxCd=1012",
+    "discovered": 41,
+    "saved": 0,
+    "irrelevant": 38,
+    "out_of_window": 3,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "2026년 데이터 기반 지역문제 해결, 선도 지방정부의 획기적 성과 한눈에!",
+        "published_at": "2026-12-17T01:00:00.000Z",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "청년의 도전에 날개를, 지역에는 희망을, 2027년 청년마을 만들기 사업 공모",
+        "published_at": "2026-12-17T01:00:00.000Z",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "행안부, ‘2026년 사회연대경제 혁신모델’ 우수 지방정부 9곳 선정, 총 11억 원 지원",
+        "published_at": "2026-12-17T01:00:00.000Z",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "한준호 행정안전부 장관, 취임 이후 연속 이틀 대설 대비태세 현장점검",
+        "published_at": "2026-12-16T07:00:00.000Z",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "민선 9기 지방자치단체장, 재난 현장의 일선 책임자로서 대응역량 높인다",
+        "published_at": "2026-12-16T07:00:00.000Z",
+        "evidence": "feed:published"
+      }
+    ]
   },
   {
     "source_id": "P04a",
@@ -162,12 +193,43 @@
   },
   {
     "source_id": "P05c",
-    "status": "disabled",
+    "status": "ok",
     "method": "html",
-    "url": "https://www.nipa.kr/",
-    "reason": "보도자료·공고 목록 경로 미검증",
-    "discovered": 0,
-    "saved": 0
+    "url": "https://www.nipa.kr/home/2-1",
+    "discovered": 14,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 5,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "[행사 안내] 2026 인공지능반도체 미래기술컨퍼런스(12.16(수))",
+        "published_at": "2026-12-15",
+        "evidence": "NIPA detail infoDt"
+      },
+      {
+        "title": "2027년 스마트공장 구축지원사업 피지컬AI 분야 주관기관 사업설명회 안내",
+        "published_at": "2026-12-14",
+        "evidence": "NIPA detail infoDt"
+      },
+      {
+        "title": "2027년도 기술확산형 협업지능 피지컬AI 연구개발사업 현장실증 R&D 프로젝트 참여 컨소시엄 모집 공고(~1.8.(금) 15시)",
+        "published_at": "2026-12-14",
+        "evidence": "NIPA detail infoDt"
+      },
+      {
+        "title": "[행사 안내] 2026년 전국민 AI 페스티벌 개최 안내(12.11.(금)~12.13(일))",
+        "published_at": "2026-12-09",
+        "evidence": "NIPA detail infoDt"
+      },
+      {
+        "title": "「모두의 AI」 정책브랜드 대국민 공모전 수상작 발표",
+        "published_at": "2026-12-02",
+        "evidence": "NIPA detail infoDt"
+      }
+    ]
   },
   {
     "source_id": "P05d",
@@ -436,12 +498,83 @@
   },
   {
     "source_id": "S01",
-    "status": "disabled",
-    "method": "html",
-    "url": "https://boho.or.kr/kr/bbs/list.do?bbsId=B0000133&menuNo=205020",
-    "reason": "상세 링크·게시일 파서 미검증",
-    "discovered": 0,
-    "saved": 0
+    "status": "ok",
+    "method": "rss",
+    "url": "https://www.boho.or.kr/kr/rss.do?bbsId=B0000133",
+    "discovered": 10,
+    "saved": 0,
+    "irrelevant": 10,
+    "out_of_window": 0,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "Oracle 제품 보안 업데이트 권고",
+        "published_at": "2026-12-16",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "IIS NET 취약점 보안점검 권고",
+        "published_at": "2026-12-16",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "SolarWinds 제품 보안 업데이트 권고",
+        "published_at": "2026-12-14",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "Apache 제품 보안 업데이트 권고",
+        "published_at": "2026-12-14",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "최근 침해사고 급증에 따른 기업 보안점검 권고",
+        "published_at": "2026-12-14",
+        "evidence": "feed:published"
+      }
+    ]
+  },
+  {
+    "source_id": "S01b",
+    "status": "ok",
+    "method": "rss",
+    "url": "https://www.boho.or.kr/kr/rss.do?bbsId=B0000127",
+    "discovered": 10,
+    "saved": 0,
+    "irrelevant": 7,
+    "out_of_window": 3,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "Goddamn 랜섬웨어 분석 보고서",
+        "published_at": "2026-12-11",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "AI 에이전트·업무 자동화 도구 보안수칙",
+        "published_at": "2026-11-23",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "Akira 랜섬웨어 분석 보고서",
+        "published_at": "2026-11-20",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "Gunra 랜섬웨어 분석 보고서",
+        "published_at": "2026-10-28",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "Weaxor 랜섬웨어 분석 보고서",
+        "published_at": "2026-10-28",
+        "evidence": "feed:published"
+      }
+    ]
   },
   {
     "source_id": "S02",
@@ -591,6 +724,11 @@
     "errors": [],
     "date_sample": [
       {
+        "title": "Meta’s Muse can now make images and videos, so brace for holiday AI slop",
+        "published_at": "2026-12-17T01:09:22.000Z",
+        "evidence": "feed:published"
+      },
+      {
         "title": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitiv",
         "published_at": "2026-12-17T00:21:58.000Z",
         "evidence": "feed:published"
@@ -608,11 +746,6 @@
       {
         "title": "The unfolding Jensen Huang scandal: a timeline",
         "published_at": "2026-12-16T20:40:00.000Z",
-        "evidence": "feed:published"
-      },
-      {
-        "title": "Muse arrives on Meta AI glasses in the US",
-        "published_at": "2026-12-16T20:38:07.000Z",
         "evidence": "feed:published"
       }
     ]

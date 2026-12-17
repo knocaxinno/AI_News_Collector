@@ -33,6 +33,16 @@ export function parsePublished(raw, zone = 'unknown') {
   if (typeof raw !== 'string') return null;
   const s = raw.trim().replace(/\s+/g, ' ');
   if (!s) return null;
+  let korean = /(?:^|\s)(\d{1,2})\s*(\d{1,2})월\s*(20\d{2})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*KST)?/i.exec(s);
+  if (korean) {
+    const d=Number(korean[1]), mo=Number(korean[2]), y=Number(korean[3]);
+    if (!validDay(y,mo,d)) return null;
+    const day=`${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    if (!korean[4]) return {precision:'day',day,raw:s};
+    const hh=Number(korean[4]), mm=Number(korean[5]), ss=Number(korean[6] || 0);
+    if (hh>23 || mm>59 || ss>59) return null;
+    return {precision:'instant',instant:new Date(`${day}T${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')}+09:00`),raw:s};
+  }
   let m = /\b(20\d{2})[.\/-]\s?(\d{1,2})[.\/-]\s?(\d{1,2})(?:\s*(?:T|\s)\s*(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(Z|[+-]\d{2}:?\d{2})?)?/.exec(s);
   if (m) {
     const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
@@ -53,8 +63,8 @@ export function parsePublished(raw, zone = 'unknown') {
     if (!validDay(y, mo, d)) return null;
     return { precision: 'day', day: `${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`, raw: s };
   }
-  if (!/(?:\bGMT|\bUTC|[+-]\d{2}:?\d{2}|Z)$/i.test(s)) return null;
-  const ms = Date.parse(s);
+  if (!/(?:\bGMT|\bUTC|\bKST|[+-]\d{2}:?\d{2}|Z)$/i.test(s)) return null;
+  const ms = Date.parse(s.replace(/\bKST$/i,'+0900'));
   return Number.isNaN(ms) ? null : { precision: 'instant', instant: new Date(ms), raw: s };
 }
 
