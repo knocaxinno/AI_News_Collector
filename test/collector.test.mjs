@@ -37,6 +37,16 @@ test('feed items use publication timestamps, not collection time or link date', 
   assert.equal(parseFeed('<feed><entry><title>AI news</title><link rel="alternate" href="https://example.org/a"/><updated>2026-12-17T09:00:00Z</updated></entry></feed>',source).length,0);
 });
 
+test('short feed signals possible missing items earlier in the target day', async () => {
+  const source={id:'T',name:'Short feed',group:'media_global',method:'rss',url:'https://example.org/feed',enabled:true};
+  const context={settings:{},window:windowFor('2026-12-16'),targetDate:'2026-12-16',now:new Date('2026-12-17T00:00:00Z')};
+  const feed='<rss><channel><item><title>AI update</title><link>https://example.org/a</link><pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate></item></channel></rss>';
+  const result=await collectSource(source,context,async () => ({text:feed}));
+  assert.equal(result.items.length,1);
+  assert.equal(result.health.status,'partial');
+  assert.match(result.health.errors[0].reason,/may be missing/);
+});
+
 test('source collection reports explicit failure, and filters out-of-window records', async () => {
   const source={id:'S02',name:'CISA',group:'security',method:'cisa_kev',url:'https://example.org/kev.json',enabled:true,max_chars:300};
   const json={vulnerabilities:[{cveID:'CVE-2026-0001',vendorProject:'OpenAI',product:'Example',dateAdded:'2026-12-16',shortDescription:'AI issue'},{cveID:'CVE-2026-0002',vendorProject:'OpenAI',product:'Example',dateAdded:'2026-12-15',shortDescription:'AI issue'}]};
@@ -83,5 +93,20 @@ test('retention removes oldest date folders and keeps current day', async () => 
     const saved=await saveCollection(root,'2026-12-16',{items:[],health:[]},context);
     assert.ok(saved.pruned.includes('2026-12-14'));
     assert.equal((await fs.stat(path.join(root,'2026-12-16'))).isDirectory(),true);
+  } finally {await fs.rm(root,{recursive:true,force:true});}
+});
+
+test('a failed rerun keeps already collected items for the same date window', async () => {
+  const root=await fs.mkdtemp(path.join(os.tmpdir(),'ax-news-rerun-'));
+  const settings={max_data_bytes:100000,prune_at_ratio:0.9,prune_to_ratio:0.8};
+  const context={window:windowFor('2026-12-16'),now:new Date('2026-12-17T00:00:00Z'),settings};
+  const item={source_id:'P01',url:'https://example.org/a',published_at:'2026-12-16',title:'AI policy'};
+  try {
+    await saveCollection(root,'2026-12-16',{items:[item],health:[{source_id:'P01',status:'ok'}]},context);
+    await saveCollection(root,'2026-12-16',{items:[],health:[{source_id:'P01',status:'error'}]},context);
+    const items=JSON.parse(await fs.readFile(path.join(root,'2026-12-16','items.json'),'utf8'));
+    const manifest=JSON.parse(await fs.readFile(path.join(root,'2026-12-16','manifest.json'),'utf8'));
+    assert.deepEqual(items,[item]);
+    assert.equal(manifest.retained_from_previous_run,1);
   } finally {await fs.rm(root,{recursive:true,force:true});}
 });

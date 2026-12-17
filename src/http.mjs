@@ -11,12 +11,20 @@ export async function fetchText(url, source, settings, fetchImpl = fetch) {
     const gap = (settings.min_request_gap_ms || 0) - (Date.now() - previous);
     if (gap > 0) await new Promise(resolve => setTimeout(resolve,gap));
     lastRequest.set(parsed.hostname,Date.now());
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), settings.request_timeout_ms);
     let response;
-    try {
-      response = await fetchImpl(target,{redirect:'manual',signal:controller.signal,headers:{'user-agent':settings.user_agent,accept:source.accept || 'application/json, application/rss+xml, application/atom+xml, application/xml, text/xml, text/html;q=0.9, */*;q=0.5'}});
-    } finally { clearTimeout(timer); }
+    const headers={'user-agent':settings.user_agent,accept:source.accept || 'application/json, application/rss+xml, application/atom+xml, application/xml, text/xml, text/html;q=0.9, */*;q=0.5'};
+    if (parsed.hostname === 'api.github.com' && process.env.GITHUB_TOKEN) headers.authorization=`Bearer ${process.env.GITHUB_TOKEN}`;
+    for (let attempt=0;attempt<3;attempt++) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), settings.request_timeout_ms);
+      try {
+        response = await fetchImpl(target,{redirect:'manual',signal:controller.signal,headers});
+        break;
+      } catch(error) {
+        if (attempt === 2) throw error;
+        await new Promise(resolve => setTimeout(resolve,(attempt+1)*1500));
+      } finally { clearTimeout(timer); }
+    }
     if (response.status >= 300 && response.status < 400) {
       target = new URL(response.headers.get('location'),target).toString();
       continue;

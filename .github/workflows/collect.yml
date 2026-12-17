@@ -34,6 +34,7 @@ jobs:
         continue-on-error: true
         env:
           TARGET_DATE: ${{ inputs.date }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -n "$TARGET_DATE" ]; then
             node src/cli.mjs collect --date "$TARGET_DATE"

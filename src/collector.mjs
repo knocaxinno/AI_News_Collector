@@ -216,6 +216,9 @@ export async function collectSource(source, context, fetcher = fetchText) {
       else throw new Error(`Unknown method: ${source.method}`);
       if (['changelog','rss','ncloud_notices','lg_news_api','oecd_publications'].includes(source.method) && parsed.items.length === 0) throw new Error('No dated entries found; parser or feed may have changed');
       health.discovered=parsed.items.length;
+      if (source.method === 'rss' && !parsed.items.some(item => item.published.precision === 'day' ? item.published.day < targetDate : item.published.instant < window.start)) {
+        health.errors.push({reason:'Feed does not reach the start of the target KST day; earlier publications may be missing'});
+      }
     }
     health.date_sample=parsed.items.slice(0,5).map(x => ({title:x.title.slice(0,90),published_at:formatPublished(x.published),evidence:x.date_evidence}));
     const results = [];
@@ -240,7 +243,8 @@ export async function collectSource(source, context, fetcher = fetchText) {
     return {items:results,health};
   } catch (error) {
     health.status='error';
-    health.errors.push({reason:String(error.message).slice(0,240)});
+    const cause=error.cause?.code ? ` (${error.cause.code})` : '';
+    health.errors.push({reason:`${String(error.message)}${cause}`.slice(0,240)});
     return {items:[],health};
   }
 }

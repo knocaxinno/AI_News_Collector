@@ -21,69 +21,115 @@
   },
   {
     "source_id": "P02",
-    "status": "error",
+    "status": "ok",
     "method": "html",
     "url": "https://m.korea.kr/news/briefingHomeList.do?gubun=pressRelease",
-    "discovered": 0,
+    "discovered": 20,
     "saved": 0,
     "irrelevant": 0,
     "out_of_window": 0,
     "ambiguous": 0,
     "undated": 0,
-    "errors": [
-      {
-        "reason": "fetch failed"
-      }
-    ]
+    "errors": [],
+    "date_sample": []
   },
   {
     "source_id": "P03a",
-    "status": "error",
+    "status": "ok",
     "method": "html",
     "url": "https://www.msit.go.kr/bbs/list.do?bbsSeqNo=94&mId=307&mPid=208&sCode=user",
-    "discovered": 0,
-    "saved": 0,
+    "discovered": 10,
+    "saved": 3,
     "irrelevant": 0,
-    "out_of_window": 0,
+    "out_of_window": 1,
     "ambiguous": 0,
     "undated": 0,
-    "errors": [
+    "errors": [],
+    "date_sample": [
       {
-        "reason": "fetch failed"
+        "title": "소아 건강상담부터 치료 후 회복까지, 의료 인공지능 활용 범위 넓어진다 부서 담당자 연락처",
+        "published_at": "2026-12-16",
+        "evidence": "jsonld:datePublished"
+      },
+      {
+        "title": "인공지능 시대 핵심 자산 ‘데이터’, 가치 입증과 품질 신뢰로 기업 성장 견인 부서 담당자 연락처",
+        "published_at": "2026-12-16",
+        "evidence": "jsonld:datePublished"
+      },
+      {
+        "title": "국내 연구진, 인공지능 기상예측 연산 효율을 획기적으로 개선 제한된 연산자원으로 고해상도 전 지구 기상예측 구현 부서 담당자 연락처",
+        "published_at": "2026-12-16",
+        "evidence": "jsonld:datePublished"
+      },
+      {
+        "title": "대한민국 첨단바이오 대도약, ‘바이오 데이터와 인공지능’으로 연다 부서 담당자 연락처",
+        "published_at": "2026-12-15",
+        "evidence": "jsonld:datePublished"
       }
     ]
   },
   {
     "source_id": "P03b",
-    "status": "error",
+    "status": "ok",
     "method": "rss",
     "url": "https://www.mois.go.kr/gpms/view/jsp/rss/rss.jsp?ctxCd=1012",
-    "discovered": 0,
+    "discovered": 41,
     "saved": 0,
-    "irrelevant": 0,
-    "out_of_window": 0,
+    "irrelevant": 38,
+    "out_of_window": 3,
     "ambiguous": 0,
     "undated": 0,
-    "errors": [
+    "errors": [],
+    "date_sample": [
       {
-        "reason": "fetch failed"
+        "title": "2026년 데이터 기반 지역문제 해결, 선도 지방정부의 획기적 성과 한눈에!",
+        "published_at": "2026-12-17T01:00:00.000Z",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "청년의 도전에 날개를, 지역에는 희망을, 2027년 청년마을 만들기 사업 공모",
+        "published_at": "2026-12-17T01:00:00.000Z",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "행안부, ‘2026년 사회연대경제 혁신모델’ 우수 지방정부 9곳 선정, 총 11억 원 지원",
+        "published_at": "2026-12-17T01:00:00.000Z",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "한준호 행정안전부 장관, 취임 이후 연속 이틀 대설 대비태세 현장점검",
+        "published_at": "2026-12-16T07:00:00.000Z",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "민선 9기 지방자치단체장, 재난 현장의 일선 책임자로서 대응역량 높인다",
+        "published_at": "2026-12-16T07:00:00.000Z",
+        "evidence": "feed:published"
       }
     ]
   },
   {
     "source_id": "P04a",
-    "status": "error",
+    "status": "ok",
     "method": "html",
     "url": "https://pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS074&mCode=D040010000",
-    "discovered": 0,
-    "saved": 0,
+    "discovered": 10,
+    "saved": 1,
     "irrelevant": 0,
-    "out_of_window": 0,
+    "out_of_window": 1,
     "ambiguous": 0,
     "undated": 0,
-    "errors": [
+    "errors": [],
+    "date_sample": [
       {
-        "reason": "fetch failed"
+        "title": "인공지능 대전환의 시대, 데이터 가치가 국민에게 돌아간다. ‘데이터 주권‧활용 간담회’ 개최 N",
+        "published_at": "2026-12-16",
+        "evidence": "labeled-date"
+      },
+      {
+        "title": "개인정보보호위원회, 인공지능 시대 학생 맞춤형 개인정보 보호 교육 강화 N",
+        "published_at": "2026-12-11",
+        "evidence": "labeled-date"
       }
     ]
   },
@@ -98,20 +144,17 @@
   },
   {
     "source_id": "P05a",
-    "status": "error",
+    "status": "ok",
     "method": "html",
     "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/",
-    "discovered": 0,
+    "discovered": 10,
     "saved": 0,
     "irrelevant": 0,
     "out_of_window": 0,
     "ambiguous": 0,
     "undated": 0,
-    "errors": [
-      {
-        "reason": "fetch failed"
-      }
-    ]
+    "errors": [],
+    "date_sample": []
   },
   {
     "source_id": "P05b",
@@ -722,18 +765,41 @@
   },
   {
     "source_id": "S03a",
-    "status": "error",
+    "status": "ok",
     "method": "github_advisories",
     "url": "https://api.github.com/advisories?per_page=100",
-    "discovered": 0,
-    "saved": 0,
-    "irrelevant": 0,
-    "out_of_window": 0,
+    "discovered": 100,
+    "saved": 5,
+    "irrelevant": 74,
+    "out_of_window": 21,
     "ambiguous": 0,
     "undated": 0,
-    "errors": [
+    "errors": [],
+    "date_sample": [
       {
-        "reason": "HTTP 403 at api.github.com"
+        "title": "MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write",
+        "published_at": "2026-12-16T21:47:55.000Z",
+        "evidence": "published_at"
+      },
+      {
+        "title": "vllm: Oversized images can exhaust server memory and disrupt service",
+        "published_at": "2026-12-16T18:30:48.000Z",
+        "evidence": "published_at"
+      },
+      {
+        "title": "vllm explicit truncation-side handling can cause excessive tokenizer resource consumption",
+        "published_at": "2026-12-16T18:29:17.000Z",
+        "evidence": "published_at"
+      },
+      {
+        "title": "http4s: Unbounded WebSocket message buffering enables denial of service",
+        "published_at": "2026-12-16T18:24:14.000Z",
+        "evidence": "published_at"
+      },
+      {
+        "title": "Vite: Network-exposed development server permits remote code execution",
+        "published_at": "2026-12-16T17:26:37.000Z",
+        "evidence": "published_at"
       }
     ]
   },
@@ -793,7 +859,7 @@
   },
   {
     "source_id": "G01b",
-    "status": "ok",
+    "status": "partial",
     "method": "rss",
     "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
     "discovered": 20,
@@ -802,7 +868,11 @@
     "out_of_window": 11,
     "ambiguous": 0,
     "undated": 0,
-    "errors": [],
+    "errors": [
+      {
+        "reason": "Feed does not reach the start of the target KST day; earlier publications may be missing"
+      }
+    ],
     "date_sample": [
       {
         "title": "Meta’s Muse can now make images and videos, so brace for holiday AI slop",
@@ -833,7 +903,7 @@
   },
   {
     "source_id": "G01c",
-    "status": "ok",
+    "status": "partial",
     "method": "rss",
     "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
     "discovered": 10,
@@ -842,7 +912,11 @@
     "out_of_window": 4,
     "ambiguous": 0,
     "undated": 0,
-    "errors": [],
+    "errors": [
+      {
+        "reason": "Feed does not reach the start of the target KST day; earlier publications may be missing"
+      }
+    ],
     "date_sample": [
       {
         "title": "You can talk to Muse on Meta’s AI smart glasses now",
