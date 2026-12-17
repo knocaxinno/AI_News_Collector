@@ -21,103 +21,143 @@
   },
   {
     "source_id": "P02",
-    "status": "error",
+    "status": "ok",
     "method": "html",
     "url": "https://m.korea.kr/news/briefingHomeList.do?gubun=pressRelease",
-    "discovered": 0,
-    "saved": 0,
+    "discovered": 160,
+    "saved": 12,
     "irrelevant": 0,
     "out_of_window": 0,
     "ambiguous": 0,
     "undated": 0,
-    "errors": [
+    "errors": [],
+    "date_sample": [
       {
-        "reason": "fetch failed (UND_ERR_CONNECT_TIMEOUT)"
+        "title": "장인의 기술에서 AI 혁신까지, K-패션의 미래를 열다!",
+        "published_at": "2026-12-02",
+        "evidence": "listing-row"
+      },
+      {
+        "title": "고속열차 예매, 한국철도와 「모두의 인공지능」이 손잡는다",
+        "published_at": "2026-12-02",
+        "evidence": "listing-row"
+      },
+      {
+        "title": "[관계부처 합동] 차단해도 다시 살아나는 불법사이트,  인공지능으로 끝까지 찾아낸다",
+        "published_at": "2026-12-02",
+        "evidence": "listing-row"
+      },
+      {
+        "title": "'의료 AI와 인간, 공존의 조건을 묻다' 2026 ELSI 포럼 개최",
+        "published_at": "2026-12-02",
+        "evidence": "listing-row"
+      },
+      {
+        "title": "&quot;공개 소프트웨어로 여는, 행동하는 인공지능&quot; 「2026 공개 소프트웨어 축제」 개최",
+        "published_at": "2026-12-02",
+        "evidence": "listing-row"
       }
     ]
   },
   {
     "source_id": "P03a",
-    "status": "error",
+    "status": "ok",
     "method": "html",
     "url": "https://www.msit.go.kr/bbs/list.do?bbsSeqNo=94&mId=307&mPid=208&sCode=user",
-    "discovered": 0,
-    "saved": 0,
+    "discovered": 90,
+    "saved": 5,
     "irrelevant": 0,
     "out_of_window": 0,
     "ambiguous": 0,
     "undated": 0,
-    "errors": [
+    "errors": [],
+    "date_sample": [
       {
-        "reason": "fetch failed (UND_ERR_CONNECT_TIMEOUT)"
+        "title": "고속열차 예매, 한국철도와 「모두의 인공지능」이 손잡는다 부서 담당자 연락처",
+        "published_at": "2026-12-02",
+        "evidence": "jsonld:datePublished"
+      },
+      {
+        "title": "[관계부처 합동] 차단해도 다시 살아나는 불법사이트, 인공지능으로 끝까지 찾아낸다 부서 담당자 연락처",
+        "published_at": "2026-12-02",
+        "evidence": "jsonld:datePublished"
+      },
+      {
+        "title": "“공개 소프트웨어로 여는, 행동하는 인공지능” 「2026 공개 소프트웨어 축제」 개최 부서 담당자 연락처",
+        "published_at": "2026-12-02",
+        "evidence": "jsonld:datePublished"
+      },
+      {
+        "title": "“대한민국 최고의 인공지능 보안인재를 가린다” 2026 인공지능 해킹방어대회(ACDC) 시상식 개최 부서 담당자 연락처",
+        "published_at": "2026-12-02",
+        "evidence": "jsonld:datePublished"
+      },
+      {
+        "title": "전국민 인공지능 서비스 「모두의 AI」로 확정 부서 담당자 연락처",
+        "published_at": "2026-12-02",
+        "evidence": "jsonld:datePublished"
       }
     ]
   },
   {
     "source_id": "P03b",
-    "status": "error",
+    "status": "ok",
     "method": "html",
     "url": "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardList.do?bbsId=BBSMSTR_000000000008",
-    "discovered": 0,
+    "discovered": 80,
     "saved": 0,
     "irrelevant": 0,
     "out_of_window": 0,
     "ambiguous": 0,
     "undated": 0,
-    "errors": [
-      {
-        "reason": "fetch failed (UND_ERR_CONNECT_TIMEOUT)"
-      }
-    ]
+    "errors": [],
+    "date_sample": []
   },
   {
     "source_id": "P04a",
-    "status": "error",
+    "status": "ok",
     "method": "html",
     "url": "https://pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS074&mCode=D040010000",
-    "discovered": 0,
+    "discovered": 20,
     "saved": 0,
     "irrelevant": 0,
     "out_of_window": 0,
     "ambiguous": 0,
     "undated": 0,
-    "errors": [
-      {
-        "reason": "fetch failed (UND_ERR_CONNECT_TIMEOUT)"
-      }
-    ]
+    "errors": [],
+    "date_sample": []
   },
   {
     "source_id": "P04b",
-    "status": "error",
+    "status": "ok",
     "method": "law_promulgations",
     "url": "https://www.law.go.kr/LSW/lsSc.do?menuId=1&subMenuId=23",
-    "discovered": 0,
+    "discovered": 115,
     "saved": 0,
     "irrelevant": 0,
     "out_of_window": 0,
     "ambiguous": 0,
     "undated": 0,
-    "errors": [
-      {
-        "reason": "fetch failed (UND_ERR_CONNECT_TIMEOUT)"
-      }
-    ]
+    "errors": [],
+    "date_sample": []
   },
   {
     "source_id": "P05a",
-    "status": "error",
+    "status": "ok",
     "method": "html",
     "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/",
-    "discovered": 0,
-    "saved": 0,
+    "discovered": 70,
+    "saved": 1,
     "irrelevant": 0,
     "out_of_window": 0,
     "ambiguous": 0,
     "undated": 0,
-    "errors": [
+    "errors": [],
+    "date_sample": [
       {
-        "reason": "fetch failed (UND_ERR_CONNECT_TIMEOUT)"
+        "title": "장인의 기술에서 AI 혁신까지, K-패션의 미래를 열다!",
+        "published_at": "2026-12-02",
+        "evidence": "labeled-date"
       }
     ]
   },
@@ -386,45 +426,41 @@
   },
   {
     "source_id": "M04b",
-    "status": "partial",
-    "method": "rss",
-    "url": "https://aws.amazon.com/new/feed/",
-    "discovered": 100,
-    "saved": 0,
-    "irrelevant": 81,
-    "out_of_window": 19,
+    "status": "ok",
+    "method": "aws_whats_new",
+    "url": "https://aws.amazon.com/api/dirs/items/search",
+    "discovered": 200,
+    "saved": 12,
+    "irrelevant": 127,
+    "out_of_window": 61,
     "ambiguous": 0,
     "undated": 0,
-    "errors": [
-      {
-        "reason": "Feed does not reach the start of the target KST day; earlier publications may be missing"
-      }
-    ],
+    "errors": [],
     "date_sample": [
       {
         "title": "AWS Identity and Access Management launches Cross Organization Delegation and Access",
         "published_at": "2026-12-16T23:00:00.000Z",
-        "evidence": "feed:published"
+        "evidence": "AWS What's New postDateTime"
       },
       {
         "title": "Amazon Aurora DSQL now supports savepoints",
         "published_at": "2026-12-16T21:55:00.000Z",
-        "evidence": "feed:published"
+        "evidence": "AWS What's New postDateTime"
       },
       {
         "title": "Amazon FSx for OpenZFS now supports up to 16x more volumes per file system and up to 20x m",
         "published_at": "2026-12-16T19:58:00.000Z",
-        "evidence": "feed:published"
+        "evidence": "AWS What's New postDateTime"
       },
       {
         "title": "Amazon WorkSpaces Applications introduces WorkSpaces network optimization",
         "published_at": "2026-12-16T19:00:00.000Z",
-        "evidence": "feed:published"
+        "evidence": "AWS What's New postDateTime"
       },
       {
         "title": "Amazon EC2 M8a instances now available in the Europe (Stockholm) Region",
         "published_at": "2026-12-16T17:58:00.000Z",
-        "evidence": "feed:published"
+        "evidence": "AWS What's New postDateTime"
       }
     ]
   },
@@ -590,47 +626,17 @@
   },
   {
     "source_id": "S01",
-    "status": "partial",
-    "method": "rss",
-    "url": "https://www.boho.or.kr/kr/rss.do?bbsId=B0000133",
-    "discovered": 10,
+    "status": "ok",
+    "method": "html",
+    "url": "https://www.boho.or.kr/kr/bbs/list.do?bbsId=B0000133&menuNo=205020",
+    "discovered": 13,
     "saved": 0,
-    "irrelevant": 10,
+    "irrelevant": 0,
     "out_of_window": 0,
     "ambiguous": 0,
     "undated": 0,
-    "errors": [
-      {
-        "reason": "Feed does not reach the start of the target KST day; earlier publications may be missing"
-      }
-    ],
-    "date_sample": [
-      {
-        "title": "Apache 제품 보안 업데이트 권고",
-        "published_at": "2026-12-17",
-        "evidence": "feed:published"
-      },
-      {
-        "title": "Oracle 제품 보안 업데이트 권고",
-        "published_at": "2026-12-16",
-        "evidence": "feed:published"
-      },
-      {
-        "title": "IIS NET 취약점 보안점검 권고",
-        "published_at": "2026-12-16",
-        "evidence": "feed:published"
-      },
-      {
-        "title": "SolarWinds 제품 보안 업데이트 권고",
-        "published_at": "2026-12-14",
-        "evidence": "feed:published"
-      },
-      {
-        "title": "Apache 제품 보안 업데이트 권고",
-        "published_at": "2026-12-14",
-        "evidence": "feed:published"
-      }
-    ]
+    "errors": [],
+    "date_sample": []
   },
   {
     "source_id": "S01b",
