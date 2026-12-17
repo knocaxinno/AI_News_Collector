@@ -8,7 +8,7 @@
   {"id":"P05a","name":"산업통상부","group":"energy","method":"html","url":"https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/","item_pattern":"/kor/article/ATCL3f49a5a8c/[0-9]+/view","enabled":true,"date_format":"KST","max_chars":1800},
   {"id":"P05b","name":"한국지능정보사회진흥원 NIA","group":"government","method":"nia_board","url":"https://www.nia.or.kr/site/nia_kor/ex/bbs/List.do?cbIdx=90549","enabled":true,"date_format":"KST","max_chars":1800},
   {"id":"P05c","name":"정보통신산업진흥원 NIPA","group":"government","method":"html","url":"https://www.nipa.kr/home/2-1","item_pattern":"/home/2-1/[0-9]+","enabled":true,"date_format":"KST","max_chars":1800},
-  {"id":"P05d","name":"범부처통합연구지원시스템 IRIS","group":"government","method":"iris_board","url":"https://www.iris.go.kr/contents/retrieveBsnsAncmListView.do","max_pages":10,"enabled":true,"date_format":"KST","max_chars":1800},
+  {"id":"P05d","name":"범부처통합연구지원시스템 IRIS","group":"government","method":"iris_board","url":"https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituList.do","max_pages":40,"enabled":true,"date_format":"KST","max_chars":1800},
   {"id":"E01","name":"한국석유공사 보도자료","group":"energy","method":"html","url":"https://www.knoc.co.kr/sub11/sub11_1.jsp?bid=NEWS&mode=list&page=1&psize=12","item_pattern":"/sub11/sub11_1\\.jsp\\?.*mode=view.*bid=NEWS","content_class":"cnts","enabled":true,"date_format":"KST","max_chars":1800},
   {"id":"M01a","name":"OpenAI API 변경 기록","group":"model","method":"changelog","url":"https://developers.openai.com/api/docs/changelog","enabled":true,"date_format":"unknown","max_chars":1200},
   {"id":"M01b","name":"ChatGPT 릴리스 노트","group":"model","method":"changelog","url":"https://help.openai.com/en/articles/6825453-chatgpt-release-notes","enabled":true,"date_format":"unknown","max_chars":1200},
@@ -31,7 +31,7 @@
   {"id":"K02c","name":"연합뉴스","group":"media_ko","method":"html","url":"https://www.yna.co.kr/","enabled":false,"reason":"공식 RSS는 개인·비상업적 이용만 허용; 회사용 수집에는 별도 서면 허가 필요"},
   {"id":"G01a","name":"Reuters Technology","group":"media_global","method":"html","url":"https://www.reuters.com/technology/","enabled":false,"reason":"자동 수집·저장 허용 범위 미확인"},
   {"id":"G01b","name":"TechCrunch AI","group":"media_global","method":"rss","url":"https://techcrunch.com/category/artificial-intelligence/feed/","rss_page_param":"paged","max_pages":5,"enabled":true,"max_chars":450},
-  {"id":"G01c","name":"The Verge AI","group":"media_global","method":"rss","url":"https://www.theverge.com/rss/ai-artificial-intelligence/index.xml","enabled":true,"max_chars":450},
+  {"id":"G01c","name":"The Verge AI","group":"media_global","method":"verge_archive","url":"https://www.theverge.com/archives/ai-artificial-intelligence","max_pages":12,"enabled":true,"max_chars":450},
   {"id":"G02a","name":"MIT Technology Review","group":"media_global","method":"html","url":"https://www.technologyreview.com/","enabled":false,"reason":"공식 이용약관이 AI 시스템에 콘텐츠 사용을 사전 서면 동의 없이 금지"},
   {"id":"G02b","name":"International Energy Agency","group":"energy","method":"html","url":"https://www.iea.org/","enabled":false,"reason":"공식 뉴스·보고서 목록 확인; 자동 HTTP 접속은 Cloudflare 확인 화면으로 차단"},
   {"id":"G02c","name":"OECD.AI 간행물","group":"government","method":"oecd_publications","url":"https://oecd.ai/en/ai-publications","enabled":true,"max_chars":800}

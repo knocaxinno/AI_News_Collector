@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="AI 정책, 모델, 보안, 에너지 뉴스를 게시일 기준으로 확인하는 데일리 수집 현황">
+  <title>AI 데일리 브리핑 · 수집 현황</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('ax-news-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./" aria-label="AI 데일리 브리핑 홈"><span class="brand-mark" aria-hidden="true">✦</span><span><strong>AI 데일리 브리핑</strong><small>AX혁신처 · 출처 기반 뉴스 수집</small></span></a>
+      <div class="top-actions"><span class="schedule-pill">매일 01:00 KST 자동 수집</span><button type="button" class="icon-button" id="themeButton" aria-label="화면 테마 전환">◐</button><a class="button button-outline top-run" href="https://github.com/knocaxinno/AI_News_Collector/actions/workflows/collect.yml" target="_blank" rel="noopener noreferrer">수동 수집 ↗</a></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy"><span class="eyebrow"><span class="pulse"></span> 게시일 확인 · KST 기준</span><h1 id="heroTitle">매일 확인하는 <span>AI 변화</span></h1><p>정부 정책, 주요 AI 서비스, 보안과 에너지 동향을 원문 출처와 함께 모았습니다. 날짜를 선택하면 해당 날짜에 <b>게시된</b> 자료와 수집 상태를 확인할 수 있습니다.</p></div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">AI</div><span class="art-dot a"></span><span class="art-dot b"></span><span class="art-dot c"></span></div>
+      <div class="stats" id="stats" aria-live="polite"></div>
+    </section>
+
+    <div class="dashboard-grid">
+      <section class="card calendar-card" aria-labelledby="calendarTitle"><div class="card-head"><div><span class="section-kicker">PUBLISHED DATE</span><h2 id="calendarTitle">게시일 선택</h2></div><div class="calendar-controls"><button type="button" class="icon-button" id="calPrev" aria-label="이전 달">‹</button><strong id="calTitle"></strong><button type="button" class="icon-button" id="calNext" aria-label="다음 달">›</button></div></div><div class="calendar" id="calendar"></div><div class="calendar-legend"><span><i class="legend-dot good"></i>수집 완료</span><span><i class="legend-dot partial"></i>일부 경로 확인 필요</span><span><i class="legend-dot empty"></i>수집 기록 없음</span></div></section>
+
+      <section class="card day-card" aria-labelledby="dayTitle"><div class="card-head"><div><span class="section-kicker">DAILY SNAPSHOT</span><h2 id="dayTitle">선택한 날짜</h2></div><span class="badge" id="dayState">불러오는 중</span></div><div id="daySummary" class="day-summary"></div><div class="day-note" id="dayNote"></div><div class="manual-box"><div><strong>원하는 날짜를 다시 수집</strong><p>날짜를 복사해 GitHub Actions의 <b>Run workflow → date</b>에 붙여넣으세요. 완료된 경로는 건너뜁니다.</p></div><label class="manual-date"><span class="sr-only">수동 수집 날짜</span><input id="manualDate" type="date" aria-label="수동 수집 날짜"></label><button type="button" class="button button-primary" id="manualRun">날짜 복사 · Actions 열기 ↗</button></div></section>
+    </div>
+
+    <section class="content-section" aria-labelledby="newsTitle"><div class="section-header"><div><span class="section-kicker">COLLECTED LINKS</span><h2 id="newsTitle">수집 자료 <span id="itemCount"></span></h2><p>원문 링크를 열어 게시 내용과 세부 맥락을 확인하세요.</p></div><div class="list-controls"><label class="search-box"><span class="sr-only">수집 자료 검색</span><input id="searchInput" type="search" placeholder="제목·출처 검색" autocomplete="off"></label></div></div><div class="filter-row" id="groupFilters" role="group" aria-label="자료 분야 필터"></div><div class="article-list" id="articles" aria-live="polite"></div></section>
+
+    <section class="content-section" aria-labelledby="sourceTitle"><div class="section-header"><div><span class="section-kicker">SOURCE HEALTH</span><h2 id="sourceTitle">수집 경로 상태</h2><p>0건이어도 수집 범위를 확인한 경로는 정상으로 표시합니다.</p></div></div><div class="card table-card"><div class="table-scroll"><table><thead><tr><th>경로</th><th>분야</th><th>방식</th><th class="numeric">저장</th><th>상태</th><th>상세</th></tr></thead><tbody id="sourceRows"></tbody></table></div></div></section>
+
+    <section class="content-section storage-section" aria-labelledby="storageTitle"><div class="section-header"><div><span class="section-kicker">STORAGE</span><h2 id="storageTitle">저장 용량</h2></div></div><div class="card storage-card"><div class="storage-line"><strong id="storageText">계산 중</strong><span id="storagePercent"></span></div><div class="meter"><i id="storageBar"></i></div><p>설정 한도에 가까워지면 가장 오래된 날짜 폴더부터 삭제합니다. Git 커밋 이력의 용량은 별도입니다.</p></div></section>
+  </main>
+
+  <footer class="footer"><div class="wrap"><span>AI 데일리 브리핑 · 자료의 기준은 게시일과 원문 출처입니다.</span><a href="https://github.com/knocaxinno/AI_News_Collector" target="_blank" rel="noopener noreferrer">저장소 보기 ↗</a></div></footer>
+  <script type="module" src="assets/site.js"></script>
+</body>
+</html>

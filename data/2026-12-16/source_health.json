@@ -238,20 +238,16 @@
   },
   {
     "source_id": "P05d",
-    "status": "partial",
+    "status": "ok",
     "method": "iris_board",
-    "url": "https://www.iris.go.kr/contents/retrieveBsnsAncmListView.do",
-    "discovered": 4,
+    "url": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituList.do",
+    "discovered": 20,
     "saved": 0,
     "irrelevant": 0,
     "out_of_window": 0,
     "ambiguous": 0,
     "undated": 0,
-    "errors": [
-      {
-        "reason": "IRIS page 2 contains only repeated announcement IDs; later pages not verified"
-      }
-    ],
+    "errors": [],
     "date_sample": []
   },
   {
@@ -899,45 +895,41 @@
   },
   {
     "source_id": "G01c",
-    "status": "partial",
-    "method": "rss",
-    "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
-    "discovered": 10,
-    "saved": 6,
+    "status": "ok",
+    "method": "verge_archive",
+    "url": "https://www.theverge.com/archives/ai-artificial-intelligence",
+    "discovered": 30,
+    "saved": 16,
     "irrelevant": 0,
-    "out_of_window": 4,
+    "out_of_window": 14,
     "ambiguous": 0,
     "undated": 0,
-    "errors": [
-      {
-        "reason": "Feed does not reach the start of the target KST day; earlier publications may be missing"
-      }
-    ],
+    "errors": [],
     "date_sample": [
+      {
+        "title": "Meta says its new Muse Video 2 model can generate and edit multiple clips from one prompt.",
+        "published_at": "2026-12-16T23:00:36.000Z",
+        "evidence": "The Verge archive time"
+      },
+      {
+        "title": "AI CEOs get their first invitation to Capitol Hill under Democrats.",
+        "published_at": "2026-12-16T22:59:15.000Z",
+        "evidence": "The Verge archive time"
+      },
+      {
+        "title": "For those of you who are 30 or 40 years old…",
+        "published_at": "2026-12-16T20:49:06.000Z",
+        "evidence": "The Verge archive time"
+      },
       {
         "title": "You can talk to Muse on Meta’s AI smart glasses now",
         "published_at": "2026-12-16T18:30:00.000Z",
-        "evidence": "feed:published"
+        "evidence": "The Verge archive time"
       },
       {
         "title": "Google scraps plan to force schools to allow AI summaries to use search",
         "published_at": "2026-12-16T18:20:59.000Z",
-        "evidence": "feed:published"
-      },
-      {
-        "title": "OpenAI thinks AI agents need to get simpler",
-        "published_at": "2026-12-16T16:33:19.000Z",
-        "evidence": "feed:published"
-      },
-      {
-        "title": "Photoshop and Lightroom will let you disable generative AI",
-        "published_at": "2026-12-16T15:45:27.000Z",
-        "evidence": "feed:published"
-      },
-      {
-        "title": "States sue AI giants to halt ‘ultrahazardous’ AI development",
-        "published_at": "2026-12-16T13:13:06.000Z",
-        "evidence": "feed:published"
+        "evidence": "The Verge archive time"
       }
     ]
   },

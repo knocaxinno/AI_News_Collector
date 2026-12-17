@@ -8,7 +8,10 @@ function xmlField(block, name) {
 
 export function parseFeed(xml, source) {
   const blocks = [...String(xml).matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/gi)];
-  if (!blocks.length) throw new Error('Feed has no item/entry elements');
+  if (!blocks.length) {
+    if (/<(?:rss|feed)\b/i.test(xml)) return [];
+    throw new Error('Feed has no item/entry elements');
+  }
   const result = [];
   for (const [, kind, block] of blocks) {
     let rawLink = xmlField(block,'link');
@@ -24,6 +27,7 @@ export function parseFeed(xml, source) {
     const description = cleanHtml(xmlField(block,'description') || xmlField(block,'summary') || xmlField(block,'content:encoded'));
     result.push({title,url,published,date_evidence:source.date_field === 'title' ? 'feed:title-date' : 'feed:published',text:description});
   }
+  if (!result.length) throw new Error('Feed entries have no usable publication dates or links');
   return result;
 }
 

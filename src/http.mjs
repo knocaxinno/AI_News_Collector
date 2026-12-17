@@ -14,11 +14,12 @@ export async function fetchText(url, source, settings, fetchImpl = fetch) {
     let response;
     const headers={'user-agent':settings.user_agent,accept:source.accept || 'application/json, application/rss+xml, application/atom+xml, application/xml, text/xml, text/html;q=0.9, */*;q=0.5'};
     if (parsed.hostname === 'api.github.com' && process.env.GITHUB_TOKEN) headers.authorization=`Bearer ${process.env.GITHUB_TOKEN}`;
+    if (source.request_method === 'POST') headers['content-type']='application/x-www-form-urlencoded';
     for (let attempt=0;attempt<3;attempt++) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), settings.request_timeout_ms);
       try {
-        response = await fetchImpl(target,{redirect:'manual',signal:controller.signal,headers});
+        response = await fetchImpl(target,{method:source.request_method || 'GET',body:source.request_body,redirect:'manual',signal:controller.signal,headers});
         break;
       } catch(error) {
         if (attempt === 2) throw error;

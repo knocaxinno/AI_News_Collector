@@ -7,6 +7,7 @@ import { windowFor, parsePublished, inWindow, previousKstDate } from '../src/dat
 import { parseFeed, parseCisa, parseHfModels, parseLgNews, parseOecdPublications, parseChangelog } from '../src/parse.mjs';
 import { collectSource } from '../src/collector.mjs';
 import { saveCollection } from '../src/storage.mjs';
+import { planCollection } from '../src/plan.mjs';
 
 test('KST day starts at previous UTC 15:00 and excludes next midnight', () => {
   const window=windowFor('2026-12-16');
@@ -34,7 +35,8 @@ test('feed items use publication timestamps, not collection time or link date', 
   assert.equal(inWindow(parsed[0].published,windowFor('2026-12-16'),'2026-12-16'),'in');
   assert.equal(inWindow(parsed[1].published,windowFor('2026-12-16'),'2026-12-16'),'out');
   assert.equal(parseFeed('<feed><entry><title>December 16, 2026</title><link rel="alternate" href="https://example.org/a"/><updated>2026-12-17T09:00:00Z</updated></entry></feed>',{...source,date_field:'title'})[0].published.day,'2026-12-16');
-  assert.equal(parseFeed('<feed><entry><title>AI news</title><link rel="alternate" href="https://example.org/a"/><updated>2026-12-17T09:00:00Z</updated></entry></feed>',source).length,0);
+  assert.throws(() => parseFeed('<feed><entry><title>AI news</title><link rel="alternate" href="https://example.org/a"/><updated>2026-12-17T09:00:00Z</updated></entry></feed>',source),/no usable publication dates/);
+  assert.deepEqual(parseFeed('<rss><channel></channel></rss>',source),[]);
 });
 
 test('short feed signals possible missing items earlier in the target day', async () => {
@@ -45,6 +47,14 @@ test('short feed signals possible missing items earlier in the target day', asyn
   assert.equal(result.items.length,1);
   assert.equal(result.health.status,'partial');
   assert.match(result.health.errors[0].reason,/may be missing/);
+});
+
+test('a valid empty feed is an ordinary zero item day', async () => {
+  const source={id:'T',name:'Empty feed',group:'media_global',method:'rss',url:'https://example.org/feed',enabled:true};
+  const context={settings:{},window:windowFor('2026-12-16'),targetDate:'2026-12-16',now:new Date('2026-12-17T00:00:00Z')};
+  const result=await collectSource(source,context,async () => ({text:'<rss><channel></channel></rss>'}));
+  assert.equal(result.items.length,0);
+  assert.equal(result.health.status,'ok');
 });
 
 test('paged RSS reads an older page before marking the target day covered', async () => {
@@ -120,5 +130,34 @@ test('a failed rerun keeps already collected items for the same date window', as
     const manifest=JSON.parse(await fs.readFile(path.join(root,'2026-12-16','manifest.json'),'utf8'));
     assert.deepEqual(items,[item]);
     assert.equal(manifest.retained_from_previous_run,1);
+  } finally {await fs.rm(root,{recursive:true,force:true});}
+});
+
+test('a successful rerun replaces stale items for its source', async () => {
+  const root=await fs.mkdtemp(path.join(os.tmpdir(),'ax-news-replace-'));
+  const context={window:windowFor('2026-12-16'),now:new Date('2026-12-17T00:00:00Z'),settings:{max_data_bytes:100000,prune_at_ratio:0.9,prune_to_ratio:0.8}};
+  const stale={source_id:'A',url:'https://example.org/old',published_at:'2026-12-16',title:'Old'};
+  const untouched={source_id:'B',url:'https://example.org/keep',published_at:'2026-12-16',title:'Keep'};
+  try {
+    await saveCollection(root,'2026-12-16',{items:[stale,untouched],health:[{source_id:'A',status:'partial'},{source_id:'B',status:'ok'}]},context);
+    await saveCollection(root,'2026-12-16',{items:[],health:[{source_id:'A',status:'ok'}]},context);
+    const items=JSON.parse(await fs.readFile(path.join(root,'2026-12-16','items.json'),'utf8'));
+    assert.deepEqual(items,[untouched]);
+  } finally {await fs.rm(root,{recursive:true,force:true});}
+});
+
+test('date rerun skips completed sources and preserves their health', async () => {
+  const root=await fs.mkdtemp(path.join(os.tmpdir(),'ax-news-plan-'));
+  const context={window:windowFor('2026-12-14'),now:new Date('2026-12-15T00:00:00Z'),settings:{max_data_bytes:100000,prune_at_ratio:0.9,prune_to_ratio:0.8}};
+  const sources=[{id:'A',enabled:true},{id:'B',enabled:true},{id:'C',enabled:false}];
+  try {
+    await saveCollection(root,'2026-12-14',{items:[],health:[{source_id:'A',status:'ok',saved:0},{source_id:'B',status:'partial',saved:0},{source_id:'C',status:'disabled',saved:0}]},context);
+    const plan=await planCollection(root,'2026-12-14',context.window,sources);
+    assert.deepEqual(plan.sources.map(x => x.id),['B']);
+    assert.deepEqual(plan.skipped.map(x => x.id),['A','C']);
+    await saveCollection(root,'2026-12-14',{items:[],health:[{source_id:'B',status:'ok',saved:0}]},context);
+    const health=JSON.parse(await fs.readFile(path.join(root,'2026-12-14','source_health.json'),'utf8'));
+    assert.deepEqual(health.map(x => [x.source_id,x.status]),[['A','ok'],['B','ok'],['C','disabled']]);
+    assert.equal((await planCollection(root,'2026-12-14',context.window,sources)).sources.length,0);
   } finally {await fs.rm(root,{recursive:true,force:true});}
 });

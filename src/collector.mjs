@@ -97,45 +97,45 @@ async function niaItems(source, settings, fetcher) {
   return {items,discovered:links.length,errors};
 }
 
-async function irisItems(source, settings, fetcher) {
-  const links=[],seen=new Set(),errors=[];
-  let reachedLimit=false;
-  for (let page=1;page<=source.max_pages;page++) {
-    const pageUrl=new URL(source.url);
-    pageUrl.searchParams.set('pageIndex',String(page));
-    const listing=await fetcher(pageUrl.toString(),source,settings);
-    let found=0, rawCount=0;
-    for (const match of listing.text.matchAll(/<a\b[^>]*onclick="f_bsnsAncmListForm_view\('(\d+)'[^"<>]*"[^>]*>([\s\S]*?)<\/a>/gi)) {
-      rawCount++;
-      const url=canonicalUrl(`/contents/retrieveBsnsAncmView.do?ancmId=${match[1]}`,source.url);
-      const title=cleanHtml(match[2]);
-      if (!url || !title || seen.has(url)) continue;
-      links.push({url,title});seen.add(url);found++;
+async function irisItems(source, settings, fetcher, targetDate) {
+  const rows=[],seen=new Set(),errors=[];
+  for (const tab of ['ancmPre','ancmIng','ancmEnd']) {
+    let covered=false;
+    for (let page=1;page<=source.max_pages;page++) {
+      const body=new URLSearchParams({pageIndex:String(page),ancmPrg:tab,prgmId:''}).toString();
+      const response=await fetcher(source.url,{...source,request_method:'POST',request_body:body,accept:'application/json'},settings);
+      const data=JSON.parse(response.text);
+      const list=data.listBsnsAncmBtinSitu;
+      if (!Array.isArray(list) || !data.paginationInfo) throw new Error(`IRIS ${tab} list response changed`);
+      if (!list.length) {covered=true;break;}
+      let oldest=null;
+      for (const row of list) {
+        const date=parsePublished(row.ancmDe,'KST');
+        if (!row.ancmId || !date || date.precision !== 'day') {errors.push({reason:`IRIS ${tab} page ${page}: missing announcement date`});continue;}
+        oldest=oldest && oldest < date.day ? oldest : date.day;
+        if (seen.has(row.ancmId)) continue;
+        seen.add(row.ancmId);
+        if (date.day === targetDate && relevant({title:row.ancmTl || '',text:''},source)) rows.push({...row,published:date});
+      }
+      if (oldest && oldest < targetDate) {covered=true;break;}
+      if (page >= Number(data.paginationInfo.totalPageCount || 0)) {covered=true;break;}
     }
-    if (!found) {
-      if (rawCount) errors.push({reason:`IRIS page ${page} contains only repeated announcement IDs; later pages not verified`});
-      break;
-    }
-    if (page === source.max_pages) reachedLimit=true;
+    if (!covered) errors.push({reason:`IRIS ${tab} page limit ${source.max_pages} reached before target date`});
   }
-  if (!links.length) throw new Error('IRIS announcement links missing');
-  if (reachedLimit) errors.push({reason:`IRIS page limit ${source.max_pages} reached; remaining announcements not checked`});
   const items=[];
-  for (const link of links.filter(x=>relevant({title:x.title,text:''},source)).slice(0,settings.max_detail_pages_per_source)) {
+  for (const row of rows) {
+    const url=canonicalUrl(`/contents/retrieveBsnsAncmView.do?ancmId=${encodeURIComponent(row.ancmId)}`,source.url);
     try {
-      const detail=await fetcher(link.url,source,settings);
+      const detail=await fetcher(url,source,settings);
       const date=/<strong>\s*공고일자\s*<\/strong>\s*<span>\s*(20\d{2}-\d{1,2}-\d{1,2})\s*<\/span>/i.exec(detail.text)?.[1];
-      const published=parsePublished(date,'KST');
-      if (!published) {errors.push({url:link.url,reason:'IRIS announcement date missing'});continue;}
-      const agency=/<strong>\s*소관부처\s*<\/strong>\s*<span>([^<]+)<\/span>/i.exec(detail.text)?.[1];
-      const number=/<strong>\s*공고번호\s*<\/strong>\s*<span>([^<]+)<\/span>/i.exec(detail.text)?.[1];
-      const period=/<strong>\s*접수기간\s*<\/strong>\s*<span>([^<]+)<\/span>/i.exec(detail.text)?.[1];
+      const checked=parsePublished(date,'KST');
+      if (!checked || checked.day !== row.published.day) {errors.push({url,reason:'IRIS detail date differs from list date'});continue;}
       const bodyStart=detail.text.indexOf('<div class="tb_contents">');
-      const text=[agency&&`소관부처 ${agency}`,number&&`공고번호 ${number}`,period&&`접수기간 ${cleanHtml(period)}`,bodyStart>=0&&cleanHtml(detail.text.slice(bodyStart,bodyStart+4000))].filter(Boolean).join(' · ');
-      items.push({title:link.title,url:link.url,published,date_evidence:'IRIS detail 공고일자',text});
-    } catch(error) {errors.push({url:link.url,reason:String(error.message).slice(0,180)});}
+      const text=[row.blngGovdSeNm&&`소관부처 ${row.blngGovdSeNm}`,row.ancmNo&&`공고번호 ${row.ancmNo}`,bodyStart>=0&&cleanHtml(detail.text.slice(bodyStart,bodyStart+4000))].filter(Boolean).join(' · ');
+      items.push({title:cleanHtml(row.ancmTl),url,published:row.published,date_evidence:'IRIS list/detail 공고일자',text});
+    } catch(error) {errors.push({url,reason:String(error.message).slice(0,180)});}
   }
-  return {items,discovered:links.length,errors};
+  return {items,discovered:seen.size,errors};
 }
 
 async function aiKoreaItems(source, settings, fetcher, targetDate) {
@@ -202,6 +202,7 @@ async function pagedFeedItems(source, settings, fetcher, window, targetDate) {
     if (page > 1) url.searchParams.set(source.rss_page_param,String(page));
     const response=await fetcher(url.toString(),source,settings);
     const pageItems=parseFeed(response.text,source);
+    if (page === 1 && !pageItems.length) return {items:[],errors:[]};
     let added=0;
     for (const item of pageItems) {
       const key=`${item.url}|${formatPublished(item.published)}`;
@@ -215,14 +216,51 @@ async function pagedFeedItems(source, settings, fetcher, window, targetDate) {
   return {items,errors};
 }
 
+async function vergeArchiveItems(source, settings, fetcher, window, targetDate) {
+  const months=[...new Set([targetDate.slice(0,7),window.start.toISOString().slice(0,7)])];
+  const items=[],errors=[],seen=new Set();
+  for (const month of months) {
+    let covered=false;
+    const [year,number]=month.split('-');
+    for (let page=1;page<=source.max_pages;page++) {
+      const url=`${source.url}/${year}/${Number(number)}/${page}`;
+      const response=await fetcher(url,source,settings);
+      const markers=[...response.text.matchAll(/<div class="duet--content-cards--content-card\b/gi)];
+      if (!markers.length) throw new Error('The Verge archive cards missing');
+      let oldest=null, found=0;
+      for (let i=0;i<markers.length;i++) {
+        const block=response.text.slice(markers[i].index,markers[i+1]?.index ?? response.text.length);
+        const date=/<time\b[^>]*dateTime="([^"]+)"/i.exec(block)?.[1];
+        const published=parsePublished(date);
+        const anchor=[...block.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)]
+          .map(x => ({url:attribute(x[0],'href'),title:cleanHtml(x[1]) || attribute(x[0],'aria-label')}))
+          .find(x => x.url?.startsWith('/') && x.title?.length > 15);
+        if (!published || !anchor) {errors.push({reason:`The Verge ${month} page ${page}: undated or untitled card`});continue;}
+        found++;
+        const itemUrl=canonicalUrl(anchor.url,source.url);
+        if (!itemUrl || seen.has(itemUrl)) continue;
+        seen.add(itemUrl);
+        const excerpt=cleanHtml(/<p\b[^>]*>([\s\S]*?)<\/p>/i.exec(block)?.[1] || '');
+        items.push({title:anchor.title,url:itemUrl,published,date_evidence:'The Verge archive time',text:excerpt});
+        if (!oldest || published.instant < oldest) oldest=published.instant;
+      }
+      if (!found) {errors.push({reason:`The Verge ${month} page ${page}: no usable cards`});break;}
+      if (oldest && oldest < window.start) {covered=true;break;}
+      if (!/\bNext\b/.test(response.text.slice(markers.at(-1).index))) {covered=true;break;}
+    }
+    if (!covered) errors.push({reason:`The Verge ${month} page limit ${source.max_pages} reached before target day`});
+  }
+  return {items,errors};
+}
+
 export async function collectSource(source, context, fetcher = fetchText) {
   const {settings,window,targetDate,now} = context;
   if (!source.enabled) return {items:[],health:{source_id:source.id,status:'disabled',method:source.method,url:source.url,reason:source.reason || 'disabled',discovered:0,saved:0}};
   const health = {source_id:source.id,status:'ok',method:source.method,url:source.url,discovered:0,saved:0,irrelevant:0,out_of_window:0,ambiguous:0,undated:0,errors:[]};
   try {
     let parsed;
-    if (['html','nia_board','iris_board','aikorea_board','hf_models'].includes(source.method)) {
-      parsed = source.method === 'nia_board' ? await niaItems(source,settings,fetcher) : source.method === 'iris_board' ? await irisItems(source,settings,fetcher) : source.method === 'aikorea_board' ? await aiKoreaItems(source,settings,fetcher,targetDate) : source.method === 'hf_models' ? await hfItems(source,settings,fetcher) : await htmlItems(source,settings,fetcher,window,targetDate);
+    if (['html','nia_board','iris_board','aikorea_board','hf_models','verge_archive'].includes(source.method)) {
+      parsed = source.method === 'nia_board' ? await niaItems(source,settings,fetcher) : source.method === 'iris_board' ? await irisItems(source,settings,fetcher,targetDate) : source.method === 'aikorea_board' ? await aiKoreaItems(source,settings,fetcher,targetDate) : source.method === 'hf_models' ? await hfItems(source,settings,fetcher) : source.method === 'verge_archive' ? await vergeArchiveItems(source,settings,fetcher,window,targetDate) : await htmlItems(source,settings,fetcher,window,targetDate);
       health.discovered=parsed.discovered ?? parsed.items.length;
       health.errors=parsed.errors;
     } else {
@@ -239,11 +277,14 @@ export async function collectSource(source, context, fetcher = fetchText) {
       else if (source.method === 'lg_news_api') parsed={items:parseLgNews(JSON.parse(response.text),source),errors:[]};
       else if (source.method === 'oecd_publications') parsed={items:parseOecdPublications(response.text,source),errors:[]};
       else throw new Error(`Unknown method: ${source.method}`);
-      if (['changelog','rss','ncloud_notices','lg_news_api','oecd_publications'].includes(source.method) && parsed.items.length === 0) throw new Error('No dated entries found; parser or feed may have changed');
+      if (['changelog','ncloud_notices','lg_news_api','oecd_publications'].includes(source.method) && parsed.items.length === 0) throw new Error('No dated entries found; parser or feed may have changed');
       health.discovered=parsed.items.length;
       health.errors.push(...(parsed.errors || []));
-      if (source.method === 'rss' && !source.rss_page_param && !parsed.items.some(item => beforeWindow(item,window,targetDate))) {
+      if (source.method === 'rss' && parsed.items.length && !source.rss_page_param && !parsed.items.some(item => beforeWindow(item,window,targetDate))) {
         health.errors.push({reason:'Feed does not reach the start of the target KST day; earlier publications may be missing'});
+      }
+      if (source.method !== 'rss' && !['aikorea_board','iris_board','verge_archive'].includes(source.method) && parsed.items.length && parsed.items.every(item => item.published.precision === 'day' ? item.published.day > targetDate : item.published.instant >= window.end)) {
+        health.errors.push({reason:'Source listing does not reach the target KST day; zero matches cannot be confirmed'});
       }
     }
     health.date_sample=parsed.items.slice(0,5).map(x => ({title:x.title.slice(0,90),published_at:formatPublished(x.published),evidence:x.date_evidence}));
