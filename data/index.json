@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T08:52:08.123Z",
+  "generated_at": "2026-12-17T08:52:40.149Z",
   "days": [
     {
       "date": "2026-12-16",
@@ -193,7 +193,7 @@
         "disabled": 8
       },
       "completeness": "complete",
-      "collected_at": "2026-12-17T06:24:16.222Z",
+      "collected_at": "2026-12-17T08:52:40.149Z",
       "bytes": 182826
     },
     {
