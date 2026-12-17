@@ -75,45 +75,21 @@
   },
   {
     "source_id": "P03b",
-    "status": "partial",
-    "method": "rss",
-    "url": "https://www.mois.go.kr/gpms/view/jsp/rss/rss.jsp?ctxCd=1012",
-    "discovered": 39,
-    "saved": 0,
-    "irrelevant": 37,
-    "out_of_window": 2,
+    "status": "ok",
+    "method": "html",
+    "url": "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardList.do?bbsId=BBSMSTR_000000000008",
+    "discovered": 90,
+    "saved": 1,
+    "irrelevant": 0,
+    "out_of_window": 0,
     "ambiguous": 0,
     "undated": 0,
-    "errors": [
-      {
-        "reason": "Feed does not reach the start of the target KST day; earlier publications may be missing"
-      }
-    ],
+    "errors": [],
     "date_sample": [
       {
-        "title": "‘재난·안전 논문 공모전’ 수상작 발표",
-        "published_at": "2026-12-17T03:00:00.000Z",
-        "evidence": "feed:published"
-      },
-      {
-        "title": "전입세대정보 온라인 제공, 지방은행까지 확대... 주택담보대출 서류 부담 줄인다.",
-        "published_at": "2026-12-17T03:00:00.000Z",
-        "evidence": "feed:published"
-      },
-      {
-        "title": "2026년 데이터 기반 지역문제 해결, 선도 지방정부의 획기적 성과 한눈에!",
-        "published_at": "2026-12-17T01:00:00.000Z",
-        "evidence": "feed:published"
-      },
-      {
-        "title": "청년의 도전에 날개를, 지역에는 희망을, 2027년 청년마을 만들기 사업 공모",
-        "published_at": "2026-12-17T01:00:00.000Z",
-        "evidence": "feed:published"
-      },
-      {
-        "title": "행안부, ‘2026년 사회연대경제 혁신모델’ 우수 지방정부 9곳 선정, 총 11억 원 지원",
-        "published_at": "2026-12-17T01:00:00.000Z",
-        "evidence": "feed:published"
+        "title": "인공지능으로 식량안보 지키고 기후위기 맞선다 “책임운영기관 서비스 혁신 공유대회” 개최",
+        "published_at": "2026-12-01",
+        "evidence": "labeled-date"
       }
     ]
   },
