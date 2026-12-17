@@ -673,42 +673,16 @@
   {
     "source_id": "S01",
     "status": "ok",
-    "method": "rss",
-    "url": "https://www.boho.or.kr/kr/rss.do?bbsId=B0000133",
+    "method": "html",
+    "url": "https://www.boho.or.kr/kr/bbs/list.do?bbsId=B0000133&menuNo=205020",
     "discovered": 10,
     "saved": 0,
-    "irrelevant": 10,
+    "irrelevant": 0,
     "out_of_window": 0,
     "ambiguous": 0,
     "undated": 0,
     "errors": [],
-    "date_sample": [
-      {
-        "title": "Oracle 제품 보안 업데이트 권고",
-        "published_at": "2026-12-16",
-        "evidence": "feed:published"
-      },
-      {
-        "title": "IIS NET 취약점 보안점검 권고",
-        "published_at": "2026-12-16",
-        "evidence": "feed:published"
-      },
-      {
-        "title": "SolarWinds 제품 보안 업데이트 권고",
-        "published_at": "2026-12-14",
-        "evidence": "feed:published"
-      },
-      {
-        "title": "Apache 제품 보안 업데이트 권고",
-        "published_at": "2026-12-14",
-        "evidence": "feed:published"
-      },
-      {
-        "title": "최근 침해사고 급증에 따른 기업 보안점검 권고",
-        "published_at": "2026-12-14",
-        "evidence": "feed:published"
-      }
-    ]
+    "date_sample": []
   },
   {
     "source_id": "S01b",
