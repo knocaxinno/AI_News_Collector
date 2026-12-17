@@ -1,5 +1,20 @@
 [
   {
+    "id": "b13de5c3b2391c03c6ab",
+    "source_id": "S03a",
+    "source_name": "GitHub Advisories",
+    "group": "security",
+    "title": "Cross-Site Request Forgery (CSRF) vulnerability in Extend Themes Kubio AI Page Builder kubio...",
+    "url": "https://github.com/advisories/GHSA-9gmm-89w6-6cw4",
+    "published_at": "2026-12-12T15:31:13.000Z",
+    "date_precision": "instant",
+    "date_evidence": "published_at",
+    "excerpt": "Cross-Site Request Forgery (CSRF) vulnerability in Extend Themes Kubio AI Page Builder kubio allows Cross Site Request Forgery.This issue affects Kubio AI Page Builder: from n/a through 2.9.5.",
+    "collected_at": "2026-12-17T08:59:19.257Z",
+    "content_sha256": "f91d1c31dd359454e3340f2a67fb9c0c0c060e529a8f25e194370b680cdb39c9",
+    "external_id": "GHSA-9gmm-89w6-6cw4"
+  },
+  {
     "id": "ed66ab08838d4acb3ebe",
     "source_id": "M05a",
     "source_name": "Hugging Face 공식 개발사 모델",
@@ -111,5 +126,35 @@
     "excerpt": "",
     "collected_at": "2026-12-17T02:40:16.033Z",
     "content_sha256": "c65c11888784b1540ab9e326328535f8575b5a4a3da1e54eb99d50fb733614dc"
+  },
+  {
+    "id": "1c9b0907edae1c181829",
+    "source_id": "S03a",
+    "source_name": "GitHub Advisories",
+    "group": "security",
+    "title": "A vulnerability has been found in deepseek-ai deepseek-harness up to 0.2.3-alpha.4. Impacted is...",
+    "url": "https://github.com/advisories/GHSA-pcwh-62r9-5qxh",
+    "published_at": "2026-12-13T06:30:38.000Z",
+    "date_precision": "instant",
+    "date_evidence": "published_at",
+    "excerpt": "A vulnerability has been found in deepseek-ai deepseek-harness up to 0.2.3-alpha.4. Impacted is the function seatbeltProfileArgs of the file packages/sandbox/sandbox-local/src/profiles.ts. Such manipulation leads to information disclosure. The attack can be executed remotely. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure.",
+    "collected_at": "2026-12-17T08:59:19.257Z",
+    "content_sha256": "58a6f481fd82ee93d5e9b5ca2d9b6ccecaa8c0f7004d9604d1a31de53cfe3272",
+    "external_id": "GHSA-pcwh-62r9-5qxh"
+  },
+  {
+    "id": "50b293b505bdf863c613",
+    "source_id": "S03a",
+    "source_name": "GitHub Advisories",
+    "group": "security",
+    "title": "Cross-Site Request Forgery (CSRF) vulnerability in miniOrange Secure MCP Server for Claude,...",
+    "url": "https://github.com/advisories/GHSA-pc3r-p96q-hvjg",
+    "published_at": "2026-12-13T12:30:26.000Z",
+    "date_precision": "instant",
+    "date_evidence": "published_at",
+    "excerpt": "Cross-Site Request Forgery (CSRF) vulnerability in miniOrange Secure MCP Server for Claude, ChatGPT, Gemini and other AI Agents miniorange-secure-mcp-server allows Cross Site Request Forgery.This issue affects Secure MCP Server for Claude, ChatGPT, Gemini and other AI Agents: from n/a before 1.5.13.",
+    "collected_at": "2026-12-17T08:59:19.257Z",
+    "content_sha256": "71d51bf82826a925d8b013abcb1e7fc135697a90915f74b10f3c941e9f9ccfca",
+    "external_id": "GHSA-pc3r-p96q-hvjg"
   }
 ]

@@ -716,37 +716,37 @@
     "status": "ok",
     "method": "github_advisories",
     "url": "https://api.github.com/advisories?per_page=100",
-    "discovered": 100,
-    "saved": 0,
-    "irrelevant": 74,
-    "out_of_window": 26,
+    "discovered": 200,
+    "saved": 3,
+    "irrelevant": 197,
+    "out_of_window": 0,
     "ambiguous": 0,
     "undated": 0,
     "errors": [],
     "date_sample": [
       {
-        "title": "MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write",
-        "published_at": "2026-12-16T21:47:55.000Z",
+        "title": "A security flaw has been discovered in SourceCodester Barangay Resident Profiling and Info",
+        "published_at": "2026-12-13T12:30:31.000Z",
         "evidence": "published_at"
       },
       {
-        "title": "vllm: Oversized images can exhaust server memory and disrupt service",
-        "published_at": "2026-12-16T18:30:48.000Z",
+        "title": "A vulnerability was identified in SourceCodester Secured E-Voting System 1.0. This affects",
+        "published_at": "2026-12-13T12:30:30.000Z",
         "evidence": "published_at"
       },
       {
-        "title": "vllm explicit truncation-side handling can cause excessive tokenizer resource consumption",
-        "published_at": "2026-12-16T18:29:17.000Z",
+        "title": "A vulnerability was determined in plougher squashfs-tools up to 4.7.5. The impacted elemen",
+        "published_at": "2026-12-13T12:30:30.000Z",
         "evidence": "published_at"
       },
       {
-        "title": "http4s: Unbounded WebSocket message buffering enables denial of service",
-        "published_at": "2026-12-16T18:24:14.000Z",
+        "title": "A flaw has been found in yangzongzhuan RuoYi-Vue up to 3.9.2. This issue affects some unkn",
+        "published_at": "2026-12-13T12:30:30.000Z",
         "evidence": "published_at"
       },
       {
-        "title": "Vite: Network-exposed development server permits remote code execution",
-        "published_at": "2026-12-16T17:26:37.000Z",
+        "title": "A vulnerability was found in LibRaw up to 0.21.4/0.22.3. The affected element is the funct",
+        "published_at": "2026-12-13T12:30:30.000Z",
         "evidence": "published_at"
       }
     ]
