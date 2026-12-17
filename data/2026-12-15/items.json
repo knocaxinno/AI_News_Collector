@@ -38,7 +38,7 @@
     "date_precision": "instant",
     "date_evidence": "published_at",
     "excerpt": "## Summary **Fix: upgrade to `convex@1.48.0` or later.** In `convex` 1.32.0 through 1.47.x, the Convex CLI used the `backendVersion` field of a local deployment's `config.json` without validating it. Since 1.32.0, that file lives inside the project, at `.convex/local/default/config.json`. A crafted value makes the CLI: - download an executable from any GitHub release and run it, or - recursively delete a directory outside the CLI's cache, such as your home directory. An attacker only needs to get you to run Convex CLI commands in a project they control, such as a repository you clone, a template, or a pull request you check out. This affects [local deployments](https://docs.convex.dev/cli/local-deployments), including [anonymous deployments](https://docs.convex.dev/cli/local-deployments#anonymous-development) and [agent mode](https://docs.convex.dev/cli/agent-mode). The code runs with your user's permissions. Convex cloud deployments and the backend itself are not affected. The bug is only in the CLI on the developer's machine. ## Details ### Where the version comes from Local and anonymous deployments store their settings in `config.json`, including `backendVersion`: the release o",
-    "collected_at": "2026-12-17T02:33:03.970Z",
+    "collected_at": "2026-12-17T05:25:06.770Z",
     "content_sha256": "65fc7f323b047af0577cd4d22b92a01ae43a85b513a290360ca6a9c09912b8de",
     "external_id": "GHSA-9mw5-7p28-rvv4"
   },

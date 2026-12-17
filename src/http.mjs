@@ -31,15 +31,16 @@ export async function fetchText(url, source, settings, fetchImpl = fetch) {
       continue;
     }
     if (!response.ok) throw new Error(`HTTP ${response.status} at ${parsed.hostname}`);
+    const maximum=source.max_response_bytes || settings.max_response_bytes;
     const length = Number(response.headers.get('content-length') || 0);
-    if (length > settings.max_response_bytes) throw new Error('Response too large');
+    if (length > maximum) throw new Error('Response too large');
     const reader = response.body.getReader();
     const chunks = []; let size = 0;
     while (true) {
       const {done,value} = await reader.read();
       if (done) break;
       size += value.byteLength;
-      if (size > settings.max_response_bytes) { await reader.cancel(); throw new Error('Response too large'); }
+      if (size > maximum) { await reader.cancel(); throw new Error('Response too large'); }
       chunks.push(value);
     }
     const bytes = Buffer.concat(chunks.map(x => Buffer.from(x)));

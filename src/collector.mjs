@@ -1,11 +1,11 @@
 import crypto from 'node:crypto';
 import { attribute, canonicalUrl, cleanHtml, extractLinks, htmlDocument } from './text.mjs';
 import { parsePublished, inWindow, formatPublished, kstDate } from './dates.mjs';
-import { parseFeed, parseChangelog, parseCisa, parseGithubAdvisories, parseNcloudNotices, parseLgNews, parseOecdPublications, parseHfModels } from './parse.mjs';
+import { parseFeed, parseMsrcInitialFeed, parseChangelog, parseCisa, parseGithubAdvisories, parseNcloudNotices, parseLgNews, parseOecdPublications, parseHfModels } from './parse.mjs';
 import { fetchText } from './http.mjs';
 
 const AI_TERMS = /(?:\bAI\b|\bAX\b|인공지능|생성형|머신러닝|기계학습|딥러닝|거대언어|대형언어|LLM|ChatGPT|Claude|Gemini|Copilot|디지털 트윈|digital twin|agentic|artificial intelligence)/i;
-const SECURITY_TERMS = /(?:\bAI\b|LLM|MCP|RAG|Copilot|OpenAI|Anthropic|Gemini|LangChain|LlamaIndex|transformers|Hugging Face|Ollama|vLLM|ChromaDB|TensorFlow|PyTorch|Jupyter|prompt injection|생성형|인공지능)/i;
+const SECURITY_TERMS = /(?:\b(?:AI|LLM|MCP|RAG)\b|WebMCP|Copilot|OpenAI|Anthropic|Gemini|LangChain|LlamaIndex|transformers|Hugging Face|Ollama|vLLM|ChromaDB|TensorFlow|PyTorch|Jupyter|prompt injection|생성형|인공지능)/i;
 
 function relevant(item, source) {
   if (source.ai_filter) return AI_TERMS.test(`${item.title} ${item.text}`);
@@ -171,6 +171,41 @@ async function irisItems(source, settings, fetcher, targetDate) {
   return {items,discovered:seen.size,errors};
 }
 
+async function lawPromulgations(source, settings, fetcher, targetDate) {
+  const items=[],errors=[],seen=new Set();
+  let covered=false;
+  for (let page=1;page<=source.max_pages;page++) {
+    const url=new URL(source.url);
+    url.searchParams.set('pg',String(page));
+    const response=await fetcher(url.toString(),source,settings);
+    const tableIndex=response.text.indexOf('공포법령 검색결과 목록');
+    if (tableIndex < 0) throw new Error('Law promulgation table heading missing');
+    const section=response.text.slice(tableIndex);
+    const body=/<tbody>([\s\S]*?)<\/tbody>/i.exec(section)?.[1];
+    if (!body) throw new Error('Law promulgation table missing');
+    const rows=[...body.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)];
+    if (!rows.length) {covered=true;break;}
+    let oldest=null;
+    for (const row of rows) {
+      const cells=[...row[1].matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(x=>x[1]);
+      const id=/lawInfoPop\('([0-9]+)'/i.exec(cells[1] || '')?.[1];
+      const title=cleanHtml(/<a\b[^>]*>([\s\S]*?)<\/a>/i.exec(cells[1] || '')?.[1] || '');
+      const published=parsePublished(cleanHtml(cells[2] || ''),'KST');
+      if (!id || !title || !published || published.precision !== 'day') {errors.push({reason:`Law page ${page}: invalid title, ID or promulgation date`});continue;}
+      oldest=oldest && oldest < published.day ? oldest : published.day;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      if (published.day !== targetDate || !relevant({title,text:''},source)) continue;
+      const detailUrl=canonicalUrl(`/LSW/lsInfoP.do?lsiSeq=${id}`,source.url);
+      const text=`공포일 ${published.day} · ${cleanHtml(cells[3] || '')} ${cleanHtml(cells[4] || '')} · 시행일 ${cleanHtml(cells[5] || '')} · ${cleanHtml(cells[7] || '')}`;
+      items.push({title,url:detailUrl,published,date_evidence:'Law Center promulgation date column',text});
+    }
+    if (oldest && oldest < targetDate) {covered=true;break;}
+  }
+  if (!covered) errors.push({reason:`Law listing page limit ${source.max_pages} reached before target date`});
+  return {items,discovered:seen.size,errors};
+}
+
 async function aiKoreaItems(source, settings, fetcher, targetDate) {
   const items=[],errors=[],seen=new Set();
   let exhausted=false;
@@ -292,8 +327,8 @@ export async function collectSource(source, context, fetcher = fetchText) {
   const health = {source_id:source.id,status:'ok',method:source.method,url:source.url,discovered:0,saved:0,irrelevant:0,out_of_window:0,ambiguous:0,undated:0,errors:[]};
   try {
     let parsed;
-    if (['html','nia_board','iris_board','aikorea_board','hf_models','verge_archive'].includes(source.method)) {
-      parsed = source.method === 'nia_board' ? await niaItems(source,settings,fetcher) : source.method === 'iris_board' ? await irisItems(source,settings,fetcher,targetDate) : source.method === 'aikorea_board' ? await aiKoreaItems(source,settings,fetcher,targetDate) : source.method === 'hf_models' ? await hfItems(source,settings,fetcher) : source.method === 'verge_archive' ? await vergeArchiveItems(source,settings,fetcher,window,targetDate) : await htmlItems(source,settings,fetcher,window,targetDate);
+    if (['html','nia_board','iris_board','law_promulgations','aikorea_board','hf_models','verge_archive'].includes(source.method)) {
+      parsed = source.method === 'nia_board' ? await niaItems(source,settings,fetcher) : source.method === 'iris_board' ? await irisItems(source,settings,fetcher,targetDate) : source.method === 'law_promulgations' ? await lawPromulgations(source,settings,fetcher,targetDate) : source.method === 'aikorea_board' ? await aiKoreaItems(source,settings,fetcher,targetDate) : source.method === 'hf_models' ? await hfItems(source,settings,fetcher) : source.method === 'verge_archive' ? await vergeArchiveItems(source,settings,fetcher,window,targetDate) : await htmlItems(source,settings,fetcher,window,targetDate);
       health.discovered=parsed.discovered ?? parsed.items.length;
       health.errors=parsed.errors;
     } else {
@@ -303,6 +338,7 @@ export async function collectSource(source, context, fetcher = fetchText) {
       }
       const response = source.method === 'rss' && source.rss_page_param ? null : await fetcher(requestUrl.toString(),source,settings);
       if (source.method === 'rss') parsed=source.rss_page_param ? await pagedFeedItems(source,settings,fetcher,window,targetDate) : {items:parseFeed(response.text,source),errors:[]};
+      else if (source.method === 'msrc_rss') parsed={items:parseMsrcInitialFeed(response.text,source),errors:[]};
       else if (source.method === 'changelog') parsed={items:parseChangelog(response.text,source),errors:[]};
       else if (source.method === 'cisa_kev') parsed={items:parseCisa(JSON.parse(response.text),source),errors:[]};
       else if (source.method === 'github_advisories') parsed={items:parseGithubAdvisories(JSON.parse(response.text)),errors:[]};

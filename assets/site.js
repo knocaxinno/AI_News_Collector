@@ -7,7 +7,7 @@ const formatDay=value=>value?`${Number(value.slice(0,4))}년 ${Number(value.slic
 const formatTime=value=>{if(!value)return '-';const d=new Date(value);return Number.isNaN(d.getTime())?value:new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(d);};
 const published=item=>item.date_precision==='day'?formatDay(item.published_at):formatTime(item.published_at);
 const groupLabel={government:'정부·정책',energy:'에너지·공사',model:'AI 서비스',security:'보안',media_ko:'국내 언론',media_global:'해외 언론'};
-const methodLabel={rss:'RSS',html:'웹 목록',aikorea_board:'공식 목록 API',iris_board:'공식 목록 API',nia_board:'공식 게시판',changelog:'변경 기록',cisa_kev:'JSON',github_advisories:'API',hf_models:'모델 API',ncloud_notices:'공개 공지',lg_news_api:'공식 뉴스 API',oecd_publications:'간행물 목록',verge_archive:'월별 보관 목록'};
+const methodLabel={rss:'RSS',msrc_rss:'최초 공개 RSS',html:'웹 목록',aikorea_board:'공식 목록 API',iris_board:'공식 목록 API',law_promulgations:'공포법령 목록',nia_board:'공식 게시판',changelog:'변경 기록',cisa_kev:'JSON',github_advisories:'API',hf_models:'모델 API',ncloud_notices:'공개 공지',lg_news_api:'공식 뉴스 API',oecd_publications:'간행물 목록',verge_archive:'월별 보관 목록'};
 const statusLabel={ok:'정상',partial:'부분 수집',error:'실패',disabled:'비활성'};
 const S={index:null,sources:[],settings:null,selected:null,month:null,items:[],health:[],manifest:null,filter:'all',query:'',cache:new Map(),request:0};
 

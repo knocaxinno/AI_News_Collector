@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { windowFor, parsePublished, inWindow, previousKstDate } from '../src/dates.mjs';
-import { parseFeed, parseCisa, parseHfModels, parseLgNews, parseOecdPublications, parseChangelog } from '../src/parse.mjs';
+import { parseFeed, parseMsrcInitialFeed, parseCisa, parseHfModels, parseLgNews, parseOecdPublications, parseChangelog } from '../src/parse.mjs';
 import { collectSource } from '../src/collector.mjs';
 import { saveCollection } from '../src/storage.mjs';
 import { planCollection } from '../src/plan.mjs';
@@ -57,6 +57,14 @@ test('a valid empty feed is an ordinary zero item day', async () => {
   assert.equal(result.health.status,'ok');
 });
 
+test('MSRC RSS retains initial disclosures and excludes revised notices', () => {
+  const source={url:'https://api.msrc.microsoft.com/update-guide/rss'};
+  const xml='<rss><channel><item Revision="1.0000000000"><title>Copilot vulnerability</title><link>https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-123</link><pubDate>Wed, 16 Dec 2026 08:00:00 -0800</pubDate></item><item Revision="1.1000000000"><title>Updated Copilot notice</title><link>https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124</link><pubDate>Wed, 16 Dec 2026 08:00:00 -0800</pubDate></item></channel></rss>';
+  const items=parseMsrcInitialFeed(xml,source);
+  assert.equal(items.length,1);
+  assert.match(items[0].date_evidence,/initial revision/);
+});
+
 test('paged RSS reads an older page before marking the target day covered', async () => {
   const source={id:'T',name:'Paged feed',group:'media_global',method:'rss',url:'https://example.org/feed',rss_page_param:'paged',max_pages:3,enabled:true};
   const context={settings:{},window:windowFor('2026-12-16'),targetDate:'2026-12-16',now:new Date('2026-12-17T00:00:00Z')};
@@ -82,6 +90,18 @@ test('paged government HTML reaches the target day before accepting zero matches
   assert.equal(result.health.status,'ok');
   assert.equal(result.items.length,1);
   assert.equal(visited.filter(url=>url.includes('pageIndex=2')).length,1);
+});
+
+test('law listing uses promulgation date instead of enforcement date', async () => {
+  const source={id:'P04b',name:'Law Center',group:'government',method:'law_promulgations',url:'https://www.law.go.kr/LSW/lsSc.do?menuId=1&subMenuId=23',max_pages:2,enabled:true};
+  const context={settings:{},window:windowFor('2026-12-16'),targetDate:'2026-12-16',now:new Date('2026-12-17T00:00:00Z')};
+  const row=(id,title,published,enforced)=>`<tr><td>1</td><td class="tit"><a onclick="lawInfoPop('${id}','20261216')">${title}</a></td><td>${published}</td><td>법률</td><td>제123호</td><td>${enforced}</td><td>제정</td><td>과학기술정보통신부</td></tr>`;
+  const table=rows=>`<html>공포법령 검색결과 목록<table><tbody>${rows}</tbody></table></html>`;
+  const result=await collectSource(source,context,async url=>({text:table(url.includes('pg=2') ? row('22','인공지능 기본법','2026. 12. 16.','2027. 1. 1.')+row('23','일반법','2026. 12. 15.','2027. 1. 1.') : row('21','일반법','2026. 12. 17.','2027. 1. 1.'))}));
+  assert.equal(result.health.status,'ok');
+  assert.equal(result.items.length,1);
+  assert.equal(result.items[0].published_at,'2026-12-16');
+  assert.match(result.items[0].url,/lsiSeq=22/);
 });
 
 test('source collection reports explicit failure, and filters out-of-window records', async () => {

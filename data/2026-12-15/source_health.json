@@ -134,12 +134,17 @@
   },
   {
     "source_id": "P04b",
-    "status": "disabled",
-    "method": "html",
-    "url": "https://www.law.go.kr/",
-    "reason": "공포일 기준 공식 Open API는 신청한 OC 인증값 필수; 공개 웹 목록은 시행일·공포일 구분과 페이지 조회 미검증",
-    "discovered": 0,
-    "saved": 0
+    "status": "ok",
+    "method": "law_promulgations",
+    "url": "https://www.law.go.kr/LSW/lsSc.do?menuId=1&subMenuId=23",
+    "discovered": 44,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 0,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": []
   },
   {
     "source_id": "P05a",
@@ -765,8 +770,8 @@
     "url": "https://api.github.com/advisories?per_page=100",
     "discovered": 100,
     "saved": 1,
-    "irrelevant": 74,
-    "out_of_window": 25,
+    "irrelevant": 83,
+    "out_of_window": 16,
     "ambiguous": 0,
     "undated": 0,
     "errors": [],
@@ -800,12 +805,43 @@
   },
   {
     "source_id": "S03b",
-    "status": "disabled",
-    "method": "html",
-    "url": "https://msrc.microsoft.com/update-guide",
-    "reason": "공개 CVRF 업데이트 API 확인; 월간 문서가 약 37 MB여서 AI 관련 취약점 단위 추출기 미구현",
-    "discovered": 0,
-    "saved": 0
+    "status": "ok",
+    "method": "msrc_rss",
+    "url": "https://api.msrc.microsoft.com/update-guide/rss",
+    "discovered": 4830,
+    "saved": 0,
+    "irrelevant": 4814,
+    "out_of_window": 16,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "Chromium CVE-2026-134401: Improper input validation",
+        "published_at": "2026-12-16T16:00:00.000Z",
+        "evidence": "MSRC initial revision RSS pubDate"
+      },
+      {
+        "title": "Chromium CVE-2026-126882: Information leak",
+        "published_at": "2026-12-16T16:00:00.000Z",
+        "evidence": "MSRC initial revision RSS pubDate"
+      },
+      {
+        "title": "Chromium CVE-2026-147965: Out of bounds write in Tint in Google Chrome on on Windows",
+        "published_at": "2026-12-15T16:00:00.000Z",
+        "evidence": "MSRC initial revision RSS pubDate"
+      },
+      {
+        "title": "Chromium CVE-2026-147917: Confused deputy in Network in Google Chrome",
+        "published_at": "2026-12-15T16:00:00.000Z",
+        "evidence": "MSRC initial revision RSS pubDate"
+      },
+      {
+        "title": "Chromium CVE-2026-147852: Improper input validation in FileSystem in Google Chrome",
+        "published_at": "2026-12-15T16:00:00.000Z",
+        "evidence": "MSRC initial revision RSS pubDate"
+      }
+    ]
   },
   {
     "source_id": "K01",

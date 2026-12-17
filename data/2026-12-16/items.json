@@ -28,6 +28,20 @@
     "content_sha256": "453bcc3814c0189a236af20df3f2903e223e53afb9c67e48caa0a3323a29d317"
   },
   {
+    "id": "e28804edd30b759e8b25",
+    "source_id": "S03b",
+    "source_name": "Microsoft Security Response Center",
+    "group": "security",
+    "title": "Chromium CVE-2026-147857: Use after free in WebMCP in Google Chrome",
+    "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147857",
+    "published_at": "2026-12-15T16:00:00.000Z",
+    "date_precision": "instant",
+    "date_evidence": "MSRC initial revision RSS pubDate",
+    "excerpt": "This CVE was assigned by Chrome. Microsoft Edge (Chromium-based) ingests Chromium, which addresses this vulnerability. Please see [Google Chrome Releases](https://chromereleases.googleblog.com/2026) for more information.",
+    "collected_at": "2026-12-17T05:24:33.646Z",
+    "content_sha256": "3d5f1624375809912617311a7c477e044af72f4e4f0a87897f2a730a4b09c940"
+  },
+  {
     "id": "c75ec9742a4d62bfc673",
     "source_id": "G01c",
     "source_name": "The Verge AI",
@@ -42,21 +56,6 @@
     "content_sha256": "8ea1e05be3770e0c0bb4fb852343d96fe7cce67b84ad57a735a6db92d28c219d"
   },
   {
-    "id": "c774def2204a53b6e708",
-    "source_id": "S03a",
-    "source_name": "GitHub Advisories",
-    "group": "security",
-    "title": "hpax: Unbounded HPACK integer decoding can cause CPU denial of service",
-    "url": "https://github.com/advisories/GHSA-jj2p-32j7-whj2",
-    "published_at": "2026-12-15T16:22:06.000Z",
-    "date_precision": "instant",
-    "date_evidence": "published_at",
-    "excerpt": "### Summary `hpax`, the Elixir HPACK (HTTP/2 header compression) decoder used by the Mint/Bandit ecosystem, decodes HPACK variable-length integers with no cap on the decoded value or the number of continuation octets. An unauthenticated remote attacker who can send an HTTP/2 header block to any server using this decoder can supply a single integer built from a long run of continuation octets, forcing the decoder into superlinear (≈O(N²)) bignum arithmetic. Each small, cheaply-crafted request costs the server a large, attacker-controlled amount of CPU (a denial-of-service amplification). ### Details HPACK encodes an integer that does not fit in its prefix by continuing it across following octets: each octet with the high bit set contributes 7 more value bits and signals \"more to come\", and the first octet with the high bit clear terminates the integer. The bug is in `decode_remaining_integer/3` in `lib/hpax/types.ex`, reached from the integer entry point `decode_integer/2` and ultimately from the public `HPAX.decode/2` in `lib/hpax.ex`. The routine accumulates the running value as `int + (value <<< m)`, where the shift amount `m` grows by 7 for every continuation octet consumed. The",
-    "collected_at": "2026-12-17T02:04:18.847Z",
-    "content_sha256": "bf7998d01e368c0f36f152e3fdcf44b02c10fdaf7757416eb56c0a8501e6aec3",
-    "external_id": "GHSA-jj2p-32j7-whj2"
-  },
-  {
     "id": "b2e0155ad88d998edb4c",
     "source_id": "S03a",
     "source_name": "GitHub Advisories",
@@ -67,7 +66,7 @@
     "date_precision": "instant",
     "date_evidence": "published_at",
     "excerpt": "## Summary The new `secret` / `checkAuth()` in v5.12.2 is sound, but it is wired into only the two POST mutating routes (`/approve`, `/deny`). The advisory's Recommended fix #1 (\"verify it … on the list/stats/SSE routes\") and #2 (\"Remove the hardcoded `Access-Control-Allow-Origin: *`\") were not implemented, so an operator who follows the new guidance and constructs `new ApprovalInbox({ secret })` still exposes, with no authentication: - `GET /approvals/?status=all` and `GET /approvals/:id` — full `ApprovalEntry.request` content (action, target shell-command string, file paths, justification, riskLevel); - `GET /approvals/stats`; `GET /approvals/sse` — a live stream of all of the above; - all of these carry the still-hardcoded `Access-Control-Allow-Origin: *`, so any website the operator visits can read them cross-origin. This is the same disclosure the original report flagged (\"Read pending requests → disclosure of queued action details: command strings, file paths, justifications\"). ## Reproduction (published 5.13.3, mitigation applied) ```bash npm i network-ai@5.13.3 node poc.mjs # constructs ApprovalInbox({ secret }), one benign high-risk request ``` Observed: - `POST /approvals",
-    "collected_at": "2026-12-17T02:04:18.847Z",
+    "collected_at": "2026-12-17T05:25:05.186Z",
     "content_sha256": "bd9f100f918fdf120f4d71a0c4d1f51761e8601f62011694a29dc6fd5d23dfb8",
     "external_id": "GHSA-m4jg-6w3q-gm86"
   },
@@ -96,7 +95,7 @@
     "date_precision": "instant",
     "date_evidence": "published_at",
     "excerpt": "### Summary `APSAdapter` in `network-ai` initialises with a `verificationMode` of `'local'` by default. When no custom `verifySignature` callback is provided, the built-in fallback verifier at `adapters/aps-adapter.ts:267–269` treats **any non-empty string** as a valid cryptographic signature. An unauthenticated network attacker can submit a forged APS delegation payload carrying an arbitrary `scope` (e.g. `shell:exec`) and a single-character `signature`, bypass signature verification entirely, and obtain a signed `SHELL_EXEC` permission-grant token from `AuthGuardian`. This constitutes a complete privilege-escalation path with no authentication requirement at the adapter layer. ### Details `APSAdapter.verifyDelegation()` contains the following default implementation: ```ts // adapters/aps-adapter.ts:267-269 // Default: non-empty signature + valid depth = trusted // In production, replace with actual crypto verification return delegation.signature.length > 0; ``` The vulnerability arises from a fail-open default: if a caller initialises `APSAdapter` without supplying a `verifySignature` callback, the library never performs any real cryptographic check. The full exploit chain is as ",
-    "collected_at": "2026-12-17T02:04:18.847Z",
+    "collected_at": "2026-12-17T05:25:05.186Z",
     "content_sha256": "95737ba632730e006df5f17a2687bb9973d0b91a2b180c32b9624140687b5b9b",
     "external_id": "GHSA-3jf7-33vc-hgf4"
   },
@@ -213,21 +212,6 @@
     "content_sha256": "1402a85b5a5d453657d880f8108d83e87f9d355853e874f129b0fd71c7c13db6"
   },
   {
-    "id": "7cc35037b0a912689d7b",
-    "source_id": "S03a",
-    "source_name": "GitHub Advisories",
-    "group": "security",
-    "title": "Mint HTTP/1 chunked response decoder allows unbounded memory consumption",
-    "url": "https://github.com/advisories/GHSA-c59h-fq4p-r36r",
-    "published_at": "2026-12-15T19:43:57.000Z",
-    "date_precision": "instant",
-    "date_evidence": "published_at",
-    "excerpt": "### Summary Mint (`Mint.HTTP1`) contains an unbounded-memory denial of service in its chunked transfer-encoding decoder. When decoding a `chunked` response body, Mint buffers every partial fragment of the current chunk in memory and does not release it to the caller until the full declared chunk length has arrived. The chunk size is read straight from the server and parsed with no upper bound, so a malicious or compromised server can announce one enormous chunk and then dribble bytes without ever completing it, forcing the client to accumulate the whole (never-finished) chunk in memory. Any unauthenticated remote server that a Mint client can be steered to reach (via a redirect, SSRF, or webhook fetch) can trigger it. ### Details The bug lives in `Mint.HTTP1`'s chunked-body decoder in `lib/mint/http1.ex`, primarily `decode_body/5` and its helper `add_body_to_buffer/2`. **1. Unbounded chunk-size parsing.** The chunk size line is parsed with `Integer.parse(data, 16)` with no maximum. A server can declare a chunk of arbitrary size, e.g. a size line of `7FFFFFFF` (~2 GiB). **2. Buffer-until-complete decoding.** For a chunk of declared `size`, the decoder computes `new_size = size - byt",
-    "collected_at": "2026-12-17T02:04:18.847Z",
-    "content_sha256": "54b546d463afae08b2a3cba0f088f1ef6bf25416fcbfe8210f728223d15b36af",
-    "external_id": "GHSA-c59h-fq4p-r36r"
-  },
-  {
     "id": "71fad3214aba0ae1cede",
     "source_id": "G01b",
     "source_name": "TechCrunch AI",
@@ -282,21 +266,6 @@
     "excerpt": "A free daily digest of the news that matters most.",
     "collected_at": "2026-12-17T02:28:05.145Z",
     "content_sha256": "4d82a9621761fbd3b68ad5bf3974b6ea55772355661626762b4bb1d7992cb160"
-  },
-  {
-    "id": "7cff20589f652f92e324",
-    "source_id": "S03a",
-    "source_name": "GitHub Advisories",
-    "group": "security",
-    "title": "Coder VS Code extension allowed workspace settings to trigger command execution",
-    "url": "https://github.com/advisories/GHSA-9q2g-22gh-hmgg",
-    "published_at": "2026-12-15T21:12:36.000Z",
-    "date_precision": "instant",
-    "date_evidence": "published_at",
-    "excerpt": "### Impact The Coder extension for VS Code allowed workspace and folder settings to override security-sensitive Coder settings. A malicious repository could include a `.vscode/settings.json` file that changed settings such as `coder.headerCommand` or `coder.tlsCertRefreshCommand`, which the extension later executed as shell commands. Other affected settings could redirect the Coder CLI binary or download source, inject CLI or SSH flags, replace TLS material, disable TLS verification, or change identity and credential-storage behavior. An attacker needs to convince a victim with the Coder extension installed to open a malicious workspace or repository. When the extension activates and reads the affected settings, attacker-controlled commands may execute with the victim user's privileges. The issue also applied to untrusted workspaces because the extension declared untrusted workspace support without preventing these workspace-controlled settings from being consumed. ### Affected versions Coder VS Code extension versions greater than or equal to 0.1.20 and earlier than 1.14.6 are affected. ### Patches The issue is fixed in version [1.14.6](https://github.com/coder/vscode-coder/releas",
-    "collected_at": "2026-12-17T02:04:18.847Z",
-    "content_sha256": "04784f52edb55e93c0dc09f8db2035a879cbee7209443e9d0f87dab06ba6f1ab",
-    "external_id": "GHSA-9q2g-22gh-hmgg"
   },
   {
     "id": "80b1c6079f3d40e3fc45",

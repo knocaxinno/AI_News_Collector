@@ -31,6 +31,15 @@ export function parseFeed(xml, source) {
   return result;
 }
 
+export function parseMsrcInitialFeed(xml, source) {
+  const blocks=[...String(xml).matchAll(/<item\b[^>]*>[\s\S]*?<\/item>/gi)];
+  if (!blocks.length) throw new Error('MSRC RSS items missing');
+  const initial=blocks.map(x=>x[0]).filter(block=>/^1\.0+$/.test(attribute(/<item\b[^>]*>/i.exec(block)?.[0] || '', 'Revision') || ''));
+  if (!initial.length) throw new Error('MSRC initial revision markers missing');
+  return parseFeed(`<rss><channel>${initial.join('')}</channel></rss>`,source)
+    .map(item=>({...item,date_evidence:'MSRC initial revision RSS pubDate'}));
+}
+
 function dateFromHeading(text, currentYear) {
   let m = /^(January|February|March|April|May|June|July|August|September|October|November|December),?\s+(20\d{2})$/i.exec(text);
   if (m) return {month:m[1],year:m[2],published:null};
