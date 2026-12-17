@@ -42,6 +42,21 @@
     "content_sha256": "10c2077194539e727b24ed07a7f1093e4de4fbe5d4a50dda736868861e075e9e"
   },
   {
+    "id": "dfff0a483f7deb7e756e",
+    "source_id": "S03a",
+    "source_name": "GitHub Advisories",
+    "group": "security",
+    "title": "A vulnerability was determined in tinybirdco mcp-tinybird 1.0.0/1.0.1/1.0.2/1.0.3. This affects...",
+    "url": "https://github.com/advisories/GHSA-rq64-wpxx-749p",
+    "published_at": "2026-12-13T18:30:33.000Z",
+    "date_precision": "instant",
+    "date_evidence": "published_at",
+    "excerpt": "A vulnerability was determined in tinybirdco mcp-tinybird 1.0.0/1.0.1/1.0.2/1.0.3. This affects the function main of the file src/mcp_tinybird/run_sse.py of the component SSE Transport. Executing a manipulation can lead to missing authentication. The attack can be launched remotely. The exploit has been publicly disclosed and may be utilized. This vulnerability only affects products that are no longer supported by the maintainer.",
+    "collected_at": "2026-12-17T08:59:57.917Z",
+    "content_sha256": "1114a03af20890a9d17e754bfd7382cdf9da237fc628992b60f619335fb7182a",
+    "external_id": "GHSA-rq64-wpxx-749p"
+  },
+  {
     "id": "11ea98dddc782eac236b",
     "source_id": "G01b",
     "source_name": "TechCrunch AI",
@@ -577,6 +592,21 @@
     "excerpt": "- 12월 15일(화), 2026년 공공데이터 품질인증 획득 64개 기관, 인증서 수여 - 최우수 46개·우수 18개 기관 선정 및 한국지역난방공사 등 5개 기관 5년 연속 인증 획득 행정안전부 ( 장관 윤호중 ) 는 12 월 15 일 ( 화 ), 서울 한국광고문화회관에서 ‘ 공공데이터 품질인증 수여식 ’ 을 개최하고 , 64 개 공공기관에 인증서를 수여 한다고 밝혔다 . ‘ 공공데이터 품질인증 ’ 은 공공기관이 보유한 데이터베이스 (DB) 의 품질과 기관의 품질관리 체계를 심사하여 우수한 기관에 인증을 부여하는 제도다 . 2022 년 시범 운영을 거쳐 2023 년부터 본격적으로 운영 중이며 , 올해에는 인공지능 (AI) 활용을 위한 데이터 개방을 위해 공공데이터포털에 제공하고 있는 파일데이터의 메타데이터 ( 설명 , 관련 법령 , 키워드 등 ) 관리에 관한 평가 기준을 신설하였다 . >> 공공데이터 품질인증 최우수 등급 46 개 기관 , 우수 등급 18 개 기관 획득 올해에는 97 개 인증 신청기관 중 46 개 기관이 최우수 , 18 개 기관이 우수 등급을 획득하였다 . 관세청 , 신용보증기금 , 연구개발특구진흥재단 , 한국보건산업진흥원 , 한국지역난방공사 등 5 개 기관은 5 년 연속 인증을 획득하였다 . ‘ 공공데이터 품질인증 ’ 을 획득한 기관들의 데이터는 공공데이터포털 (https://www.data.go.kr) 을 통해 국민에게 개방되고 있으며 , 이를 활용한 공공 · 민간서비스 개선이 기대된다 . 행정안전부는 인공지능 (AI) 활용을 위한 고가치 공공데이터가 개방될 수 있도록 품질인증 평가 기준을 지속적으로 보완하고 , 공공기관의 참여 확대를 통해 신뢰할 수 있는 공공데이터 제반 환경을 조성할 계획이다 . 황규철 인공지능정부실장은 “ 인공지능 (AI) 전환이 가속화됨에 따라 공공 데이터는 국가의 핵심 인프라 ” 라며 , “ 고품질의 데이터 확보를 위해 인증제도 를 지속적으로 발전시켜 나가겠다 ” 라고 밝혔다 . * 담당자 : 공공데이터분석관리과 문정윤 (044-205-2483)",
     "collected_at": "2026-12-17T02:34:18.529Z",
     "content_sha256": "ad240876a66cdeda6cd9f25c82b1a25fc32bc43f400139aa020b360e2cd705e1"
+  },
+  {
+    "id": "15b2a299ef256e396efb",
+    "source_id": "S03a",
+    "source_name": "GitHub Advisories",
+    "group": "security",
+    "title": "mcp-memory-service 12.4.0 before 12.11.0 contains an incorrect authorization vulnerability that...",
+    "url": "https://github.com/advisories/GHSA-2p6f-ff63-8r94",
+    "published_at": "2026-12-14T03:31:22.000Z",
+    "date_precision": "instant",
+    "date_evidence": "published_at",
+    "excerpt": "mcp-memory-service 12.4.0 before 12.11.0 contains an incorrect authorization vulnerability that allows store-scoped write clients to modify memories in ungranted stores via auto_extract. Attackers can call memory_store on their own store with auto_extract=true to insert memories into the default store or supersede existing memories with attacker content.",
+    "collected_at": "2026-12-17T08:59:57.917Z",
+    "content_sha256": "7b9140faf49725906c3aed6b27f2c5689050d2b210e5bd0eba7d406f10319041",
+    "external_id": "GHSA-2p6f-ff63-8r94"
   },
   {
     "id": "f78c9474f0cc76c04c50",
