@@ -188,6 +188,36 @@
     "external_id": "GHSA-xv5j-cwgj-22r4"
   },
   {
+    "id": "e5ec0565fa0fc13bfb3b",
+    "source_id": "M04a",
+    "source_name": "Microsoft 365 로드맵",
+    "group": "model",
+    "title": "Microsoft Purview: Data Loss Prevention-Protect sensitive files in Cowork prompts and web search",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=580459",
+    "published_at": "2026-12-11T23:02:19.089Z",
+    "date_precision": "instant",
+    "date_evidence": "Microsoft roadmap API created UTC",
+    "excerpt": "Microsoft Purview Data Loss Prevention (DLP) policies for Microsoft Cowork will now evaluate files that users upload, reference, or attach in prompts for sensitive information types (SITs). When a file matches policy, Cowork blocks processing before the file content reaches the model, and files containing sensitive information are excluded from external web search. This applies to local uploads, OneDrive and SharePoint files, file links, and cloud attachments, and supports out-of-box and custom SITs. Existing Copilot DLP policy setup in Microsoft Purview is reused, and matches are recorded in audit and Activity Explorer.",
+    "collected_at": "2026-12-18T00:35:04.870Z",
+    "content_sha256": "5a4554167f39b533c82abae114c7be094688dd025838abea2ac0ae17ba54f21c",
+    "external_id": "580459"
+  },
+  {
+    "id": "a01341648c8f5d0743c0",
+    "source_id": "M04a",
+    "source_name": "Microsoft 365 로드맵",
+    "group": "model",
+    "title": "Microsoft Teams: Build workflows from scratch with natural language in Teams Workflows",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=583104",
+    "published_at": "2026-12-11T23:02:19.089Z",
+    "date_precision": "instant",
+    "date_evidence": "Microsoft roadmap API created UTC",
+    "excerpt": "Use natural language when building a workflow from scratch in the Teams Workflows app. Describe what you want to automate, and AI helps create the workflow steps for you to review and refine.",
+    "collected_at": "2026-12-18T00:35:04.870Z",
+    "content_sha256": "907b2ea84d834994d70ca0dfc4ab08598bc735e192d6877ac2c95a1165c605b8",
+    "external_id": "583104"
+  },
+  {
     "id": "d13356684c28566fa031",
     "source_id": "G01c",
     "source_name": "The Verge AI",
