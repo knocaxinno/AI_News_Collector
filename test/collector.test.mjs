@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { windowFor, parsePublished, inWindow, previousKstDate } from '../src/dates.mjs';
-import { parseFeed, parseMsrcInitialFeed, parseCisa, parseHfModels, parseLgNews, parseOecdPublications, parseChangelog } from '../src/parse.mjs';
+import { parseFeed, parseMsrcInitialFeed, parseCisa, parseHfModels, parseLgNews, parseM365Roadmap, parseOecdPublications, parseChangelog } from '../src/parse.mjs';
 import { collectSource } from '../src/collector.mjs';
 import { saveCollection } from '../src/storage.mjs';
 import { planCollection } from '../src/plan.mjs';
@@ -179,6 +179,16 @@ test('official model and publication adapters use original publication dates', (
   const html='<app-ai-publication-card><a href="/en/ai-publications/test"><h3>AI policy</h3><div class="ghost excerpt-wrapper"><p>Brief</p></div><span class="mr-3">December 16, 2026</span></a></app-ai-publication-card>';
   const oecd=parseOecdPublications(html,{url:'https://oecd.ai/en/ai-publications'});
   assert.equal(oecd[0].published.day,'2026-12-16');
+});
+
+test('Microsoft roadmap uses UTC creation, not later modification or rollout date', () => {
+  const source={url:'https://www.microsoft.com/releasecommunications/api/v2/m365'};
+  const items=parseM365Roadmap({value:[{id:583238,title:'Microsoft Copilot AI feature',description:'<p>New capability</p>',created:'2026-12-16T15:00:00Z',modified:'2026-12-17T08:00:00Z',publicDisclosureAvailabilityDate:'2027-01-01'}]},source);
+  assert.equal(items.length,1);
+  assert.equal(inWindow(items[0].published,windowFor('2026-12-17'),'2026-12-17'),'in');
+  assert.equal(items[0].date_evidence,'Microsoft roadmap API created UTC');
+  assert.match(items[0].url,/id=583238/);
+  assert.throws(() => parseM365Roadmap({value:[{id:1,title:'Copilot',created:'2026-12-17T00:00:00'}]},source),/UTC creation date/);
 });
 
 test('OpenAI API and ChatGPT release notes use their distinct date layouts', () => {

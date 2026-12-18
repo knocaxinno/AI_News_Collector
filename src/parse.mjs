@@ -185,6 +185,17 @@ export function parseLgNews(json, source) {
   }).filter(x => x.title && x.url && x.published);
 }
 
+export function parseM365Roadmap(json, source) {
+  if (!Array.isArray(json?.value)) throw new Error('Microsoft roadmap API list missing');
+  return json.value.map(row => {
+    const title=cleanHtml(row.title || '');
+    const published=parsePublished(row.created);
+    const url=canonicalUrl(`https://www.microsoft.com/microsoft-365/roadmap?id=${encodeURIComponent(row.id)}`,source.url);
+    if (!row.id || !title || !published || published.precision !== 'instant') throw new Error('Microsoft roadmap item has no UTC creation date, ID, or title');
+    return {title,url,published,date_evidence:'Microsoft roadmap API created UTC',text:cleanHtml(row.description || ''),external_id:String(row.id)};
+  });
+}
+
 export function parseOecdPublications(html, source) {
   const blocks=[...String(html).matchAll(/<app-ai-publication-card\b[^>]*>([\s\S]*?)<\/app-ai-publication-card>/gi)];
   if (!blocks.length) throw new Error('OECD.AI publication cards missing');

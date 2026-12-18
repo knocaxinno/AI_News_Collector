@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { attribute, canonicalUrl, cleanHtml, extractLinks, htmlDocument } from './text.mjs';
 import { parsePublished, inWindow, formatPublished, kstDate } from './dates.mjs';
-import { parseFeed, parseMsrcInitialFeed, parseChangelog, parseCisa, parseGithubAdvisories, parseNcloudNotices, parseLgNews, parseOecdPublications, parseHfModels } from './parse.mjs';
+import { parseFeed, parseMsrcInitialFeed, parseChangelog, parseCisa, parseGithubAdvisories, parseNcloudNotices, parseLgNews, parseM365Roadmap, parseOecdPublications, parseHfModels } from './parse.mjs';
 import { fetchText } from './http.mjs';
 
 const AI_TERMS = /(?:\bAI\b|\bAX\b|인공지능|생성형|머신러닝|기계학습|딥러닝|거대언어|대형언어|LLM|ChatGPT|Claude|Gemini|Copilot|디지털 트윈|digital twin|agentic|artificial intelligence)/i;
@@ -460,6 +460,7 @@ export async function collectSource(source, context, fetcher = fetchText) {
       else if (source.method === 'ncloud_notices') parsed=await pagedNcloudNotices(source,settings,fetcher,window,targetDate);
       else if (source.method === 'aws_whats_new') parsed=await pagedAwsAnnouncements(source,settings,fetcher,window,targetDate);
       else if (source.method === 'lg_news_api') parsed={items:parseLgNews(JSON.parse(response.text),source),errors:[]};
+      else if (source.method === 'm365_roadmap') parsed={items:parseM365Roadmap(JSON.parse(response.text),source),errors:[]};
       else if (source.method === 'oecd_publications') parsed={items:parseOecdPublications(response.text,source),errors:[]};
       else throw new Error(`Unknown method: ${source.method}`);
       if (['changelog','ncloud_notices','lg_news_api','oecd_publications'].includes(source.method) && parsed.items.length === 0) throw new Error('No dated entries found; parser or feed may have changed');
