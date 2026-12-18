@@ -400,12 +400,43 @@
   },
   {
     "source_id": "M04a",
-    "status": "disabled",
-    "method": "html",
-    "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap",
-    "reason": "공개 releasecommunications API 확인; created 시각의 시간대 표기 없어 KST 게시일 확정 불가",
-    "discovered": 0,
-    "saved": 0
+    "status": "ok",
+    "method": "m365_roadmap",
+    "url": "https://www.microsoft.com/releasecommunications/api/v2/m365",
+    "discovered": 2449,
+    "saved": 4,
+    "irrelevant": 1582,
+    "out_of_window": 863,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "Microsoft Edge: Personalize Microsoft 365 Copilot responses with Edge browsing data",
+        "published_at": "2026-12-17T00:15:34.784Z",
+        "evidence": "Microsoft roadmap API created UTC"
+      },
+      {
+        "title": "Dynamics 365 Supply Chain Management: Unified Pricing Management: Set prices per price uni",
+        "published_at": "2026-12-17T00:02:05.215Z",
+        "evidence": "Microsoft roadmap API created UTC"
+      },
+      {
+        "title": "Products Dynamics 365 Supply Chain Management: Unified Pricing Management: Attribute-based",
+        "published_at": "2026-12-17T00:01:57.216Z",
+        "evidence": "Microsoft roadmap API created UTC"
+      },
+      {
+        "title": "Dynamics 365 Commerce: Enterprise-Grade Infrastructure Readiness for Dynamics 365 Commerce",
+        "published_at": "2026-12-17T00:00:59.150Z",
+        "evidence": "Microsoft roadmap API created UTC"
+      },
+      {
+        "title": "Dynamics 365 Finance and Operations cross-app: Access Dynamics 365 ERP apps data in Work I",
+        "published_at": "2026-12-17T00:01:09.085Z",
+        "evidence": "Microsoft roadmap API created UTC"
+      }
+    ]
   },
   {
     "source_id": "M04b",
