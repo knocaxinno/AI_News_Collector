@@ -426,6 +426,36 @@
     "attachment_url": "https://www.msit.go.kr/ssm/file/fileDown.do?atchFileNo=55828&fileOrd=4"
   },
   {
+    "id": "6f2e0b95299238cb6ef5",
+    "source_id": "M04a",
+    "source_name": "Microsoft 365 로드맵",
+    "group": "model",
+    "title": "Microsoft Copilot (Microsoft 365): Dataverse Data Available in Agent Builder Declarative Agents",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=573289",
+    "published_at": "2026-12-08T00:18:46.911Z",
+    "date_precision": "instant",
+    "date_evidence": "Microsoft roadmap API created UTC",
+    "excerpt": "Makers can now select Power Apps and Dynamics 365 data as a knowledge data source when creating and editing Declarative Agents built in Agent Builder.",
+    "collected_at": "2026-12-18T00:33:02.533Z",
+    "content_sha256": "d812f81172520e6530060d96e1c499cb64661630c5edc4e6dae2568342005ed6",
+    "external_id": "573289"
+  },
+  {
+    "id": "2cf5739177183ff6ea04",
+    "source_id": "M04a",
+    "source_name": "Microsoft 365 로드맵",
+    "group": "model",
+    "title": "Microsoft Contact Center Intelligence: conversational agent builder",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=575273",
+    "published_at": "2026-12-08T00:18:46.911Z",
+    "date_precision": "instant",
+    "date_evidence": "Microsoft roadmap API created UTC",
+    "excerpt": "The new Contact Center Intelligence Conversational Agent Builder provides an end-to-end experience for creating and managing omnichannel conversational agents across voice and chat. Makers can author, test, evaluate, deploy, and monitor agents through a purpose-built conversational AI experience accessible from both Contact Center Intelligence and Microsoft Copilot Studio. Agents can combine generative AI with structured topics, instructions, knowledge, tools, and actions to automate customer conversations and complete tasks across supported channels. The experience is designed for contact center scenarios and supports the journey from initial agent creation and testing through deployment and ongoing monitoring, providing a unified conversational AI harness for building customer engagement agents.",
+    "collected_at": "2026-12-18T00:33:02.533Z",
+    "content_sha256": "b25ad1a550a843ff226aff43b9b34b4f3b1ec694fa011332f5d994677e7f8e3f",
+    "external_id": "575273"
+  },
+  {
     "id": "1f550d63df73b5159c36",
     "source_id": "S03a",
     "source_name": "GitHub Advisories",
