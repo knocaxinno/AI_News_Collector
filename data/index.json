@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T00:33:45.485Z",
+  "generated_at": "2026-12-18T00:34:08.480Z",
   "days": [
     {
       "date": "2026-12-17",
@@ -94,16 +94,16 @@
     },
     {
       "date": "2026-12-10",
-      "item_count": 92,
+      "item_count": 94,
       "source_counts": {
-        "ok": 28,
+        "ok": 29,
         "partial": 0,
         "error": 0,
-        "disabled": 8
+        "disabled": 7
       },
       "completeness": "complete",
-      "collected_at": "2026-12-17T08:55:58.969Z",
-      "bytes": 211095
+      "collected_at": "2026-12-18T00:34:08.480Z",
+      "bytes": 214185
     },
     {
       "date": "2026-12-09",

@@ -889,6 +889,36 @@
     "content_sha256": "c923430ce3f408b6fa8cfe6c5c3b2370119bdcb5f187f6ce8a97973ac11099cd"
   },
   {
+    "id": "ef12d78ed58679c1af14",
+    "source_id": "M04a",
+    "source_name": "Microsoft 365 로드맵",
+    "group": "model",
+    "title": "Microsoft Edge: Skills Recorder",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=582978",
+    "published_at": "2026-12-10T00:09:47.295Z",
+    "date_precision": "instant",
+    "date_evidence": "Microsoft roadmap API created UTC",
+    "excerpt": "Teach Copilot Cowork a repeatable browser workflow by demonstrating it in Microsoft Edge. Skills Recorder turns your actions into a reusable personal skill that you can review, save, and ask Cowork to run later.",
+    "collected_at": "2026-12-18T00:34:08.480Z",
+    "content_sha256": "50f2dffcdaed9210772251d74598c5843a0c829347313c61a0ed7c6acae3c772",
+    "external_id": "582978"
+  },
+  {
+    "id": "a3ec8c90223d0212f8f2",
+    "source_id": "M04a",
+    "source_name": "Microsoft 365 로드맵",
+    "group": "model",
+    "title": "Microsoft Copilot (Microsoft 365): Polished HTML reports by default in SharePoint",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=583106",
+    "published_at": "2026-12-10T00:09:47.295Z",
+    "date_precision": "instant",
+    "date_evidence": "Microsoft roadmap API created UTC",
+    "excerpt": "When you ask Microsoft Copilot in SharePoint to create an HTML report or dashboard from files in a document library or from a list, Copilot now applies a built-in design skill automatically. Reports get a consistent, professional look: clean layouts, color used to show status and meaning, accessible charts, and clearly formatted numbers. If your organization or site already provides its own design skill or instructions, Copilot uses those instead. No admin action is required.",
+    "collected_at": "2026-12-18T00:34:08.480Z",
+    "content_sha256": "041e805300eb40b13b19f22c64c08fe61c1563ea7f9e1661fd114cadc2493c98",
+    "external_id": "583106"
+  },
+  {
     "id": "cf35c1f66b26332c2b02",
     "source_id": "S03a",
     "source_name": "GitHub Advisories",
