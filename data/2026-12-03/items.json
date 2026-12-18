@@ -363,6 +363,36 @@
     "external_id": "GHSA-vwq6-4j3w-7rgx"
   },
   {
+    "id": "c0bd2573fbf50dc1979a",
+    "source_id": "M04a",
+    "source_name": "Microsoft 365 로드맵",
+    "group": "model",
+    "title": "Dynamics 365 Human Resources: Accelerate candidate screening with AI-powered profile matching",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=581899",
+    "published_at": "2026-12-02T23:58:27.080Z",
+    "date_precision": "instant",
+    "date_evidence": "Microsoft roadmap API created UTC",
+    "excerpt": "The AI-powered applicant profile matching capability in Dynamics 365 Human Resources Recruiting helps recruiters efficiently evaluate applicants by automatically analyzing candidate profiles against job requirements. Using AI, the system evaluates relevant candidate information, including skills, work experience, education, and other job-specific criteria, to generate a profile match score and explain the factors contributing to the assessment. Recruiters can configure evaluation criteria and their relative importance based on the requirements of individual job openings. The AI-generated insights help recruiters identify potentially suitable applicants, compare candidate qualifications, and make more informed shortlisting decisions. Key capabilities • AI-powered profile matching: Automatically evaluate candidate profiles against job requirements. • Configurable assessment criteria: Define and prioritize evaluation criteria, including skills, experience, education, location, and compensation. • Profile match scoring: Generate a percentage-based match score indicating how closely an applicant aligns with the defined job requirements. • Explainable AI insights: Provide explanations hi",
+    "collected_at": "2026-12-18T00:30:40.179Z",
+    "content_sha256": "db6d4ca92692a399fe867a2a41d8923cd4bf2f5390a06f4c9d54424788668279",
+    "external_id": "581899"
+  },
+  {
+    "id": "3a188f88cbf79a5161c2",
+    "source_id": "M04a",
+    "source_name": "Microsoft 365 로드맵",
+    "group": "model",
+    "title": "Dynamics 365 Human Resources: Simplify candidate evaluation with AI-generated interview feedback summaries",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=581900",
+    "published_at": "2026-12-02T23:58:27.080Z",
+    "date_precision": "instant",
+    "date_evidence": "Microsoft roadmap API created UTC",
+    "excerpt": "The AI-powered interview feedback summarization capability in Dynamics 365 Human Resources Recruiting helps recruiters and hiring managers efficiently review candidate evaluations by automatically consolidating feedback submitted by multiple interviewers into a comprehensive, structured summary. Using AI, the system analyzes submitted interview feedback to identify key strengths, areas of concern, common observations, and topics requiring further discussion. The generated summary provides a consolidated view of interviewer assessments, helping hiring teams understand candidate evaluations without manually reviewing every feedback submission. Key capabilities • Automatically consolidate feedback submitted by multiple interviewers into a structured summary. • Highlight candidate strengths, areas of concern, and important observations from interviewer feedback. • Provide a unified view of feedback collected across interview rounds. • Surface common themes and differing observations to support hiring discussions. • Help recruiters and hiring managers review interview outcomes while retaining control over final hiring decisions.",
+    "collected_at": "2026-12-18T00:30:40.179Z",
+    "content_sha256": "f0fe4cb51f02205a58d909438d24589d29ad1c607973333225e63aff2cf0b48b",
+    "external_id": "581900"
+  },
+  {
     "id": "906e41caf91decf78c7e",
     "source_id": "M01a",
     "source_name": "OpenAI API 변경 기록",
