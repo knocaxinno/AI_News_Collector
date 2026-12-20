@@ -1,0 +1,58 @@
+[
+  {
+    "id": "90bfe27827d760caf3f1",
+    "source_id": "G01c",
+    "source_name": "The Verge AI",
+    "group": "media_global",
+    "title": "The year AI got better, and the backlash got worse",
+    "url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
+    "published_at": "2026-12-19T15:00:00.000Z",
+    "date_precision": "instant",
+    "date_evidence": "The Verge archive time",
+    "excerpt": "In 2026, the models got more capable, the companies got richer, and the public got angrier.",
+    "collected_at": "2026-12-20T19:40:27.792Z",
+    "content_sha256": "e9ea95f25b4b88f56d95c7bade5e0da17c98cbcb331b40a7826a368fab320708"
+  },
+  {
+    "id": "6957149d400de7577ab9",
+    "source_id": "G01b",
+    "source_name": "TechCrunch AI",
+    "group": "media_global",
+    "title": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
+    "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+    "published_at": "2026-12-19T20:05:57.000Z",
+    "date_precision": "instant",
+    "date_evidence": "feed:published",
+    "excerpt": "Anthropic said, \"We expect this approach to be unpopular.\"",
+    "collected_at": "2026-12-20T19:40:27.792Z",
+    "content_sha256": "9fad1a91d35815701b4c6f5a8b06bf22b704521623a10972d4f2e51d34c4a7d0"
+  },
+  {
+    "id": "1f8f51ef59c32fdb2d8c",
+    "source_id": "G01b",
+    "source_name": "TechCrunch AI",
+    "group": "media_global",
+    "title": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
+    "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+    "published_at": "2026-12-19T20:43:28.000Z",
+    "date_precision": "instant",
+    "date_evidence": "feed:published",
+    "excerpt": "An air traffic controller with the Federal Aviation Administration said the “hasty integration” of an AI tool called the SMART system has left his colleagues “confused and frustrated.”",
+    "collected_at": "2026-12-20T19:40:27.792Z",
+    "content_sha256": "8022e0f191efc5fed4d3282c4eb3f9d40261b5457174e57d330a493b2791f209"
+  },
+  {
+    "id": "e81de9e0bb88e12615f7",
+    "source_id": "G01c",
+    "source_name": "The Verge AI",
+    "group": "media_global",
+    "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+    "published_at": "2026-12-20T11:59:15.000Z",
+    "date_precision": "instant",
+    "date_evidence": "The Verge archive time",
+    "excerpt": "",
+    "collected_at": "2026-12-20T19:40:27.792Z",
+    "content_sha256": "edc0384ce3a2aa229b19502c17a8628383447a9ac735dfd952fbbb09857af6c1"
+  }
+]
