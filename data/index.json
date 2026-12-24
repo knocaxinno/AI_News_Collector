@@ -1,6 +1,19 @@
 {
-  "generated_at": "2026-12-23T20:57:17.564Z",
+  "generated_at": "2026-12-24T20:55:07.075Z",
   "days": [
+    {
+      "date": "2026-12-24",
+      "item_count": 34,
+      "source_counts": {
+        "ok": 29,
+        "partial": 0,
+        "error": 0,
+        "disabled": 7
+      },
+      "completeness": "complete",
+      "collected_at": "2026-12-24T20:55:07.075Z",
+      "bytes": 68896
+    },
     {
       "date": "2026-12-23",
       "item_count": 75,
