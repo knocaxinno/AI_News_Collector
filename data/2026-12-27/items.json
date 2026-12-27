@@ -1,0 +1,59 @@
+[
+  {
+    "id": "4793dddb726c09bf7a10",
+    "source_id": "G01b",
+    "source_name": "TechCrunch AI",
+    "group": "media_global",
+    "title": "Study finds AI chatbots abandon safe medical advice when users push back",
+    "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+    "published_at": "2026-12-26T18:25:12.000Z",
+    "date_precision": "instant",
+    "date_evidence": "feed:published",
+    "excerpt": "While AI chatbots can offer solid medical advice when first asked, they will often abandon that advice in the face of user resistance, according to a new study.",
+    "collected_at": "2026-12-27T20:15:06.778Z",
+    "content_sha256": "2d4a8d90a41599e4dfab9af5c54d61a9e6d46696faf97c163a1bc83d979b66c0"
+  },
+  {
+    "id": "d45b8bd60fc55423683b",
+    "source_id": "G01b",
+    "source_name": "TechCrunch AI",
+    "group": "media_global",
+    "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
+    "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+    "published_at": "2026-12-26T21:30:32.000Z",
+    "date_precision": "instant",
+    "date_evidence": "feed:published",
+    "excerpt": "vEen before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had reportedly compromised the computers of at least five workers at the crypto exchange.",
+    "collected_at": "2026-12-27T20:15:06.778Z",
+    "content_sha256": "288f5b7676ba0eef7e5298be8fe20a664d5d33ca5d5619ea5cf5e0feb85eb7c3"
+  },
+  {
+    "id": "3dcc86b0660c2063612b",
+    "source_id": "S03a",
+    "source_name": "GitHub Advisories",
+    "group": "security",
+    "title": "Missing Authorization vulnerability in Mehul Gohil Aculect AI Companion aculect-ai-companion...",
+    "url": "https://github.com/advisories/GHSA-jg7v-p4rq-vxfg",
+    "published_at": "2026-12-27T09:30:24.000Z",
+    "date_precision": "instant",
+    "date_evidence": "published_at",
+    "excerpt": "Missing Authorization vulnerability in Mehul Gohil Aculect AI Companion aculect-ai-companion allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Aculect AI Companion: from n/a before 0.8.4.",
+    "collected_at": "2026-12-27T20:15:06.778Z",
+    "content_sha256": "257f67385dd92b46cbb2605da548907aafe0852aed88b75ad31660abe69e6736",
+    "external_id": "GHSA-jg7v-p4rq-vxfg"
+  },
+  {
+    "id": "9d2e88bd0d03e896479a",
+    "source_id": "G01c",
+    "source_name": "The Verge AI",
+    "group": "media_global",
+    "title": "A favorite from this year was this feature on the risks of lethal autonomous weapons and how tech workers feel about them.",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1061567/a-favorite-from-this-year-was-this-feature-on-the-risks-of-lethal-autonomous-weapons-and-how-tech-workers-feel-about-them",
+    "published_at": "2026-12-27T12:00:00.000Z",
+    "date_precision": "instant",
+    "date_evidence": "The Verge archive time",
+    "excerpt": "Anthropic was in the midst of its fight with the Pentagon over red lines, and for this feature , I spoke with current and former employees from OpenAI, xAI, Amazon, Microsoft, and Google about the technology. They all expressed similar concerns about the changing morals they perceived internally at the companies they worked for.",
+    "collected_at": "2026-12-27T20:15:06.778Z",
+    "content_sha256": "e374d3502bc9cfbb9b3c014f3574addf2699828e1086e7e14a9c25d8738ec563"
+  }
+]
