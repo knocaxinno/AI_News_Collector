@@ -1,0 +1,945 @@
+[
+  {
+    "source_id": "P01",
+    "status": "ok",
+    "method": "aikorea_board",
+    "url": "https://www.aikorea.go.kr/news/press.html",
+    "discovered": 10,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 0,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": []
+  },
+  {
+    "source_id": "P02",
+    "status": "ok",
+    "method": "html",
+    "url": "https://m.korea.kr/news/briefingHomeList.do?gubun=pressRelease",
+    "discovered": 20,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 0,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": []
+  },
+  {
+    "source_id": "P03a",
+    "status": "ok",
+    "method": "html",
+    "url": "https://www.msit.go.kr/bbs/list.do?bbsSeqNo=94&mId=307&mPid=208&sCode=user",
+    "discovered": 10,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 0,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": []
+  },
+  {
+    "source_id": "P03b",
+    "status": "ok",
+    "method": "html",
+    "url": "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardList.do?bbsId=BBSMSTR_000000000008",
+    "discovered": 10,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 0,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": []
+  },
+  {
+    "source_id": "P04a",
+    "status": "ok",
+    "method": "html",
+    "url": "https://pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS074&mCode=D040010000",
+    "discovered": 10,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 0,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": []
+  },
+  {
+    "source_id": "P04b",
+    "status": "ok",
+    "method": "law_promulgations",
+    "url": "https://www.law.go.kr/LSW/lsSc.do?menuId=1&subMenuId=23",
+    "discovered": 14,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 0,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": []
+  },
+  {
+    "source_id": "P05a",
+    "status": "ok",
+    "method": "html",
+    "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/",
+    "discovered": 10,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 0,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": []
+  },
+  {
+    "source_id": "P05b",
+    "status": "ok",
+    "method": "nia_board",
+    "url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/List.do?cbIdx=90549",
+    "discovered": 10,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 6,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "NIA, 2027년 12대 AI·디지털 트렌드 전망 발표 첨부파일 있음",
+        "published_at": "2026-12-31",
+        "evidence": "NIA detail write_area"
+      },
+      {
+        "title": "NIA,「생성형 AI 이용 데이터 및 직업 유형별 고용 추이 분석」발간 첨부파일 있음",
+        "published_at": "2026-12-21",
+        "evidence": "NIA detail write_area"
+      },
+      {
+        "title": "AI 데이터 제공·개방부터 활용까지… NIA, 우수 기여자·성과 시상 첨부파일 있음",
+        "published_at": "2026-12-14",
+        "evidence": "NIA detail write_area"
+      },
+      {
+        "title": "NIA, 이지영 특임교수 초청 「인류는 AI 시대를 맞이할 준비가 되었는가?」 특강 개최 첨부파일 있음",
+        "published_at": "2026-12-02",
+        "evidence": "NIA detail write_area"
+      },
+      {
+        "title": "NIA,「AI 시대에 꼭 알아야 할 핵심용어 2026」 발간 첨부파일 있음",
+        "published_at": "2026-12-01",
+        "evidence": "NIA detail write_area"
+      }
+    ]
+  },
+  {
+    "source_id": "P05c",
+    "status": "ok",
+    "method": "html",
+    "url": "https://www.nipa.kr/home/2-1",
+    "discovered": 13,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 0,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": []
+  },
+  {
+    "source_id": "P05d",
+    "status": "ok",
+    "method": "iris_board",
+    "url": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituList.do",
+    "discovered": 29,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 0,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": []
+  },
+  {
+    "source_id": "E01",
+    "status": "ok",
+    "method": "html",
+    "url": "https://www.knoc.co.kr/sub11/sub11_1.jsp?bid=NEWS&mode=list&page=1&psize=12",
+    "discovered": 12,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 1,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "[보도자료] 한국석유공사, ´2026 공공기관 인공지능(AI) 혁신 챌린지´ 인공지능(AI) 혁신상 수상 (2026.10.29.)",
+        "published_at": "2026-10-29",
+        "evidence": "labeled-date"
+      }
+    ]
+  },
+  {
+    "source_id": "M01a",
+    "status": "ok",
+    "method": "changelog",
+    "url": "https://developers.openai.com/api/docs/changelog",
+    "discovered": 218,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 218,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "OpenAI API 변경 기록 · Dec 21: Feature gpt-6.2-cyber v1/responses Organizations approved for G",
+        "published_at": "2026-12-21",
+        "evidence": "changelog-date-badge"
+      },
+      {
+        "title": "OpenAI API 변경 기록 · Dec 18: Feature gpt-live-1.2 v1/live/sessions GPT-Live-1.2 accepts live",
+        "published_at": "2026-12-18",
+        "evidence": "changelog-date-badge"
+      },
+      {
+        "title": "OpenAI API 변경 기록 · Dec 15: Feature v1/organization/webhook_endpoints v1/organization/webho",
+        "published_at": "2026-12-15",
+        "evidence": "changelog-date-badge"
+      },
+      {
+        "title": "OpenAI API 변경 기록 · Dec 15: Update v1/fine_tuning The self-serve fine-tuning API shut down.",
+        "published_at": "2026-12-15",
+        "evidence": "changelog-date-badge"
+      },
+      {
+        "title": "OpenAI API 변경 기록 · Dec 14: Feature v1/agents/sessions/{session_id}/events In the Agents AP",
+        "published_at": "2026-12-14",
+        "evidence": "changelog-date-badge"
+      }
+    ]
+  },
+  {
+    "source_id": "M01b",
+    "status": "ok",
+    "method": "changelog",
+    "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+    "discovered": 179,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 179,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "ChatGPT 릴리스 노트 · December 23, 2026: Add sound to your projects in ChatGPT and Codex You ca",
+        "published_at": "2026-12-23",
+        "evidence": "changelog-date-heading"
+      },
+      {
+        "title": "ChatGPT 릴리스 노트 · December 22, 2026: Your dot can follow along in meetings With everyone’s ",
+        "published_at": "2026-12-22",
+        "evidence": "changelog-date-heading"
+      },
+      {
+        "title": "ChatGPT 릴리스 노트 · December 18, 2026: Live 1.2, video, and screen sharing in ChatGPT Voice W",
+        "published_at": "2026-12-18",
+        "evidence": "changelog-date-heading"
+      },
+      {
+        "title": "ChatGPT 릴리스 노트 · December 17, 2026: Your dot on Apple Watch You can now see messages from ",
+        "published_at": "2026-12-17",
+        "evidence": "changelog-date-heading"
+      },
+      {
+        "title": "ChatGPT 릴리스 노트 · December 15, 2026: Email your dot on ChatGPT Plus We’re rolling out email",
+        "published_at": "2026-12-15",
+        "evidence": "changelog-date-heading"
+      }
+    ]
+  },
+  {
+    "source_id": "M02",
+    "status": "ok",
+    "method": "changelog",
+    "url": "https://platform.claude.com/docs/en/release-notes/overview",
+    "discovered": 188,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 188,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "Claude Platform 릴리스 노트: December 22, 2026",
+        "published_at": "2026-12-22",
+        "evidence": "changelog-heading"
+      },
+      {
+        "title": "Claude Platform 릴리스 노트: December 21, 2026",
+        "published_at": "2026-12-21",
+        "evidence": "changelog-heading"
+      },
+      {
+        "title": "Claude Platform 릴리스 노트: December 18, 2026",
+        "published_at": "2026-12-18",
+        "evidence": "changelog-heading"
+      },
+      {
+        "title": "Claude Platform 릴리스 노트: December 17, 2026",
+        "published_at": "2026-12-17",
+        "evidence": "changelog-heading"
+      },
+      {
+        "title": "Claude Platform 릴리스 노트: December 16, 2026",
+        "published_at": "2026-12-16",
+        "evidence": "changelog-heading"
+      }
+    ]
+  },
+  {
+    "source_id": "M03",
+    "status": "ok",
+    "method": "changelog",
+    "url": "https://ai.google.dev/gemini-api/docs/changelog",
+    "discovered": 165,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 165,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "Gemini API 변경 기록 · December 22, 2026",
+        "published_at": "2026-12-22",
+        "evidence": "markdown-heading"
+      },
+      {
+        "title": "Gemini API 변경 기록 · December 18, 2026",
+        "published_at": "2026-12-18",
+        "evidence": "markdown-heading"
+      },
+      {
+        "title": "Gemini API 변경 기록 · December 16, 2026",
+        "published_at": "2026-12-16",
+        "evidence": "markdown-heading"
+      },
+      {
+        "title": "Gemini API 변경 기록 · December 15, 2026",
+        "published_at": "2026-12-15",
+        "evidence": "markdown-heading"
+      },
+      {
+        "title": "Gemini API 변경 기록 · December 11, 2026",
+        "published_at": "2026-12-11",
+        "evidence": "markdown-heading"
+      }
+    ]
+  },
+  {
+    "source_id": "M04a",
+    "status": "ok",
+    "method": "m365_roadmap",
+    "url": "https://www.microsoft.com/releasecommunications/api/v2/m365",
+    "discovered": 2426,
+    "saved": 0,
+    "irrelevant": 1560,
+    "out_of_window": 866,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "Copilot Studio: Agent triggers for GCCHigh",
+        "published_at": "2026-12-30T00:00:14.607Z",
+        "evidence": "Microsoft roadmap API created UTC"
+      },
+      {
+        "title": "Dynamics 365 Contact Center: Unlock deeper insights with additional metrics and reporting ",
+        "published_at": "2026-12-29T23:57:37.244Z",
+        "evidence": "Microsoft roadmap API created UTC"
+      },
+      {
+        "title": "Microsoft Edge: Simpler downloads with completion pop-ups, direct Save As, and Undo for do",
+        "published_at": "2026-12-29T23:57:24.426Z",
+        "evidence": "Microsoft roadmap API created UTC"
+      },
+      {
+        "title": "Copilot Studio: Share workflows with co-owners for collaborative editing in GCC High",
+        "published_at": "2026-12-29T00:15:13.002Z",
+        "evidence": "Microsoft roadmap API created UTC"
+      },
+      {
+        "title": "Copilot Studio: Share workflows with co-owners for collaborative editing in GCC",
+        "published_at": "2026-12-29T00:15:13.002Z",
+        "evidence": "Microsoft roadmap API created UTC"
+      }
+    ]
+  },
+  {
+    "source_id": "M04b",
+    "status": "ok",
+    "method": "aws_whats_new",
+    "url": "https://aws.amazon.com/api/dirs/items/search",
+    "discovered": 100,
+    "saved": 0,
+    "irrelevant": 75,
+    "out_of_window": 25,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "Amazon Connect Customer now supports proficiency levels from 0 to 10",
+        "published_at": "2026-12-31T19:46:00.000Z",
+        "evidence": "AWS What's New postDateTime"
+      },
+      {
+        "title": "Kimi K3.2 Flash now available on Amazon Bedrock",
+        "published_at": "2026-12-30T20:33:00.000Z",
+        "evidence": "AWS What's New postDateTime"
+      },
+      {
+        "title": "Amazon EC2 supports Organizations and OUs in Allowed AMIs",
+        "published_at": "2026-12-29T19:50:00.000Z",
+        "evidence": "AWS What's New postDateTime"
+      },
+      {
+        "title": "Amazon Connect Customer now lets you disable after contact work for individual agents",
+        "published_at": "2026-12-29T18:00:00.000Z",
+        "evidence": "AWS What's New postDateTime"
+      },
+      {
+        "title": "Amazon WorkSpaces now supports Identity and Access Management (IAM) roles for WorkSpaces P",
+        "published_at": "2026-12-29T17:10:00.000Z",
+        "evidence": "AWS What's New postDateTime"
+      }
+    ]
+  },
+  {
+    "source_id": "M04c",
+    "status": "ok",
+    "method": "rss",
+    "url": "https://cloud.google.com/feeds/vertex-ai-product-group-release-notes.xml",
+    "discovered": 30,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 30,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "December 14, 2026",
+        "published_at": "2026-12-14",
+        "evidence": "feed:title-date"
+      },
+      {
+        "title": "December 13, 2026",
+        "published_at": "2026-12-13",
+        "evidence": "feed:title-date"
+      },
+      {
+        "title": "December 07, 2026",
+        "published_at": "2026-12-07",
+        "evidence": "feed:title-date"
+      },
+      {
+        "title": "December 03, 2026",
+        "published_at": "2026-12-03",
+        "evidence": "feed:title-date"
+      },
+      {
+        "title": "December 02, 2026",
+        "published_at": "2026-12-02",
+        "evidence": "feed:title-date"
+      }
+    ]
+  },
+  {
+    "source_id": "M05a",
+    "status": "ok",
+    "method": "hf_models",
+    "url": "https://huggingface.co/api/models",
+    "discovered": 150,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 150,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "LGAI-EXAONE/K-EXAONE-2.0-750B-A37B-DSpark 모델 공개",
+        "published_at": "2026-07-30T08:48:54.000Z",
+        "evidence": "Hugging Face createdAt"
+      },
+      {
+        "title": "LGAI-EXAONE/K-EXAONE-2.0-750B-A37B-NVFP4 모델 공개",
+        "published_at": "2026-07-30T08:48:26.000Z",
+        "evidence": "Hugging Face createdAt"
+      },
+      {
+        "title": "LGAI-EXAONE/K-EXAONE-2.0-750B-A37B-FP8 모델 공개",
+        "published_at": "2026-07-30T08:47:52.000Z",
+        "evidence": "Hugging Face createdAt"
+      },
+      {
+        "title": "LGAI-EXAONE/K-EXAONE-2.0-750B-A37B 모델 공개",
+        "published_at": "2026-07-29T02:52:49.000Z",
+        "evidence": "Hugging Face createdAt"
+      },
+      {
+        "title": "LGAI-EXAONE/EXAONE-4.5-33B-AWQ 모델 공개",
+        "published_at": "2026-04-22T15:17:43.000Z",
+        "evidence": "Hugging Face createdAt"
+      }
+    ]
+  },
+  {
+    "source_id": "M05b",
+    "status": "ok",
+    "method": "ncloud_notices",
+    "url": "https://www.ncloud.com/support/notice/all",
+    "discovered": 10,
+    "saved": 0,
+    "irrelevant": 10,
+    "out_of_window": 0,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "Ncloud Kubernetes Service Karpenter Add-on 이용 일시 제한 안내 (2026.12.31)",
+        "published_at": "2026-12-31T10:58:44.000Z",
+        "evidence": "NAVER Cloud regYmdt"
+      },
+      {
+        "title": "Server(VPC) 일부 사용자 API 일시 제한 안내 (2026.12.31)",
+        "published_at": "2026-12-31T10:15:24.000Z",
+        "evidence": "NAVER Cloud regYmdt"
+      },
+      {
+        "title": "Linux Server 업데이트 (2026.12.29)",
+        "published_at": "2026-12-28T04:24:36.000Z",
+        "evidence": "NAVER Cloud regYmdt"
+      },
+      {
+        "title": "Access Key 및 Sub Account 관련 API 일부 제한, STS 임시 키 재발급 안내",
+        "published_at": "2026-12-25T11:25:50.000Z",
+        "evidence": "NAVER Cloud regYmdt"
+      },
+      {
+        "title": "Cloud Hadoop 서비스 종료 안내 (2027.01.21, Classic 환경)",
+        "published_at": "2026-12-24T02:16:25.000Z",
+        "evidence": "NAVER Cloud regYmdt"
+      }
+    ]
+  },
+  {
+    "source_id": "M05c",
+    "status": "ok",
+    "method": "lg_news_api",
+    "url": "https://www.lgresearch.ai/api/board/blog/list",
+    "discovered": 30,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 30,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "Agentic AI 연구의 중심, LG AI연구원 앤아버 센터",
+        "published_at": "2026-11-19",
+        "evidence": "LG AI Research expsYmd"
+      },
+      {
+        "title": "배움을 넘어 하나의 커뮤니티로 연결된 ‘LG Aimers Connect Day’",
+        "published_at": "2026-11-18",
+        "evidence": "LG AI Research expsYmd"
+      },
+      {
+        "title": "K-EXAONE 2.5 API 무료 공개",
+        "published_at": "2026-11-09",
+        "evidence": "LG AI Research expsYmd"
+      },
+      {
+        "title": "LG AI연구원, AI 컴플라이언스 및 지식재산권 보호 기술력 인정받아",
+        "published_at": "2026-11-04",
+        "evidence": "LG AI Research expsYmd"
+      },
+      {
+        "title": "기술과 현장을 잇는 실질적 변화: LG AI연구원 아카데미팀",
+        "published_at": "2026-10-20",
+        "evidence": "LG AI Research expsYmd"
+      }
+    ]
+  },
+  {
+    "source_id": "S01",
+    "status": "ok",
+    "method": "html",
+    "url": "https://www.boho.or.kr/kr/bbs/list.do?bbsId=B0000133&menuNo=205020",
+    "discovered": 10,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 0,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": []
+  },
+  {
+    "source_id": "S01b",
+    "status": "ok",
+    "method": "rss",
+    "url": "https://www.boho.or.kr/kr/rss.do?bbsId=B0000127",
+    "discovered": 10,
+    "saved": 0,
+    "irrelevant": 9,
+    "out_of_window": 1,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "2026년 하반기 침해사고 원인분석 및 대응조치 서비스 동향보고서",
+        "published_at": "2026-12-30",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "해킹진단도구 활용 방안#9(개발배포 서버의 클라우드 인증정보 노출 및 후속 악성 행위 탐지)",
+        "published_at": "2026-12-30",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "해킹진단도구 활용 방안#8(업무 서버의 DLL 로딩 구조 악용을 통한 악성코드 실행 및 지속성 확보)",
+        "published_at": "2026-12-30",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "2026년 사이버 위협 정보 분석·공유 시스템(C-TAS) 활용 우수사례집",
+        "published_at": "2026-12-22",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "Obsoft 랜섬웨어 분석 보고서",
+        "published_at": "2026-12-21",
+        "evidence": "feed:published"
+      }
+    ]
+  },
+  {
+    "source_id": "S02",
+    "status": "ok",
+    "method": "cisa_kev",
+    "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+    "discovered": 1883,
+    "saved": 0,
+    "irrelevant": 1880,
+    "out_of_window": 3,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "CVE-2026-160777 · Halo Service Solutions HaloPSA",
+        "published_at": "2026-12-31",
+        "evidence": "dateAdded"
+      },
+      {
+        "title": "CVE-2026-107105 · Trellix Trellix HX Console",
+        "published_at": "2026-12-30",
+        "evidence": "dateAdded"
+      },
+      {
+        "title": "CVE-2026-149566 · Broadcom VMware vCenter",
+        "published_at": "2026-12-30",
+        "evidence": "dateAdded"
+      },
+      {
+        "title": "CVE-2026-13403 · Trellix Trellix HX Console",
+        "published_at": "2026-12-30",
+        "evidence": "dateAdded"
+      },
+      {
+        "title": "CVE-2026-107101 · Trellix Trellix HX Console",
+        "published_at": "2026-12-30",
+        "evidence": "dateAdded"
+      }
+    ]
+  },
+  {
+    "source_id": "S03a",
+    "status": "ok",
+    "method": "github_advisories",
+    "url": "https://api.github.com/advisories?per_page=100",
+    "discovered": 171,
+    "saved": 4,
+    "irrelevant": 167,
+    "out_of_window": 0,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "Cesanta Mongoose before 7.22 has an RX descriptor handling flaw in the RW612 ENET driver..",
+        "published_at": "2027-01-02T03:30:26.000Z",
+        "evidence": "published_at"
+      },
+      {
+        "title": "Cesanta Mongoose before 7.22 has an out-of-bounds write in cyw_spi_tx() in the CYW Wi-Fi S",
+        "published_at": "2027-01-02T03:30:26.000Z",
+        "evidence": "published_at"
+      },
+      {
+        "title": "An out-of-bounds read vulnerability exists in MikroTik RouterOS before 7.21.4 and 7.22.x b",
+        "published_at": "2027-01-02T03:30:26.000Z",
+        "evidence": "published_at"
+      },
+      {
+        "title": "Cesanta Mongoose before 7.22 has an out-of-bounds read in cyw_handle_scan_result() when pa",
+        "published_at": "2027-01-02T03:30:26.000Z",
+        "evidence": "published_at"
+      },
+      {
+        "title": "Cesanta Mongoose before 7.22 has a stack-based buffer overflow in the Windows implementati",
+        "published_at": "2027-01-02T03:30:26.000Z",
+        "evidence": "published_at"
+      }
+    ]
+  },
+  {
+    "source_id": "S03b",
+    "status": "ok",
+    "method": "msrc_rss",
+    "url": "https://api.msrc.microsoft.com/update-guide/rss",
+    "discovered": 4946,
+    "saved": 0,
+    "irrelevant": 4932,
+    "out_of_window": 14,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "ADV260003 SMB AES-GMAC Signing Nonce Reuse (CVE-2026-126983)",
+        "published_at": "2026-12-23T16:00:00.000Z",
+        "evidence": "MSRC initial revision RSS pubDate"
+      },
+      {
+        "title": "Chromium CVE-2026-141908: Use after free in FedCM in Google Chrome",
+        "published_at": "2026-12-22T16:00:00.000Z",
+        "evidence": "MSRC initial revision RSS pubDate"
+      },
+      {
+        "title": "Chromium CVE-2026-141702: Use after free in PageInfo in Google Chrome",
+        "published_at": "2026-12-22T16:00:00.000Z",
+        "evidence": "MSRC initial revision RSS pubDate"
+      },
+      {
+        "title": "Chromium CVE-2026-153237: Concurrent execution using shared resource with improper synchro",
+        "published_at": "2026-12-22T16:00:00.000Z",
+        "evidence": "MSRC initial revision RSS pubDate"
+      },
+      {
+        "title": "Chromium CVE-2026-153241: Buffer overflow in Tint in Google Chrome on on Android",
+        "published_at": "2026-12-22T16:00:00.000Z",
+        "evidence": "MSRC initial revision RSS pubDate"
+      }
+    ]
+  },
+  {
+    "source_id": "K01",
+    "status": "disabled",
+    "method": "html",
+    "url": "https://www.aitimes.com/",
+    "reason": "자동 수집·저장 허용 범위 미확인",
+    "discovered": 0,
+    "saved": 0
+  },
+  {
+    "source_id": "K02a",
+    "status": "disabled",
+    "method": "html",
+    "url": "https://www.etnews.com/",
+    "reason": "자동 수집·저장 허용 범위 미확인",
+    "discovered": 0,
+    "saved": 0
+  },
+  {
+    "source_id": "K02b",
+    "status": "disabled",
+    "method": "html",
+    "url": "https://zdnet.co.kr/",
+    "reason": "자동 수집·저장 허용 범위 미확인",
+    "discovered": 0,
+    "saved": 0
+  },
+  {
+    "source_id": "K02c",
+    "status": "disabled",
+    "method": "html",
+    "url": "https://www.yna.co.kr/",
+    "reason": "공식 RSS는 개인·비상업적 이용만 허용; 회사용 수집에는 별도 서면 허가 필요",
+    "discovered": 0,
+    "saved": 0
+  },
+  {
+    "source_id": "G01a",
+    "status": "disabled",
+    "method": "html",
+    "url": "https://www.reuters.com/technology/",
+    "reason": "자동 수집·저장 허용 범위 미확인",
+    "discovered": 0,
+    "saved": 0
+  },
+  {
+    "source_id": "G01b",
+    "status": "ok",
+    "method": "rss",
+    "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+    "discovered": 20,
+    "saved": 1,
+    "irrelevant": 0,
+    "out_of_window": 19,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "Xbox CEO says 2027 will be a year when ‘gaming advances superintelligence’",
+        "published_at": "2027-01-02T18:53:25.000Z",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "A bad week for Anthropic and privacy",
+        "published_at": "2027-01-02T18:12:30.000Z",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "How to regain control of your feed if you’re sticking with social media",
+        "published_at": "2027-01-01T18:00:00.000Z",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "AI is coming up with math that even experts find strange",
+        "published_at": "2026-12-31T19:27:58.000Z",
+        "evidence": "feed:published"
+      },
+      {
+        "title": "The AI graveyard: a running list of projects and startups that didn’t make it",
+        "published_at": "2026-12-31T18:30:00.000Z",
+        "evidence": "feed:published"
+      }
+    ]
+  },
+  {
+    "source_id": "G01c",
+    "status": "ok",
+    "method": "verge_archive",
+    "url": "https://www.theverge.com/archives/ai-artificial-intelligence",
+    "discovered": 5,
+    "saved": 4,
+    "irrelevant": 0,
+    "out_of_window": 1,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "‘Who said you can’t plug an eGPU into an Apple Silicon Mac?’",
+        "published_at": "2027-01-01T22:27:02.000Z",
+        "evidence": "The Verge archive time"
+      },
+      {
+        "title": "Plaud says a hacker may have accessed your private recordings and conversations",
+        "published_at": "2027-01-01T21:08:31.000Z",
+        "evidence": "The Verge archive time"
+      },
+      {
+        "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+        "published_at": "2027-01-01T16:56:47.000Z",
+        "evidence": "The Verge archive time"
+      },
+      {
+        "title": "China drafts rules to address “extreme risks” posed by AI.",
+        "published_at": "2027-01-01T15:29:56.000Z",
+        "evidence": "The Verge archive time"
+      },
+      {
+        "title": "Meet the new tech laws of 2027",
+        "published_at": "2027-01-01T13:00:00.000Z",
+        "evidence": "The Verge archive time"
+      }
+    ]
+  },
+  {
+    "source_id": "G02a",
+    "status": "disabled",
+    "method": "html",
+    "url": "https://www.technologyreview.com/",
+    "reason": "공식 이용약관이 AI 시스템에 콘텐츠 사용을 사전 서면 동의 없이 금지",
+    "discovered": 0,
+    "saved": 0
+  },
+  {
+    "source_id": "G02b",
+    "status": "disabled",
+    "method": "html",
+    "url": "https://www.iea.org/",
+    "reason": "공식 뉴스·보고서 목록 확인; 자동 HTTP 접속은 Cloudflare 확인 화면으로 차단",
+    "discovered": 0,
+    "saved": 0
+  },
+  {
+    "source_id": "G02c",
+    "status": "ok",
+    "method": "oecd_publications",
+    "url": "https://oecd.ai/en/ai-publications",
+    "discovered": 10,
+    "saved": 0,
+    "irrelevant": 0,
+    "out_of_window": 10,
+    "ambiguous": 0,
+    "undated": 0,
+    "errors": [],
+    "date_sample": [
+      {
+        "title": "AI incidents and hazards in the media: Evidence from German-language coverage",
+        "published_at": "2026-11-17",
+        "evidence": "OECD.AI card date"
+      },
+      {
+        "title": "OECD Digital Economy and Society Outlook 2026 | Spotlight on powering AI progress: The fut",
+        "published_at": "2026-11-06",
+        "evidence": "OECD.AI card date"
+      },
+      {
+        "title": "Securing AI compute",
+        "published_at": "2026-10-16",
+        "evidence": "OECD.AI card date"
+      },
+      {
+        "title": "Agentic AI in organisations",
+        "published_at": "2026-09-24",
+        "evidence": "OECD.AI card date"
+      },
+      {
+        "title": "Competition in the age of AI",
+        "published_at": "2026-07-30",
+        "evidence": "OECD.AI card date"
+      }
+    ]
+  }
+]
